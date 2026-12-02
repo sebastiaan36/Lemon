@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Blogs\Schemas;
 
+use App\Enums\BlogType;
 use App\Enums\CaseStatus;
 use App\Models\Blog;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
@@ -21,6 +22,29 @@ class BlogForm
     {
         return $schema
             ->components([
+                Section::make('Type en link')
+                    ->description('Met een externe link opent de kaart direct de bron (artikel of podcast) en is er geen eigen blogpagina. Laat leeg voor een eigen artikel.')
+                    ->schema([
+                        Select::make('type')
+                            ->label('Type')
+                            ->options(collect(BlogType::cases())->mapWithKeys(fn (BlogType $type): array => [$type->value => $type->label()])->all())
+                            ->default(BlogType::Article->value)
+                            ->required(),
+
+                        TextInput::make('source')
+                            ->label('Bron')
+                            ->placeholder('Bijv. Marketing Report of Agency Runners')
+                            ->helperText('Staat op de kaart naast het type.')
+                            ->maxLength(80),
+
+                        TextInput::make('external_url')
+                            ->label('Externe link')
+                            ->url()
+                            ->maxLength(500)
+                            ->placeholder('https://')
+                            ->columnSpanFull(),
+                    ])->columns(2),
+
                 Section::make('Blog')
                     ->schema([
                         TextInput::make('title')
@@ -69,7 +93,7 @@ class BlogForm
 
                         Textarea::make('intro')
                             ->label('Intro')
-                            ->helperText('Grote openingstekst boven de content.')
+                            ->helperText('Grote openingstekst boven de content. Bij een externe link: de korte introductie op het overzicht.')
                             ->rows(3)
                             ->maxLength(600)
                             ->columnSpanFull(),

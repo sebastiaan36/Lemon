@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\BlogType;
 use App\Enums\CaseStatus;
 use App\Models\Concerns\HasUniqueSlug;
 use App\Models\Concerns\LogsActivity;
@@ -12,6 +13,9 @@ use Illuminate\Database\Eloquent\Model;
 #[Fillable([
     'title',
     'slug',
+    'type',
+    'external_url',
+    'source',
     'category',
     'tags',
     'author_name',
@@ -33,9 +37,26 @@ class Blog extends Model
     {
         return [
             'status' => CaseStatus::class,
+            'type' => BlogType::class,
             'published_at' => 'datetime',
             'tags' => 'array',
         ];
+    }
+
+    /**
+     * Een insight met externe link heeft geen eigen pagina: de kaart linkt direct door.
+     */
+    public function isExternal(): bool
+    {
+        return filled($this->external_url);
+    }
+
+    /**
+     * Waar de kaart naartoe linkt: de externe bron of de eigen blogpagina.
+     */
+    public function cardUrl(): string
+    {
+        return $this->isExternal() ? (string) $this->external_url : '/blog/'.$this->slug;
     }
 
     protected function slugSource(): string

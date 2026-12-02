@@ -13,7 +13,7 @@ import type { HomeService } from '@/types';
 
 const props = defineProps<{
     services: HomeService[];
-    /** Services-voortgang mét scroll-locks (zie withScrollLocks in Welcome.vue). */
+    /** Services-voortgang (0–1), lineair met de scroll: geen locks. */
     visualProgress: number;
     leadProgress: number;
     casesStarted: boolean;
@@ -24,7 +24,8 @@ const props = defineProps<{
 }>();
 
 // Video: position:fixed (zoals hero), clip-path clipt van gecentreerde kaart → fullscreen
-// Fase 0.00–0.12: expansie, 0.12–0.45: Brand, 0.45–0.78: Experience, 0.78–1.00: Employee
+// Fase 0.00–0.12: expansie; daarna krijgt elke dienst een even groot deel van de scroll.
+const SERVICES_STORY_START = 0.12;
 const SERVICES_EMPLOYEE_EXIT_START = 0.985;
 const SERVICES_EMPLOYEE_EXIT_END = 1;
 
@@ -90,11 +91,15 @@ const videoStyle = computed<CSSProperties>(() => {
         zIndex: 4,
         borderRadius: `${radius.toFixed(1)}px`,
         overflow: 'hidden',
+        // Video's en de crossfade krijgen een eigen compositing-laag; daarop knipt
+        // overflow + border-radius niet altijd af. clip-path doet dat wel.
+        clipPath: `inset(0 round ${radius.toFixed(1)}px)`,
+        isolation: 'isolate',
         pointerEvents: 'none',
         transform: 'translateY(0)',
         transformOrigin: 'center top',
         transition:
-            'top 0.15s linear, left 0.15s linear, width 0.15s linear, height 0.15s linear, opacity 0.2s linear, border-radius 0.15s linear',
+            'top 0.15s linear, left 0.15s linear, width 0.15s linear, height 0.15s linear, opacity 0.2s linear, border-radius 0.15s linear, clip-path 0.15s linear',
         opacity: Math.min(
             Math.max(leadOpacity, ease(rangeProgress(sp, 0.02, 0.12))),
             1 - ease(rangeProgress(sp, SERVICES_EMPLOYEE_EXIT_START, 1)),
@@ -209,36 +214,52 @@ function serviceNameStyle(index: number): CSSProperties {
     };
 }
 
+const detailsStyle = computed<CSSProperties>(() =>
+    isCompact.value
+        ? { left: '24px', right: '24px', bottom: '88px' }
+        : { right: '59px', bottom: '72px', width: 'min(559px, 42vw)' },
+);
+
+// Alleen opacity wisselt: de blokken staan in één cel met dezelfde bovenkant, dus
+// tekst en pills verspringen niet als een beschrijving langer of korter is.
 function serviceDetailStyle(index: number): CSSProperties {
     const active = activeServiceIndex.value === index;
 
     return {
-        ...(isCompact.value
-            ? { left: '24px', right: '24px', bottom: '104px' }
-            : {
-                  right: '59px',
-                  bottom: '88px',
-                  maxWidth: 'min(559px, 42vw)',
-              }),
         opacity: active ? 1 : 0,
-        transform: `translateY(${active ? 0 : 20}px)`,
-        transition: 'opacity 0.7s ease, transform 0.7s ease',
+        transition: 'opacity 0.6s ease',
     };
 }
 
-const activeServiceIndex = computed(() => {
-    const t = props.visualProgress;
+const serviceSpan = computed(
+    () =>
+        (SERVICES_EMPLOYEE_EXIT_START - SERVICES_STORY_START) /
+        Math.max(props.services.length, 1),
+);
 
-    if (t < 0.45) {
-        return 0;
-    }
+const activeServiceIndex = computed(() =>
+    Math.max(
+        0,
+        Math.min(
+            props.services.length - 1,
+            Math.floor(
+                (props.visualProgress - SERVICES_STORY_START) /
+                    serviceSpan.value,
+            ),
+        ),
+    ),
+);
 
-    if (t < 0.65) {
-        return 1;
-    }
+/** Vulling (0–1) van het gele voortgangsbalkje van een dienst. */
+function serviceFill(index: number): number {
+    const start = SERVICES_STORY_START + index * serviceSpan.value;
 
-    return 2;
-});
+    return rangeProgress(
+        props.visualProgress,
+        start,
+        start + serviceSpan.value,
+    );
+}
 
 function scrollToCases(): void {
     document.getElementById('cases')?.scrollIntoView({ behavior: 'smooth' });
@@ -328,18 +349,29 @@ function scrollToCases(): void {
             {{ service.name }}
         </p>
 
-        <!-- Beschrijving + tags — rechtsonder, wisselend per actieve service -->
-        <template
-            v-for="(service, i) in services"
-            :key="service.name + '-right'"
-        >
-            <div class="absolute" :style="serviceDetailStyle(i)">
+        <!-- Beschrijving + tags — rechtsonder. Beschrijvingen en pills staan elk in
+             hun eigen cel: de langste bepaalt de hoogte, dus tekst én pills
+             beginnen voor elke dienst op dezelfde lijn. -->
+        <div class="absolute" :style="detailsStyle">
+            <div class="mb-4 grid md:mb-5">
                 <p
-                    class="mb-4 font-avenir text-[16px] leading-[24px] font-normal tracking-[-0.16px] text-white md:mb-5 md:text-[22px] md:leading-[32px] md:tracking-[-0.22px]"
+                    v-for="(service, i) in services"
+                    :key="service.name + '-description'"
+                    class="col-start-1 row-start-1 self-start font-avenir text-[16px] leading-[24px] font-normal tracking-[-0.16px] text-white md:text-[22px] md:leading-[32px] md:tracking-[-0.22px]"
+                    :style="serviceDetailStyle(i)"
+                    :aria-hidden="activeServiceIndex !== i"
                 >
                     {{ service.description }}
                 </p>
-                <div class="flex flex-wrap gap-2">
+            </div>
+            <div class="grid">
+                <div
+                    v-for="(service, i) in services"
+                    :key="service.name + '-tags'"
+                    class="col-start-1 row-start-1 flex flex-wrap content-start gap-2 self-start"
+                    :style="serviceDetailStyle(i)"
+                    :aria-hidden="activeServiceIndex !== i"
+                >
                     <span
                         v-for="tag in service.tags"
                         :key="tag"
@@ -349,7 +381,23 @@ function scrollToCases(): void {
                     </span>
                 </div>
             </div>
-        </template>
+
+            <!-- Gele voortgangsbalkjes: één per dienst -->
+            <div class="mt-6 flex gap-2 md:mt-8" aria-hidden="true">
+                <span
+                    v-for="(service, i) in services"
+                    :key="service.name + '-bar'"
+                    class="h-[2px] flex-1 overflow-hidden rounded-full bg-white/25"
+                >
+                    <span
+                        class="block h-full origin-left bg-[#ffc700]"
+                        :style="{
+                            transform: `scaleX(${serviceFill(i).toFixed(3)})`,
+                        }"
+                    />
+                </span>
+            </div>
+        </div>
 
         <!-- Scroll indicator — zelfde vormgeving als hero -->
         <button

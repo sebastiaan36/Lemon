@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Site;
 
+use App\Enums\CaseStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Blog;
 use App\Models\CaseStudy;
@@ -106,17 +107,10 @@ class IndustryController extends Controller
                 ])
                 ->values()
                 ->all(),
-            'approachTitle' => $industry->approach_title,
-            'approachItems' => collect($industry->approach_items ?? [])
-                ->map(fn (array $item): array => [
-                    'title' => $item['title'] ?? '',
-                    'subtitle' => $item['subtitle'] ?? null,
-                    'body' => $item['body'] ?? null,
-                    'bullets' => array_values(array_filter($item['bullets'] ?? [])),
-                ])
-                ->filter(fn (array $item): bool => filled($item['title']))
-                ->values()
-                ->all(),
+            'approachUrl' => $this->approachItems($industry) !== []
+                ? route('industries.approach', $industry, absolute: false)
+                : null,
+            'approachButtonText' => $industry->approach_button_text ?: 'Discover our approach',
             'beliefTitle' => $industry->belief_title,
             'beliefBody' => $industry->belief_body,
             'beliefHighlight' => $industry->belief_highlight,
@@ -150,11 +144,51 @@ class IndustryController extends Controller
     }
 
     /**
+     * Losse, korte approach-pagina van een branche (feedback 01-12).
+     */
+    public function approach(Industry $industry): Response
+    {
+        abort_if($industry->status !== CaseStatus::Published && ! $this->canViewConcepts(), 404);
+
+        $items = $this->approachItems($industry);
+        abort_if($items === [], 404);
+
+        $title = $industry->approach_title ?: 'Our approach';
+
+        return $this->page('IndustryApproach', [
+            'industryName' => $industry->name,
+            'industryUrl' => route('industries', absolute: false).'#'.$industry->slug,
+            'title' => $title,
+            'intro' => $industry->approach_intro,
+            'items' => $items,
+            'ctaPrimaryText' => $industry->cta_primary_text ?: 'Get in touch',
+            'ctaPrimaryHref' => $industry->cta_primary_href ?: '/contact',
+        ], "{$title} — {$industry->name} — Lemon Scented Tea", $industry->approach_intro);
+    }
+
+    /**
+     * @return list<array{title: string, subtitle: string|null, body: string|null, bullets: list<string>}>
+     */
+    private function approachItems(Industry $industry): array
+    {
+        return collect($industry->approach_items ?? [])
+            ->map(fn (array $item): array => [
+                'title' => $item['title'] ?? '',
+                'subtitle' => $item['subtitle'] ?? null,
+                'body' => $item['body'] ?? null,
+                'bullets' => array_values(array_filter($item['bullets'] ?? [])),
+            ])
+            ->filter(fn (array $item): bool => filled($item['title']))
+            ->values()
+            ->all();
+    }
+
+    /**
      * Gekozen blogs in selectievolgorde; zonder keuze de nieuwste.
      *
      * @param  Collection<string, Blog>  $blogs
      * @param  Collection<int, Blog>  $latestBlogs
-     * @return list<array{title: string, slug: string, category: string|null}>
+     * @return list<array{title: string, slug: string, url: string, external: bool, category: string|null}>
      */
     private function insights(Industry $industry, Collection $blogs, Collection $latestBlogs): array
     {
@@ -167,6 +201,8 @@ class IndustryController extends Controller
             ->map(fn (Blog $blog): array => [
                 'title' => $blog->title,
                 'slug' => $blog->slug,
+                'url' => $blog->cardUrl(),
+                'external' => $blog->isExternal(),
                 'category' => $blog->category,
             ])
             ->values()

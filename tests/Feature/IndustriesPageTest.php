@@ -21,9 +21,10 @@ it('shows the seeded aviation industry with its approach and logos', function ()
             ->where('heroBgImage', null)
             ->where('navLabel', 'Our industries')
             ->where('industries.0.slug', 'aviation')
-            ->has('industries.0.approachItems', 3)
-            ->where('industries.0.approachItems.0.title', 'Build the brand')
-            ->has('industries.0.approachItems.0.bullets', 4)
+            ->where('industries.0.approachUrl', '/industries/aviation/approach')
+            ->where('industries.0.approachButtonText', 'Discover our approach')
+            ->missing('industries.0.approachItems')
+            ->where('industries.1.approachUrl', null)
             ->has('industries.0.proofLogos', 4)
             ->where('industries.1.slug', 'financial-services'));
 });

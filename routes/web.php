@@ -21,6 +21,7 @@ Route::get('/cxbyex', CxbyExController::class)->name('cxbyex');
 Route::get('/jobs', JobController::class)->name('jobs');
 Route::post('/jobs/{job:slug}/view', [JobController::class, 'view'])->middleware('throttle:60,1')->name('jobs.view');
 Route::get('/industries', IndustryController::class)->name('industries');
+Route::get('/industries/{industry:slug}/approach', [IndustryController::class, 'approach'])->name('industries.approach');
 Route::permanentRedirect('/careers', '/jobs');
 
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');

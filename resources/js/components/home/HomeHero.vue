@@ -33,6 +33,8 @@ const HERO_TEXT_LOCK_LETTER_SPACING = -1.44;
 const HERO_TEXT_START_TOP = 744;
 const HERO_TEXT_SCALE_START = 0.065;
 const HERO_TEXT_SCALE_END = 0.095;
+/** Onderkant van het manifest aan het eind van de hero, als fractie van de viewport. */
+const MANIFESTO_END_LINE = 0.48;
 
 /** Maten van de scrollknop-SVG (viewBox 105×127, ring 64,3px, middelpunt y 62,5). */
 const SCROLL_SVG = { width: 105, height: 127, ring: 64.31, centerY: 62.5 };
@@ -121,6 +123,14 @@ const typeScale = computed(() =>
 const isCompact = computed(() => props.viewportWidth < MOBILE_LAYOUT_MAX_WIDTH);
 const frame = computed(() =>
     mobileFrame(props.viewportWidth, props.viewportHeight),
+);
+
+/** Manifest: elke regel uit het CMS staat op een eigen regel. */
+const manifestLines = computed(() =>
+    props.bodyText
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter((line) => line !== ''),
 );
 
 const bodyTextRef = ref<HTMLElement | null>(null);
@@ -315,7 +325,10 @@ const bodyTextTop = computed(() => {
         : (HERO_TEXT_START_TOP / FIGMA_DESKTOP_HEIGHT) * props.viewportHeight;
     const t = rangeProgress(props.heroProgress, 0.085, 0.99);
     // Gemeten hoogte: op smalle schermen loopt de tekst over veel meer regels.
-    const endTop = -(bodyTextHeight.value + 40);
+    // De laatste regel ("That's what we call ...") blijft net boven het midden
+    // staan; het gele blok met "Credible Creativity" schuift er direct onder.
+    const endTop =
+        props.viewportHeight * MANIFESTO_END_LINE - bodyTextHeight.value;
 
     return `${lerp(baseTop, endTop, t).toFixed(1)}px`;
 });
@@ -478,7 +491,13 @@ function goToServices(): void {
                     class="text-center font-avenir"
                     :style="bodyTextStyle"
                 >
-                    {{ bodyText }}
+                    <span
+                        v-for="(line, i) in manifestLines"
+                        :key="i"
+                        class="block text-balance [&:not(:first-child)]:mt-[0.9em]"
+                    >
+                        {{ line }}
+                    </span>
                 </p>
             </div>
         </div>

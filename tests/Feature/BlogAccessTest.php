@@ -7,6 +7,9 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
+// De migraties importeren externe insights; deze tests gaan over eigen artikelen.
+beforeEach(fn () => Blog::query()->delete());
+
 it('shows published blogs on the blog index', function () {
     Blog::create([
         'title' => 'Published blog',

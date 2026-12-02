@@ -125,12 +125,12 @@ const props = withDefaults(
                 tags: ['Internal Comms', 'Culture', 'Engagement', 'Training'],
             },
         ],
-        ancientTitleLine1: "We're keeping",
-        ancientTitleLine2: 'ancient actual',
+        ancientTitleLine1: 'We love',
+        ancientTitleLine2: 'a great story',
         ancientBody:
-            "We love a great story. It's been the recipe for human engagement since the beginning of time. Stories engage, simplify and spread. We use that power for your brand.",
+            "It's been the recipe for human engagement since the beginning of time. Stories engage, simplify and spread. We use that power for your brand.",
         ancientImage: null,
-        approachTitle: 'Our Brand Narrative Approach™',
+        approachTitle: null,
         approachBody:
             "All great stories share the same structure. From the first campfire tale to the timeless Star Wars saga, every great story has an adversary. No adversary, no story.\n\nAdversarial thinking keeps people hooked. It's human nature to pick a side and root for what matters. When your brand becomes part of that story, they can't look away.",
         narrativeTitle: 'Your Credible Brand narrative',
@@ -357,7 +357,7 @@ onUnmounted(() => {
         <section
             data-section="growth"
             data-pill-section="growth"
-            class="grid gap-10 px-6 pb-20 lg:grid-cols-[minmax(0,1fr)_49.1vw] lg:gap-[4vw] lg:pr-[4.8vw] lg:pb-[8.5vw] lg:pl-[7.8vw]"
+            class="grid gap-10 px-6 pb-20 lg:grid-cols-[minmax(0,1fr)_49.1vw] lg:gap-[4vw] lg:pr-[4.8vw] lg:pb-[8.5vw] lg:pl-[8.2vw]"
         >
             <div class="lg:max-w-[464px] lg:pt-[9.9vw]">
                 <h2
@@ -418,7 +418,7 @@ onUnmounted(() => {
         />
     </section>
 
-    <!-- ============ ANCIENT ("We're keeping ancient actual" — full-bleed image + tekst rechts) ============ -->
+    <!-- ============ ANCIENT ("We love a great story" — full-bleed image + tekst rechts) ============ -->
     <section
         data-section="ancient"
         data-pill-section="ancient"
@@ -458,9 +458,9 @@ onUnmounted(() => {
         <div
             class="relative flex min-h-[400px] items-center justify-center px-6 py-16 lg:min-h-[800px] lg:justify-end lg:py-24 lg:pr-[120px] lg:pl-[59px]"
         >
-            <div class="w-full text-left lg:w-[40%]">
+            <div class="w-full text-left lg:w-[44%]">
                 <h2
-                    class="mb-8 font-avenir text-[clamp(28px,2.5vw,40px)] leading-[1.0] tracking-[-0.03em] text-[#ffc700]"
+                    class="mb-8 font-avenir text-[clamp(44px,4.6vw,76px)] leading-[0.95] tracking-[-0.03em] text-[#ffc700]"
                     style="font-weight: 900; font-style: oblique"
                 >
                     {{ ancientTitleLine1 }}<br />{{ ancientTitleLine2 }}
@@ -476,12 +476,19 @@ onUnmounted(() => {
 
     <div class="bg-black text-white">
         <!-- ============ OUR BRAND NARRATIVE APPROACH ============ -->
+        <!-- Zonder titel (feedback 01-12) staat de tekst breed, met extra ruimte links en rechts. -->
         <section
             data-section="approach"
             data-pill-section="approach"
-            class="grid gap-8 px-6 pt-20 pb-16 lg:grid-cols-[42.2vw_minmax(0,693px)] lg:gap-0 lg:pt-[12vw] lg:pr-[6.7vw] lg:pb-[14vw] lg:pl-[6.6vw]"
+            class="grid gap-8 px-6 pt-20 pb-16 lg:pt-[12vw] lg:pb-[14vw]"
+            :class="
+                approachTitleParts.text
+                    ? 'lg:grid-cols-[42.2vw_minmax(0,693px)] lg:gap-0 lg:pr-[6.7vw] lg:pl-[8.2vw]'
+                    : 'sm:px-[10vw] lg:px-[16.4vw]'
+            "
         >
             <h2
+                v-if="approachTitleParts.text"
                 class="max-w-[643px] font-avenir text-[clamp(48px,6.1vw,100px)] leading-none font-black tracking-[-0.03em] text-[#ffc700] italic"
             >
                 {{ approachTitleParts.text
@@ -506,7 +513,7 @@ onUnmounted(() => {
         <section
             data-section="narrative"
             data-pill-section="narrative"
-            class="grid gap-10 px-6 pb-20 lg:grid-cols-[minmax(0,1fr)_49.1vw] lg:gap-[4vw] lg:pr-[4.8vw] lg:pb-[10vw] lg:pl-[6.6vw]"
+            class="grid gap-10 px-6 pb-20 lg:grid-cols-[minmax(0,1fr)_49.1vw] lg:gap-[4vw] lg:pr-[4.8vw] lg:pb-[10vw] lg:pl-[8.2vw]"
         >
             <div class="lg:max-w-[547px] lg:pt-[11.4vw]">
                 <h2
@@ -666,7 +673,7 @@ onUnmounted(() => {
     <section
         data-section="international"
         data-pill-section="international"
-        class="bg-[#ffc700] px-6 pt-16 pb-0 lg:px-[59px] lg:pt-24"
+        class="bg-[#ffc700] px-6 pt-16 pb-0 lg:px-[8.2vw] lg:pt-24"
     >
         <div class="items-start pb-16" :style="internationalGridStyle">
             <!-- Left: big title -->
@@ -713,7 +720,7 @@ onUnmounted(() => {
             ref="teamPhotosTrack"
             data-section="team-photos"
             data-pill-section="team-photos"
-            class="-mx-6 flex snap-x snap-mandatory items-end gap-3 overflow-x-auto px-6 pt-12 pb-10 [scrollbar-width:none] lg:-mx-[59px] lg:gap-4 lg:px-[59px] lg:pt-14 lg:pb-12 [&::-webkit-scrollbar]:hidden"
+            class="-mx-6 flex snap-x snap-mandatory items-end gap-3 overflow-x-auto px-6 pt-12 pb-10 [scrollbar-width:none] lg:-mx-[8.2vw] lg:gap-4 lg:px-[8.2vw] lg:pt-14 lg:pb-12 [&::-webkit-scrollbar]:hidden"
             @scroll.passive="updateTeamPhotosScrollState"
         >
             <div

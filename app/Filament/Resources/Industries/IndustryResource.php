@@ -110,11 +110,21 @@ class IndustryResource extends Resource
                         ->helperText('Volgorde = selectievolgorde. Conceptcases worden voor bezoekers verborgen.'),
                 ]),
 
-            Section::make('Our approach')
+            Section::make('Our approach (eigen pagina)')
+                ->description('Met stappen ingevuld krijgt de branche een eigen approach-pagina (/industries/{slug}/approach) en een knop ernaartoe op de Industries-pagina.')
                 ->schema([
                     TextInput::make('approach_title')
                         ->label('Titel (geel)')
                         ->maxLength(80),
+
+                    Textarea::make('approach_intro')
+                        ->label('Intro')
+                        ->rows(2),
+
+                    TextInput::make('approach_button_text')
+                        ->label('Knoptekst op de Industries-pagina')
+                        ->placeholder('Discover our approach')
+                        ->maxLength(40),
 
                     Repeater::make('approach_items')
                         ->label('Stappen (worden automatisch genummerd)')

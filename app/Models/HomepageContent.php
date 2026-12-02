@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Cache;
     'hero_bg_image',
     'hero_floating_images',
     'services_intro_text',
+    'intro_statement',
     'services',
     'services_video',
     'team_avatars',
@@ -60,7 +61,8 @@ class HomepageContent extends Model
     {
         return self::firstOrCreate([], [
             'hero_title' => 'Credible Creativity',
-            'hero_body_text' => "People love brands that live up to what they say and do. Now more than ever. We help your brand uncover its true essence and turn it into a credible, compelling story. One that creates consistently engaging experiences, wows minds, and wins hearts. From A to Z. From customers to employees. That is how you deliver on your brand promise. It's what we love to do, and what we call Credible Creativity.",
+            'hero_body_text' => "People love brands that live up to what they say and do.\nNow more than ever.\nWe help your brand uncover its true essence and turn it into a credible, compelling story.\nOne that creates consistently engaging experiences, wows minds, and wins hearts.\nFrom A to Z.\nFrom customers to employees.\nThat is how you deliver on your brand promise.\nIt's what we love to do.\nThat's what we call ...",
+            'intro_statement' => 'Credible Creativity',
             'services_intro_text' => 'Credible Creativity delivers on your brand promise through three connected services that engage everyone from customer to employee.',
             'services' => [
                 [

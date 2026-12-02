@@ -45,8 +45,9 @@ class HomepageContentResource extends Resource
                         ->maxLength(120),
 
                     Textarea::make('hero_body_text')
-                        ->label('Bodytekst (scrollt door het beeld)')
-                        ->rows(6),
+                        ->label('Manifest (scrollt door het beeld)')
+                        ->rows(10)
+                        ->helperText('Elke regel verschijnt als eigen regel. De laatste regel loopt over in de grote titel in het gele blok.'),
 
                     CuratorPicker::make('hero_bg_image')
                         ->label('Hoofdvideo of afbeelding (kaart 0 — expandeert naar volledig scherm)')
@@ -62,11 +63,16 @@ class HomepageContentResource extends Resource
                 ]),
 
             // ─── Services intro ──────────────────────────────────────────────
-            Section::make('Services intro')
-                ->description('De introductietekst op de gele achtergrond.')
+            Section::make('Gele blok')
+                ->description('Het gele blok tussen het manifest en de services.')
                 ->schema([
+                    TextInput::make('intro_statement')
+                        ->label('Grote titel (homepage)')
+                        ->maxLength(60)
+                        ->placeholder('Credible Creativity'),
+
                     Textarea::make('services_intro_text')
-                        ->label('Introductietekst')
+                        ->label('Introductietekst (alleen Home V2)')
                         ->rows(3),
                 ]),
 

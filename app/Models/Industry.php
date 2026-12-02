@@ -23,6 +23,8 @@ use Illuminate\Support\Facades\Cache;
     'why_body',
     'cases',
     'approach_title',
+    'approach_intro',
+    'approach_button_text',
     'approach_items',
     'belief_title',
     'belief_body',

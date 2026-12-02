@@ -10,6 +10,9 @@ use Livewire\Livewire;
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
+    // Migraties importeren media (insights); die logregels horen niet bij deze tests.
+    ActivityLog::query()->delete();
+
     $this->admin = User::factory()->create(['name' => 'Test Beheerder']);
     $this->actingAs($this->admin);
 });

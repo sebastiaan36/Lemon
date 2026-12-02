@@ -14,25 +14,43 @@ const props = defineProps<{
 const CASES_ARROW_URL =
     '/figma-assets/d80e54ef-48d6-43a4-8629-0801cfe41603.svg';
 
-const DESKTOP_CARD_SIZES = [
+type CardSize = {
+    width: number;
+    height: number;
+};
+
+// Afwisselend liggend, staand en vierkant, allemaal op dezelfde middellijn (feedback 01-12).
+const DESKTOP_CARD_SIZES: CardSize[] = [
     { width: 559, height: 362 },
-    { width: 448, height: 386 },
+    { width: 330, height: 440 },
     { width: 451, height: 304 },
-] as const;
+    { width: 620, height: 400 },
+    { width: 360, height: 360 },
+    { width: 300, height: 400 },
+];
 
 // Figma mobiel: kleinere, staande kaarten zodat er ~1,5 kaart in beeld past.
-const MOBILE_CARD_SIZES = [
+const MOBILE_CARD_SIZES: CardSize[] = [
     { width: 200, height: 290 },
     { width: 176, height: 240 },
+    { width: 230, height: 180 },
     { width: 190, height: 262 },
-] as const;
+];
 
 const isCompact = computed(() => props.viewportWidth < 768);
 const CARD_SIZES = computed(() =>
     isCompact.value ? MOBILE_CARD_SIZES : DESKTOP_CARD_SIZES,
 );
 const CARD_GAP = computed(() => (isCompact.value ? 16 : 32));
-const CAROUSEL_SPEED = 60; // px/s
+/** Automatisch tempo in px/s (desktop sneller, feedback 01-12). */
+const CAROUSEL_SPEED = computed(() => (isCompact.value ? 60 : 90));
+/** Pas na zoveel px slepen telt een klik niet meer als klik. */
+const DRAG_CLICK_THRESHOLD = 6;
+/** Blur van de niet-gehoverde kaarten, en de ruimte die de vervaging nodig heeft. */
+const CARD_BLUR = 17;
+const CARD_BLUR_ROOM = CARD_BLUR * 3;
+/** Remming van de naloop na slepen of swipen (per frame bij 60fps). */
+const MOMENTUM_FRICTION = 0.94;
 
 const rootRef = ref<HTMLElement | null>(null);
 const trackRef = ref<HTMLElement | null>(null);
@@ -60,6 +78,7 @@ let carouselDragStartOffset = 0;
 let carouselVelocity = 0;
 let carouselLastDragX = 0;
 let carouselLastDragTime = 0;
+let carouselDragDistance = 0;
 const carouselDragging = ref(false);
 
 function applyTrackTransform(): void {
@@ -75,12 +94,26 @@ function tick(dt: number): void {
         return;
     }
 
-    if (!carouselDragging.value && hoveredCaseIndex.value === null) {
-        carouselOffset = wrap(carouselOffset + CAROUSEL_SPEED * dt, total);
-        applyTrackTransform();
-    } else if (!carouselDragging.value && Math.abs(carouselVelocity) > 1) {
-        carouselVelocity *= 0.9;
+    if (carouselDragging.value) {
+        return;
+    }
+
+    // Na slepen of swipen eerst uitrollen, daarna weer het vaste tempo.
+    if (Math.abs(carouselVelocity) > 20) {
+        carouselVelocity *= Math.pow(MOMENTUM_FRICTION, dt * 60);
         carouselOffset = wrap(carouselOffset + carouselVelocity * dt, total);
+        applyTrackTransform();
+
+        return;
+    }
+
+    carouselVelocity = 0;
+
+    if (hoveredCaseIndex.value === null) {
+        carouselOffset = wrap(
+            carouselOffset + CAROUSEL_SPEED.value * dt,
+            total,
+        );
         applyTrackTransform();
     }
 }
@@ -91,7 +124,12 @@ onMounted(applyTrackTransform);
 watch(trackRef, applyTrackTransform);
 
 function onCarouselPointerDown(e: PointerEvent): void {
+    if (e.pointerType === 'mouse' && e.button !== 0) {
+        return;
+    }
+
     carouselDragging.value = true;
+    carouselDragDistance = 0;
     carouselDragStartX = e.clientX;
     carouselDragStartOffset = carouselOffset;
     carouselVelocity = 0;
@@ -106,6 +144,10 @@ function onCarouselPointerMove(e: PointerEvent): void {
     }
 
     const total = casesTrackOffset.value;
+    carouselDragDistance = Math.max(
+        carouselDragDistance,
+        Math.abs(carouselDragStartX - e.clientX),
+    );
 
     if (total > 0) {
         carouselOffset = wrap(
@@ -127,6 +169,38 @@ function onCarouselPointerMove(e: PointerEvent): void {
 
 function onCarouselPointerUp(): void {
     carouselDragging.value = false;
+
+    // Te lang stilgehouden voor het loslaten: geen naloop.
+    if (performance.now() - carouselLastDragTime > 120) {
+        carouselVelocity = 0;
+    }
+}
+
+/** Na slepen geen navigatie naar de case. */
+function onCaseClick(e: MouseEvent): void {
+    if (carouselDragDistance > DRAG_CLICK_THRESHOLD) {
+        e.preventDefault();
+    }
+}
+
+/** Horizontaal swipen met trackpad of shift+scroll. */
+function onCarouselWheel(e: WheelEvent): void {
+    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : 0;
+
+    if (delta === 0) {
+        return;
+    }
+
+    e.preventDefault();
+
+    const total = casesTrackOffset.value;
+
+    if (total > 0) {
+        carouselOffset = wrap(carouselOffset + delta, total);
+        applyTrackTransform();
+    }
+
+    carouselVelocity = delta * 30;
 }
 
 function caseIndex(displayIndex: number): number {
@@ -213,11 +287,13 @@ function onCaseMouseLeave(displayIndex: number): void {
                 right: 0,
                 display: 'flex',
                 alignItems: 'center',
+                touchAction: 'pan-y',
             }"
             @pointerdown="onCarouselPointerDown"
             @pointermove="onCarouselPointerMove"
             @pointerup="onCarouselPointerUp"
             @pointercancel="onCarouselPointerUp"
+            @wheel="onCarouselWheel"
         >
             <div
                 ref="trackRef"
@@ -230,114 +306,138 @@ function onCaseMouseLeave(displayIndex: number): void {
                     paddingLeft: isCompact ? '20px' : '59px',
                 }"
             >
-                <a
+                <!-- Blur op een buitenlaag die niet knipt: zo loopt de vervaging zacht uit
+                     buiten de afgeronde kaart. De transparante padding geeft Safari ruimte
+                     om de vervaging niet op de laaggrens af te kappen. -->
+                <div
                     v-for="(caseItem, i) in casesDisplayItems"
                     :key="i"
-                    :href="`/cases/${caseItem.slug}`"
-                    class="relative isolate shrink-0 cursor-pointer overflow-hidden rounded-[20px] bg-[#0c0c0c] select-none"
+                    class="pointer-events-none shrink-0"
                     :style="{
-                        width: caseCardSize(i).width + 'px',
-                        height: caseCardSize(i).height + 'px',
-                        // Eén clip voor alle lagen: zonder mask knipt de browser de video en de
-                        // scrim los af, waardoor de lichtere foto als dunne rand doorschemert.
-                        WebkitMaskImage: 'radial-gradient(white, black)',
-                        maskImage: 'radial-gradient(white, black)',
+                        padding: CARD_BLUR_ROOM + 'px',
+                        margin: -CARD_BLUR_ROOM + 'px',
                         filter:
                             hoveredCaseIndex !== null && !isCaseHovered(i)
-                                ? 'blur(17px)'
-                                : 'none',
+                                ? `blur(${CARD_BLUR}px)`
+                                : 'blur(0px)',
                         transition: 'filter 0.35s ease',
                     }"
-                    @mouseenter="!carouselDragging && onCaseMouseEnter(i)"
-                    @mouseleave="onCaseMouseLeave(i)"
                 >
-                    <!-- Laag 1: foto achtergrond -->
-                    <CmsImage
-                        sizes="(min-width: 1024px) 50vw, 100vw"
-                        v-if="caseItem.photo"
-                        :src="caseItem.photo"
-                        :alt="caseItem.name"
-                        class="absolute inset-0 h-full w-full object-cover"
+                    <a
+                        :href="`/cases/${caseItem.slug}`"
                         draggable="false"
-                    />
-                    <div v-else class="absolute inset-0 bg-neutral-800" />
+                        class="pointer-events-auto relative isolate block cursor-pointer overflow-hidden rounded-[20px] bg-[#0c0c0c] select-none"
+                        :style="{
+                            width: caseCardSize(i).width + 'px',
+                            height: caseCardSize(i).height + 'px',
+                            // Eén clip voor alle lagen: zonder mask knipt de browser de video en de
+                            // scrim los af, waardoor de lichtere foto als dunne rand doorschemert.
+                            WebkitMaskImage: 'radial-gradient(white, black)',
+                            maskImage: 'radial-gradient(white, black)',
+                        }"
+                        @mouseenter="!carouselDragging && onCaseMouseEnter(i)"
+                        @mouseleave="onCaseMouseLeave(i)"
+                        @click="onCaseClick"
+                        @dragstart.prevent
+                    >
+                        <!-- Laag 1: foto achtergrond -->
+                        <CmsImage
+                            sizes="(min-width: 1024px) 50vw, 100vw"
+                            v-if="caseItem.photo"
+                            :src="caseItem.photo"
+                            :alt="caseItem.name"
+                            class="absolute inset-0 h-full w-full object-cover"
+                            draggable="false"
+                        />
+                        <div v-else class="absolute inset-0 bg-neutral-800" />
 
-                    <!-- Laag 2: video (speelt af op hover) -->
-                    <HlsVideo
-                        v-if="caseItem.video"
-                        :ref="(instance) => setCaseVideoRef(instance, i)"
-                        :src="caseItem.video"
-                        loop
-                        muted
-                        playsinline
-                        class="absolute inset-0 h-full w-full object-cover transition-opacity duration-300"
-                        :class="isCaseHovered(i) ? 'opacity-100' : 'opacity-0'"
-                    />
-
-                    <!-- Laag 3: overlay — titel + pijl (altijd boven video) -->
-                    <div class="absolute inset-0 z-10">
-                        <!-- Donkere scrim op hover -->
-                        <div
-                            class="absolute inset-0 bg-black transition-opacity duration-300"
+                        <!-- Laag 2: video (speelt af op hover) -->
+                        <HlsVideo
+                            v-if="caseItem.video"
+                            :ref="(instance) => setCaseVideoRef(instance, i)"
+                            :src="caseItem.video"
+                            loop
+                            muted
+                            playsinline
+                            class="absolute inset-0 h-full w-full object-cover transition-opacity duration-300"
                             :class="
-                                isCaseHovered(i) ? 'opacity-40' : 'opacity-0'
+                                isCaseHovered(i) ? 'opacity-100' : 'opacity-0'
                             "
                         />
 
-                        <!-- Standaard naam: linksboven, klein -->
-                        <div
-                            class="absolute top-4 left-4 transition-opacity duration-300 md:top-5 md:left-5"
-                            :style="{ opacity: isCaseHovered(i) ? 0 : 1 }"
-                        >
-                            <span
-                                class="font-avenir text-[19px] leading-[1] tracking-[-0.03em] text-[#ffc700] md:text-[26px]"
-                                style="font-weight: 900; font-style: oblique"
-                            >
-                                {{ caseItem.name }}
-                            </span>
-                        </div>
+                        <!-- Laag 3: overlay — titel + pijl (altijd boven video) -->
+                        <div class="absolute inset-0 z-10">
+                            <!-- Donkere scrim op hover -->
+                            <div
+                                class="absolute inset-0 bg-black transition-opacity duration-300"
+                                :class="
+                                    isCaseHovered(i)
+                                        ? 'opacity-40'
+                                        : 'opacity-0'
+                                "
+                            />
 
-                        <!-- Hover naam: verticaal gecentreerd, groot -->
-                        <div
-                            class="absolute inset-0 flex items-center justify-center px-8 transition-opacity duration-300"
-                            :style="{ opacity: isCaseHovered(i) ? 1 : 0 }"
-                        >
-                            <span
-                                class="text-center font-avenir text-[32px] leading-[1] tracking-[-0.03em] text-[#ffc700] md:text-[80px]"
-                                style="font-weight: 900; font-style: oblique"
+                            <!-- Standaard naam: linksboven, klein -->
+                            <div
+                                class="absolute top-4 left-4 transition-opacity duration-300 md:top-5 md:left-5"
+                                :style="{ opacity: isCaseHovered(i) ? 0 : 1 }"
                             >
-                                {{ caseItem.name }}
-                            </span>
-                        </div>
+                                <span
+                                    class="font-avenir text-[19px] leading-[1] tracking-[-0.03em] text-[#ffc700] md:text-[26px]"
+                                    style="
+                                        font-weight: 900;
+                                        font-style: oblique;
+                                    "
+                                >
+                                    {{ caseItem.name }}
+                                </span>
+                            </div>
 
-                        <!-- Pijl rechtsonder op hover -->
-                        <div
-                            class="absolute right-5 bottom-5 transition-opacity duration-300"
-                            :style="{ opacity: isCaseHovered(i) ? 1 : 0 }"
-                        >
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="58"
-                                height="56"
-                                viewBox="0 0 58 56"
-                                fill="none"
-                                style="width: 52px; height: 52px"
-                                aria-hidden="true"
+                            <!-- Hover naam: verticaal gecentreerd, groot -->
+                            <div
+                                class="absolute inset-0 flex items-center justify-center px-8 transition-opacity duration-300"
+                                :style="{ opacity: isCaseHovered(i) ? 1 : 0 }"
                             >
-                                <path
-                                    d="M21.3457 53.3944L54.8379 52.672L54.0832 17.6802"
-                                    stroke="#FFC700"
-                                    stroke-width="5"
-                                />
-                                <path
-                                    d="M53.8163 51.6939L1.72841 1.80544"
-                                    stroke="#FFC700"
-                                    stroke-width="5"
-                                />
-                            </svg>
+                                <span
+                                    class="text-center font-avenir text-[32px] leading-[1] tracking-[-0.03em] text-[#ffc700] md:text-[80px]"
+                                    style="
+                                        font-weight: 900;
+                                        font-style: oblique;
+                                    "
+                                >
+                                    {{ caseItem.name }}
+                                </span>
+                            </div>
+
+                            <!-- Pijl rechtsonder op hover -->
+                            <div
+                                class="absolute right-5 bottom-5 transition-opacity duration-300"
+                                :style="{ opacity: isCaseHovered(i) ? 1 : 0 }"
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="58"
+                                    height="56"
+                                    viewBox="0 0 58 56"
+                                    fill="none"
+                                    style="width: 52px; height: 52px"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M21.3457 53.3944L54.8379 52.672L54.0832 17.6802"
+                                        stroke="#FFC700"
+                                        stroke-width="5"
+                                    />
+                                    <path
+                                        d="M53.8163 51.6939L1.72841 1.80544"
+                                        stroke="#FFC700"
+                                        stroke-width="5"
+                                    />
+                                </svg>
+                            </div>
                         </div>
-                    </div>
-                </a>
+                    </a>
+                </div>
             </div>
         </div>
 

@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers\Site;
 
+use App\Enums\BlogType;
 use App\Http\Controllers\Controller;
 use App\Models\Blog;
 use App\Support\PageViews;
 use App\Support\RichContent;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Str;
 use Inertia\Response;
 
@@ -22,16 +24,21 @@ class BlogController extends Controller
         return $this->page('blog/Index', [
             'blogs' => $blogs->map(fn (Blog $blog): array => [
                 ...$this->card($blog),
-                'excerpt' => Str::limit(trim(html_entity_decode(strip_tags((string) $blog->content))), 180),
+                'excerpt' => Str::limit(trim(html_entity_decode(strip_tags((string) ($blog->intro ?: $blog->content)))), 180),
             ])->all(),
         ], 'Blog — Lemon Scented Tea');
     }
 
-    public function show(Blog $blog): Response
+    public function show(Blog $blog): Response|RedirectResponse
     {
         $isPublished = Blog::published()->whereKey($blog->getKey())->exists();
 
         abort_unless($isPublished || $this->canViewConcepts(), 404);
+
+        // Externe insights hebben geen eigen pagina: stuur door naar de bron.
+        if ($blog->isExternal()) {
+            return redirect()->away((string) $blog->external_url);
+        }
 
         if ($isPublished) {
             PageViews::record(request(), $blog);
@@ -69,13 +76,17 @@ class BlogController extends Controller
     }
 
     /**
-     * @return array{title: string, slug: string, category: ?string, headerPhoto: ?string, publishedAt: ?string}
+     * @return array{title: string, slug: string, url: string, external: bool, type: string, source: ?string, category: ?string, headerPhoto: ?string, publishedAt: ?string}
      */
     private function card(Blog $blog): array
     {
         return [
             'title' => $blog->title,
             'slug' => $blog->slug,
+            'url' => $blog->cardUrl(),
+            'external' => $blog->isExternal(),
+            'type' => ($blog->type ?? BlogType::Article)->siteLabel(),
+            'source' => $blog->source,
             'category' => $blog->category,
             'headerPhoto' => mediaUrl($blog->header_photo),
             'publishedAt' => $this->shortDutchDate($blog),
@@ -124,7 +135,8 @@ class BlogController extends Controller
      */
     private function shortDutchDate(Blog $blog): ?string
     {
-        $date = $blog->published_at ?? $blog->created_at;
+        // Externe insights zonder publicatiedatum: geen (misleidende) aanmaakdatum tonen.
+        $date = $blog->published_at ?? ($blog->isExternal() ? null : $blog->created_at);
 
         return $date ? str_replace('.', '', $date->locale('nl')->translatedFormat('j M Y')) : null;
     }

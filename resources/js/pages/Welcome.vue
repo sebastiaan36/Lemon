@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
+import { Head, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import HomeCasesCarousel from '@/components/home/HomeCasesCarousel.vue';
 import HomeHero from '@/components/home/HomeHero.vue';
@@ -28,6 +28,7 @@ const props = withDefaults(
         heroBgImage?: string | null;
         heroFloatingImages?: (string | null)[];
         servicesIntroText?: string;
+        introStatement?: string;
         services?: HomeService[];
         cases?: HomeCase[];
         testimonialQuote?: string;
@@ -45,9 +46,10 @@ const props = withDefaults(
         metaDescription: null,
         heroTitle: 'Credible Creativity',
         heroBodyText:
-            "People love brands that live up to what they say and do. Now more than ever. We help your brand uncover its true essence and turn it into a credible, compelling story. One that creates consistently engaging experiences, wows minds, and wins hearts. From A to Z. From customers to employees. That is how you deliver on your brand promise. It's what we love to do, and what we call Credible Creativity.",
+            "People love brands that live up to what they say and do.\nNow more than ever.\nWe help your brand uncover its true essence and turn it into a credible, compelling story.\nOne that creates consistently engaging experiences, wows minds, and wins hearts.\nFrom A to Z.\nFrom customers to employees.\nThat is how you deliver on your brand promise.\nIt's what we love to do.\nThat's what we call ...",
         heroBgImage: null,
         heroFloatingImages: () => [null, null, null, null],
+        introStatement: 'Credible Creativity',
         servicesIntroText:
             'Credible Creativity delivers on your brand promise through three connected services that engage everyone from customer to employee.',
         services: () => [
@@ -141,7 +143,27 @@ const { scrollY, viewportWidth, viewportHeight, boxes, sectionProgress } =
     );
 
 // ─── Progress values (0–1) ────────────────────────────────────────────────────
-const heroProgress = sectionProgress('hero');
+// De hero is langer gemaakt voor het manifest (feedback 01-12). De
+// openingsanimatie (eerste 20% van de oude 550vh) houdt hetzelfde tempo; alleen
+// het manifest krijgt de extra scrollruimte.
+const HERO_HEIGHT_VH = 800;
+const ORIGINAL_HERO_HEIGHT_VH = 550;
+const HERO_INTRO_PROGRESS = 0.2;
+const HERO_INTRO_VH = (ORIGINAL_HERO_HEIGHT_VH - 100) * HERO_INTRO_PROGRESS;
+const heroRawProgress = sectionProgress('hero');
+const heroProgress = computed(() => {
+    const travelledVh = heroRawProgress.value * (HERO_HEIGHT_VH - 100);
+
+    if (travelledVh <= HERO_INTRO_VH) {
+        return travelledVh / (ORIGINAL_HERO_HEIGHT_VH - 100);
+    }
+
+    return (
+        HERO_INTRO_PROGRESS +
+        ((1 - HERO_INTRO_PROGRESS) * (travelledVh - HERO_INTRO_VH)) /
+            (HERO_HEIGHT_VH - 100 - HERO_INTRO_VH)
+    );
+});
 const servicesProgress = sectionProgress('services');
 
 function sy(value: number): string {
@@ -191,54 +213,6 @@ const servicesLeadProgress = computed(() => {
 
     return rangeProgress(scrollY.value, start, end);
 });
-
-const SERVICE_SCROLL_LOCK_POINTS = [0.235, 0.555, 0.805] as const;
-const SERVICE_SCROLL_LOCK_SPAN = 0.04;
-
-function withScrollLocks(
-    progress: number,
-    points: readonly number[],
-    span: number,
-): number {
-    const safeProgress = Math.max(0, Math.min(progress, 1));
-    const totalHold = Math.min(span * points.length, 0.9);
-    const moveScale = 1 / (1 - totalHold);
-    let cursor = 0;
-    let moved = 0;
-
-    for (const point of points) {
-        const start = Math.max(cursor, point - span / 2);
-        const end = Math.min(1, start + span);
-
-        if (safeProgress < start) {
-            return Math.max(
-                0,
-                Math.min((moved + (safeProgress - cursor)) * moveScale, 1),
-            );
-        }
-
-        moved += start - cursor;
-
-        if (safeProgress <= end) {
-            return Math.max(0, Math.min(moved * moveScale, 1));
-        }
-
-        cursor = end;
-    }
-
-    return Math.max(
-        0,
-        Math.min((moved + (safeProgress - cursor)) * moveScale, 1),
-    );
-}
-
-const servicesVisualProgress = computed(() =>
-    withScrollLocks(
-        servicesProgress.value,
-        SERVICE_SCROLL_LOCK_POINTS,
-        SERVICE_SCROLL_LOCK_SPAN,
-    ),
-);
 
 // Onderkant van de gele intro-tekst t.o.v. de viewport (positie van de services-kaart).
 const aboutTextBottom = computed(() => {
@@ -308,6 +282,14 @@ const teamPassProgress = computed(() => {
     );
 });
 
+// Preview voor de klant: /?team=white toont Team Lemon op wit i.p.v. geel.
+const page = usePage();
+const teamOnWhite = computed(
+    () =>
+        new URLSearchParams(page.url.split('?')[1] ?? '').get('team') ===
+        'white',
+);
+
 const resolvedClientLogos = computed(() =>
     props.clientLogos && props.clientLogos.length > 0
         ? props.clientLogos
@@ -334,7 +316,7 @@ const resolvedClientLogos = computed(() =>
 
     <HomeServicesLayers
         :services="services"
-        :visual-progress="servicesVisualProgress"
+        :visual-progress="servicesProgress"
         :lead-progress="servicesLeadProgress"
         :cases-started="casesStarted"
         :about-text-bottom="aboutTextBottom"
@@ -343,14 +325,14 @@ const resolvedClientLogos = computed(() =>
     />
 
     <!-- ═══════════════════════════════════════════════
-         HERO — 550vh sticky
+         HERO — 800vh sticky (manifest)
     ════════════════════════════════════════════════ -->
     <section
         id="home"
         ref="heroRef"
         data-pill-section="hero"
         class="bg-[#0c0c0c]"
-        style="height: 550vh"
+        :style="{ height: `${HERO_HEIGHT_VH}vh` }"
     >
         <HomeHero
             :title="heroTitle"
@@ -377,20 +359,14 @@ const resolvedClientLogos = computed(() =>
             paddingTop: `max(${sy(194)}, 110px)`,
         }"
     >
-        <!-- Figma: 50px/60px op 832px breed; schaalt mee naar ~7vw op mobiel -->
-        <p
+        <!-- Slot van het manifest ("That's what we call ...") op een eigen regel -->
+        <h2
             ref="aboutTextRef"
-            class="mx-auto text-center font-avenir text-[#101010]"
-            style="
-                width: min(832px, calc(100vw - 48px));
-                font-size: clamp(26px, 3.4vw, 50px);
-                font-weight: 400;
-                line-height: 1.2;
-                letter-spacing: -0.03em;
-            "
+            class="mx-auto px-6 text-center font-avenir text-[clamp(52px,9vw,150px)] leading-[0.92] tracking-[-0.04em] text-balance text-[#101010]"
+            style="font-weight: 900; font-style: oblique"
         >
-            {{ servicesIntroText }}
-        </p>
+            {{ introStatement }}
+        </h2>
     </section>
 
     <!-- ═══════════════════════════════════════════════
@@ -452,7 +428,8 @@ const resolvedClientLogos = computed(() =>
         id="team"
         data-pill-section="team"
         ref="teamRef"
-        style="position: relative; z-index: 10; background: #ffc700"
+        style="position: relative; z-index: 10"
+        :style="{ background: teamOnWhite ? '#ffffff' : '#ffc700' }"
     >
         <HomeTeam
             :description="teamDescription"

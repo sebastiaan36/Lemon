@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Blogs\Tables;
 
+use App\Enums\BlogType;
 use App\Enums\CaseStatus;
 use App\Models\Blog;
 use Filament\Actions\Action;
@@ -27,6 +28,12 @@ class BlogsTable
                 TextColumn::make('slug')
                     ->label('Slug')
                     ->searchable(),
+
+                TextColumn::make('type')
+                    ->label('Type')
+                    ->badge()
+                    ->formatStateUsing(fn (BlogType $state): string => $state->label())
+                    ->description(fn (Blog $record): ?string => $record->isExternal() ? 'Externe link' : null),
 
                 TextColumn::make('category')
                     ->label('Categorie')

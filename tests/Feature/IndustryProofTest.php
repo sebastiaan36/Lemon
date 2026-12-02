@@ -32,6 +32,8 @@ it('gives Lifestyle the client logos that are already in the media library', fun
 });
 
 it('passes impact stats and the latest published blogs as insights', function () {
+    Blog::query()->delete();
+
     makeBlog('Oud', '2026-01-01');
     makeBlog('Nieuw', '2026-11-01');
     makeBlog('Middel', '2026-06-01');
@@ -48,6 +50,8 @@ it('passes impact stats and the latest published blogs as insights', function ()
 });
 
 it('uses the chosen blogs in selection order when an industry picks them', function () {
+    Blog::query()->delete();
+
     $first = makeBlog('Eerste keuze', '2025-01-01');
     $second = makeBlog('Tweede keuze', '2025-02-01');
     $concept = makeBlog('Concept', '2025-03-01', CaseStatus::Concept->value);

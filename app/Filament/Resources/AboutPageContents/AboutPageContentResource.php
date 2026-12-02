@@ -164,8 +164,8 @@ class AboutPageContentResource extends Resource
                         ->itemLabel(fn (array $state): ?string => $state['name'] ?? null),
                 ]),
 
-            // ─── We're keeping ancient actual ─────────────────────────────────
-            Section::make('"We\'re keeping ancient actual"')
+            // ─── We love a great story ────────────────────────────────────────
+            Section::make('"We love a great story"')
                 ->description('Rechts van de services-sectie.')
                 ->schema([
                     TextInput::make('ancient_title_line1')
@@ -187,8 +187,8 @@ class AboutPageContentResource extends Resource
             Section::make('Our Brand Narrative Approach')
                 ->schema([
                     TextInput::make('approach_title')
-                        ->label('Titel')
-                        ->helperText('Een ™ aan het eind wordt klein en hoog weergegeven.'),
+                        ->label('Titel (optioneel)')
+                        ->helperText('Leeg = geen titel; de tekst staat dan breed in beeld. Een ™ aan het eind wordt klein en hoog weergegeven.'),
 
                     Textarea::make('approach_body')
                         ->label('Bodytekst')

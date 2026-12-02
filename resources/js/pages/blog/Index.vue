@@ -2,17 +2,14 @@
 import { Head } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import BlogCard from '@/components/blog/BlogCard.vue';
+import type { BlogCardItem } from '@/components/blog/BlogCard.vue';
 import PagePills from '@/components/PagePills.vue';
 import SiteFooter from '@/components/SiteFooter.vue';
 import SiteHeader from '@/components/SiteHeader.vue';
 
-type Blog = {
-    title: string;
-    slug: string;
+type Blog = BlogCardItem & {
     category: string | null;
-    headerPhoto: string | null;
     excerpt: string | null;
-    publishedAt: string | null;
 };
 
 const props = defineProps<{

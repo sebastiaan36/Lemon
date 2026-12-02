@@ -17,13 +17,6 @@ type IndustryCase = {
     touchpoints: string[];
 };
 
-type ApproachItem = {
-    title: string;
-    subtitle: string | null;
-    body: string | null;
-    bullets: string[];
-};
-
 type Industry = {
     name: string;
     slug: string;
@@ -32,8 +25,8 @@ type Industry = {
     whyLead: string | null;
     whyBody: string | null;
     cases: IndustryCase[];
-    approachTitle: string | null;
-    approachItems: ApproachItem[];
+    approachUrl: string | null;
+    approachButtonText: string;
     beliefTitle: string | null;
     beliefBody: string | null;
     beliefHighlight: string | null;
@@ -48,7 +41,13 @@ type Industry = {
     impactBody: string | null;
     impactStats: { value: string; label: string }[];
     insightsTitle: string | null;
-    insights: { title: string; slug: string; category: string | null }[];
+    insights: {
+        title: string;
+        slug: string;
+        url: string;
+        external: boolean;
+        category: string | null;
+    }[];
 };
 
 const props = defineProps<{
@@ -269,50 +268,33 @@ onBeforeUnmount(() => {
                     />
                 </div>
 
-                <template v-if="industry.approachItems.length">
-                    <h3
-                        v-if="industry.approachTitle"
-                        class="mt-16 font-avenir text-[clamp(26px,2.07vw,34px)] leading-[1.12] font-black tracking-[-0.03em] text-[#ffc700] italic lg:mt-[68px]"
+                <!-- De approach staat op een eigen pagina (feedback 01-12); hier alleen de knop. -->
+                <Link
+                    v-if="industry.approachUrl"
+                    :href="industry.approachUrl"
+                    class="group mt-12 inline-flex h-[62px] items-center gap-4 rounded-[30px] border border-white/60 pr-3 pl-8 font-avenir text-[18px] tracking-[-0.03em] text-white transition-colors hover:border-[#ffc700] hover:text-[#ffc700] lg:mt-[68px]"
+                >
+                    {{ industry.approachButtonText }}
+                    <span
+                        class="flex size-[40px] items-center justify-center rounded-full bg-[#ffc700] text-black transition-transform duration-300 group-hover:translate-x-1"
                     >
-                        {{ industry.approachTitle }}
-                    </h3>
-                    <ol class="mt-8 max-w-[936px] space-y-[29px]">
-                        <li
-                            v-for="(item, i) in industry.approachItems"
-                            :key="item.title"
-                            class="rounded-[15px] border border-white/30 px-6 py-8 font-avenir md:px-[60px] md:pt-[44px] md:pb-[48px]"
+                        <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 18 18"
+                            fill="none"
+                            aria-hidden="true"
                         >
-                            <h4
-                                class="text-[clamp(30px,2.93vw,48px)] leading-[1.1] font-black tracking-[-0.03em] italic"
-                            >
-                                {{ i + 1 }}. {{ item.title }}
-                            </h4>
-                            <p
-                                v-if="item.subtitle"
-                                class="mt-2 text-[clamp(20px,1.71vw,28px)] leading-[1.357] tracking-[-0.03em] text-[#ffc700]"
-                            >
-                                {{ item.subtitle }}
-                            </p>
-                            <p
-                                v-if="item.body"
-                                class="mt-1 text-[clamp(17px,1.34vw,22px)] leading-[1.455] tracking-[-0.03em] text-[#b8b8b8]"
-                            >
-                                {{ item.body }}
-                            </p>
-                            <ul
-                                v-if="item.bullets.length"
-                                class="list-disc pl-[33px] text-[clamp(17px,1.34vw,22px)] leading-[1.455] tracking-[-0.03em] text-[#b8b8b8]"
-                            >
-                                <li
-                                    v-for="bullet in item.bullets"
-                                    :key="bullet"
-                                >
-                                    {{ bullet }}
-                                </li>
-                            </ul>
-                        </li>
-                    </ol>
-                </template>
+                            <path
+                                d="M3 9h12M15 9l-5-5M15 9l-5 5"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        </svg>
+                    </span>
+                </Link>
 
                 <div
                     v-if="industry.beliefBody || industry.beliefHighlight"
@@ -483,8 +465,17 @@ onBeforeUnmount(() => {
                                 v-for="post in industry.insights"
                                 :key="post.slug"
                             >
-                                <Link
-                                    :href="`/blog/${post.slug}`"
+                                <component
+                                    :is="post.external ? 'a' : Link"
+                                    :href="post.url"
+                                    :target="
+                                        post.external ? '_blank' : undefined
+                                    "
+                                    :rel="
+                                        post.external
+                                            ? 'noopener noreferrer'
+                                            : undefined
+                                    "
                                     class="group flex items-center justify-between gap-6 border-t border-white/15 py-5 text-white"
                                 >
                                     <span>
@@ -516,7 +507,7 @@ onBeforeUnmount(() => {
                                             stroke-linejoin="round"
                                         />
                                     </svg>
-                                </Link>
+                                </component>
                             </li>
                         </ul>
                     </div>

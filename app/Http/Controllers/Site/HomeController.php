@@ -56,6 +56,7 @@ class HomeController extends Controller
             'heroBgImage' => $heroBgImage,
             'heroFloatingImages' => mediaUrls($content->hero_floating_images),
             'servicesIntroText' => $content->services_intro_text,
+            'introStatement' => $content->intro_statement ?: 'Credible Creativity',
             'services' => $this->services($content->services ?? []),
             'servicesVideo' => $servicesVideo ? [
                 'url' => $servicesVideo['url'],
