@@ -26,9 +26,9 @@ it('seeds the HCOB impact block for Financial services', function () {
         ->and($industry->insights_title)->toBe('Insights');
 });
 
-it('gives Lifestyle the client logos that are already in the media library', function () {
+it('gives Lifestyle its own client logos, topped up to four with placeholders', function () {
     expect(collect(Industry::query()->where('slug', 'lifestyle')->value('proof_logos'))->pluck('name')->all())
-        ->toBe(['Cortina', 'Loods 5']);
+        ->toBe(['Cortina', 'Loods 5', 'Delta', 'Vattenfall']);
 });
 
 it('passes impact stats and the latest published blogs as insights', function () {

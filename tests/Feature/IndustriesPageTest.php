@@ -210,6 +210,6 @@ it('gives every seeded industry the same proof block with placeholder figures an
     foreach ($industries as $industry) {
         expect($industry->proof_title)->toBe('Proof that counts')
             ->and($industry->impact_stats)->toHaveCount(4)
-            ->and($industry->proof_logos)->not->toBeEmpty();
+            ->and($industry->proof_logos)->toHaveCount(4);
     }
 });
