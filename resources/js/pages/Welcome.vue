@@ -282,7 +282,8 @@ const teamPassProgress = computed(() => {
     );
 });
 
-// Preview voor de klant: /?team=white toont Team Lemon op wit i.p.v. geel.
+// Preview voor de klant: /?team=white toont de titel "Team Lemon" wit op de gele
+// achtergrond (feedback 04-12: titel wit i.p.v. achtergrond); bodytekst blijft zwart.
 const page = usePage();
 const teamOnWhite = computed(
     () =>
@@ -428,8 +429,7 @@ const resolvedClientLogos = computed(() =>
         id="team"
         data-pill-section="team"
         ref="teamRef"
-        style="position: relative; z-index: 10"
-        :style="{ background: teamOnWhite ? '#ffffff' : '#ffc700' }"
+        style="position: relative; z-index: 10; background: #ffc700"
     >
         <HomeTeam
             :description="teamDescription"
@@ -439,6 +439,7 @@ const resolvedClientLogos = computed(() =>
             :pass-progress="teamPassProgress"
             :viewport-width="viewportWidth"
             :viewport-height="viewportHeight"
+            :title-white="teamOnWhite"
         />
     </section>
 

@@ -14,6 +14,8 @@ const props = defineProps<{
     passProgress: number;
     viewportWidth: number;
     viewportHeight: number;
+    /** Kleur van "Team Lemon" (preview /?team=white: wit op geel). */
+    titleWhite?: boolean;
 }>();
 
 type Rect = {
@@ -184,7 +186,8 @@ function photoStyle(index: number): CSSProperties {
     <div class="relative w-full overflow-x-clip" :style="containerStyle">
         <!-- "Team Lemon" — grote achtergrondtekst (Figma node 1:1777) -->
         <p
-            class="pointer-events-none absolute z-10 text-center font-avenir whitespace-nowrap text-black select-none"
+            class="pointer-events-none absolute z-10 text-center font-avenir whitespace-nowrap select-none"
+            :class="titleWhite ? 'text-white' : 'text-black'"
             style="font-weight: 900; font-style: oblique"
             :style="titleStyle"
             aria-hidden="true"
