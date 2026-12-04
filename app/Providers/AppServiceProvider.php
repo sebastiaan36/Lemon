@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Livewire\CuratorPanel;
 use App\Models\User;
 use App\Services\BunnyStream;
 use App\Support\MediaResolver;
@@ -14,14 +15,10 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Livewire\Livewire;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Maximum upload size for media, in kilobytes (50 MB).
-     */
-    private const int MEDIA_MAX_UPLOAD_SIZE = 50 * 1024;
-
     public function register(): void
     {
         $this->app->scoped(MediaResolver::class);
@@ -64,10 +61,17 @@ class AppServiceProvider extends ServiceProvider
 
     protected function configureMediaUploads(): void
     {
-        Curator::maxSize(self::MEDIA_MAX_UPLOAD_SIZE);
+        // In kilobytes. Keep this at or below what the web server accepts, so FilePond
+        // rejects an oversized file up front instead of a failed upload request.
+        $maxSize = (int) config('app.media_max_upload_mb') * 1024;
+
+        Curator::maxSize($maxSize);
 
         CuratorPicker::configureUsing(
-            fn (CuratorPicker $picker): CuratorPicker => $picker->maxSize(self::MEDIA_MAX_UPLOAD_SIZE),
+            fn (CuratorPicker $picker): CuratorPicker => $picker->maxSize($maxSize),
         );
+
+        // Media browser modal with an image/video filter (overrides Curator's registration).
+        Livewire::component('curator-panel', CuratorPanel::class);
     }
 }

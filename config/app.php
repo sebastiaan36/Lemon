@@ -123,4 +123,16 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Media Upload Limit
+    |--------------------------------------------------------------------------
+    |
+    | Maximum size per file (in MB) for uploads in the CMS media library.
+    | Must not exceed what the web server accepts for a request body.
+    |
+    */
+
+    'media_max_upload_mb' => (int) env('MEDIA_MAX_UPLOAD_MB', 128),
+
 ];
