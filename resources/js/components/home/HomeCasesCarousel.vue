@@ -64,6 +64,27 @@ const CARD_SIZES = computed(() =>
     })),
 );
 
+// De titel staat precies midden tussen de bovenkant van het blok en de bovenkant
+// van de hoogste kaart (feedback 04-12), maar nooit onder logo/menu.
+const titleRef = ref<HTMLElement | null>(null);
+const titleShift = ref(0);
+const TITLE_MIN_TOP = 80;
+
+function positionTitle(): void {
+    const title = titleRef.value;
+    const area = carouselAreaRef.value;
+
+    if (!title || !area) {
+        return;
+    }
+
+    const tallest = Math.max(...CARD_SIZES.value.map((size) => size.height));
+    const cardsTop = area.offsetTop + (area.offsetHeight - tallest) / 2;
+    const top = Math.max(TITLE_MIN_TOP, cardsTop / 2 - title.offsetHeight / 2);
+
+    titleShift.value = top - title.offsetTop;
+}
+
 onMounted(() => {
     if (!carouselAreaRef.value || typeof ResizeObserver === 'undefined') {
         return;
@@ -71,9 +92,12 @@ onMounted(() => {
 
     carouselAreaObserver = new ResizeObserver(([entry]) => {
         carouselAreaHeight.value = entry.contentRect.height;
+        positionTitle();
     });
     carouselAreaObserver.observe(carouselAreaRef.value);
 });
+
+watch(CARD_SIZES, positionTitle, { flush: 'post' });
 
 onUnmounted(() => carouselAreaObserver?.disconnect());
 const CARD_GAP = computed(() => (isCompact.value ? 16 : 32));
@@ -300,6 +324,8 @@ function onCaseMouseLeave(displayIndex: number): void {
         class="relative flex h-full flex-col overflow-hidden bg-[#0c0c0c] pt-[clamp(88px,14vh,180px)] pb-[clamp(48px,10vh,150px)]"
     >
         <h2
+            ref="titleRef"
+            :style="{ transform: `translateY(${titleShift}px)` }"
             class="text-center font-avenir text-[48px] leading-[1] tracking-[-0.03em] text-white md:text-[80px] md:leading-[71px]"
             style="font-weight: 700; font-style: oblique"
         >
