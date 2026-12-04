@@ -65,10 +65,12 @@ class AppServiceProvider extends ServiceProvider
         // rejects an oversized file up front instead of a failed upload request.
         $maxSize = (int) config('app.media_max_upload_mb') * 1024;
 
+        // Keep the original file name (slugged) for SEO; Media::creating makes it unique.
         Curator::maxSize($maxSize);
+        Curator::preserveFilenames();
 
         CuratorPicker::configureUsing(
-            fn (CuratorPicker $picker): CuratorPicker => $picker->maxSize($maxSize),
+            fn (CuratorPicker $picker): CuratorPicker => $picker->maxSize($maxSize)->preserveFilenames(),
         );
 
         // Media browser modal with an image/video filter (overrides Curator's registration).

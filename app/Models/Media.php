@@ -8,6 +8,7 @@ use App\Jobs\UploadVideoToBunnyStream;
 use App\Models\Concerns\LogsActivity;
 use App\Support\ImageVariants;
 use App\Support\MediaCacheWarmer;
+use App\Support\MediaFilename;
 use App\Support\SvgSanitizer;
 use App\Support\VideoPoster;
 use App\Support\VideoStream;
@@ -34,20 +35,7 @@ class Media extends CuratorMedia
                 $media->size = Storage::disk($media->disk)->size($media->path);
             }
 
-            $suffix = random_int(100000, 999999);
-            $newName = $media->name.'-'.$suffix;
-            $needle = $media->name.'.'.$media->ext;
-            $pos = strrpos($media->path, $needle);
-
-            if ($pos === false) {
-                return;
-            }
-
-            $newPath = substr_replace($media->path, $newName.'.'.$media->ext, $pos, strlen($needle));
-
-            Storage::disk($media->disk)->move($media->path, $newPath);
-            $media->name = $newName;
-            $media->path = $newPath;
+            MediaFilename::assign($media);
         });
 
         static::updating(function (self $media): void {
