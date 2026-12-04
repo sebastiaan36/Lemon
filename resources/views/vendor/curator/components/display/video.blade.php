@@ -4,14 +4,20 @@
     'lazy' => true,
 ])
 
+@php($posterUrl = \App\Support\VideoPoster::thumbnailUrl($item ?? null))
 <video
     src="{{ $item->url }}"
     @if ($controls)
         controls
     @endif
-    preload="metadata"
+    @if ($posterUrl)
+        poster="{{ $posterUrl }}"
+        preload="metadata"
+    @else
+        preload="metadata"
+        onloadedmetadata="this.currentTime=0.001"
+    @endif
     muted
     playsinline
-    onloadedmetadata="this.currentTime=0.001"
     {{ $attributes->merge() }}
 ></video>

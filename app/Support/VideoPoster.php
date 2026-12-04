@@ -104,6 +104,36 @@ class VideoPoster
         return $posters;
     }
 
+    /**
+     * Public URL of the smallest poster at least $minWidth wide (else the largest),
+     * for admin thumbnails. Accepts the model or its array/object form, as
+     * Curator's views pass either.
+     */
+    public static function thumbnailUrl(array|object|null $item, int $minWidth = 400): ?string
+    {
+        if ($item === null) {
+            return null;
+        }
+
+        $data = $item instanceof Media ? $item->only(['disk', 'custom_properties']) : (array) $item;
+        $properties = $data['custom_properties'] ?? [];
+
+        if (is_string($properties)) {
+            $properties = json_decode($properties, true) ?: [];
+        }
+
+        $posters = is_array($properties['poster'] ?? null) ? array_filter($properties['poster'], 'is_string') : [];
+
+        if ($posters === []) {
+            return null;
+        }
+
+        ksort($posters);
+        $path = collect($posters)->first(fn (string $path, int $width): bool => $width >= $minWidth) ?? end($posters);
+
+        return Storage::disk($data['disk'] ?? 'public')->url($path);
+    }
+
     public static function exists(Media $media): bool
     {
         return self::widths($media) !== [];

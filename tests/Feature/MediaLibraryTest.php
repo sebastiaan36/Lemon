@@ -4,7 +4,9 @@ use App\Filament\Curator\Pages\ListMedia;
 use App\Models\Media;
 use App\Models\User;
 use App\Support\MediaCacheWarmer;
+use App\Support\VideoPoster;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 
 uses(RefreshDatabase::class);
@@ -78,4 +80,26 @@ it('switches the media type with the quick buttons', function () {
         ->assertCanSeeTableRecords([$video, $image])
         ->call('setMediaTypeFilter', 'bogus')
         ->assertCanSeeTableRecords([$video, $image]);
+});
+
+it('shows the generated poster as video thumbnail in the media library', function () {
+    // Set after creating: the upload hooks (re)generate posters on create.
+    $video = makeMedia();
+    $video->forceFill(['custom_properties' => ['poster' => [
+        640 => 'voorbeeld-poster-640w.webp',
+        1280 => 'voorbeeld-poster-1280w.webp',
+    ]]])->saveQuietly();
+
+    Livewire::test(ListMedia::class)
+        ->assertSeeHtml('poster="'.Storage::disk('public')->url('voorbeeld-poster-640w.webp').'"')
+        ->assertSeeHtml('preload="none"');
+});
+
+it('picks the smallest poster that is wide enough', function () {
+    $urls = fn (array $posters, int $min) => VideoPoster::thumbnailUrl(['disk' => 'public', 'custom_properties' => ['poster' => $posters]], $min);
+
+    expect($urls([1280 => 'b.webp', 640 => 'a.webp'], 400))->toEndWith('/a.webp')
+        ->and($urls([640 => 'a.webp', 1280 => 'b.webp'], 1000))->toEndWith('/b.webp')
+        ->and($urls([640 => 'a.webp'], 2000))->toEndWith('/a.webp')
+        ->and(VideoPoster::thumbnailUrl(['disk' => 'public', 'custom_properties' => []]))->toBeNull();
 });

@@ -34,15 +34,22 @@
         }}
     />
 @elseif (curator()->isVideo($item->ext))
+    @php($posterUrl = \App\Support\VideoPoster::thumbnailUrl($item))
     <video
         src="{{ $item->url }}"
         @if ($player && $controls)
             controls
         @endif
-        preload="metadata"
+        @if ($posterUrl)
+            {{-- Generated still: shows instantly without downloading the video itself. --}}
+            poster="{{ $posterUrl }}"
+            preload="{{ $player ? 'metadata' : 'none' }}"
+        @else
+            preload="metadata"
+            onloadedmetadata="this.currentTime=0.001"
+        @endif
         muted
         playsinline
-        onloadedmetadata="this.currentTime=0.001"
         {{
             $attributes
                 ->except(['src', 'controls', 'lazy', 'item'])
