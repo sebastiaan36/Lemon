@@ -132,3 +132,22 @@ it('passes the hero background video from the CMS', function () {
             ->where('heroBgImage.type', 'video')
             ->where('heroBgImage.url', fn (string $url) => str_ends_with($url, '.mp4')));
 });
+
+it('hides concept cases from industries also for logged-in admins', function () {
+    Industry::query()->delete();
+
+    $published = CaseStudy::factory()->published()->create(['name' => 'Open case']);
+    $concept = CaseStudy::factory()->concept()->create(['name' => 'Secret case']);
+
+    Industry::factory()->create([
+        'name' => 'Retail',
+        'cases' => [(string) $concept->id, (string) $published->id],
+    ]);
+
+    $this->actingAs(User::factory()->create())
+        ->get('/industries')
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page
+            ->has('industries.0.cases', 1)
+            ->where('industries.0.cases.0.slug', $published->slug));
+});

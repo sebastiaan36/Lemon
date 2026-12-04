@@ -119,3 +119,28 @@ it('passes a result stat suffix to the single case page', function () {
     expect($response->viewData('page')['props']['caseStudy']['resultsStats'][0])
         ->toMatchArray(['value' => '80', 'suffix' => 'k']);
 });
+
+it('never lists concept cases on other pages, also not for logged-in admins', function () {
+    $published = CaseStudy::factory()->published()->create(['is_featured' => true]);
+    $concept = CaseStudy::factory()->concept()->create(['is_featured' => true]);
+
+    $this->actingAs(User::factory()->create());
+
+    $this->get(route('cases.index'))
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page
+            ->where('cases', fn ($cases) => collect($cases)->pluck('slug')->contains($published->slug)
+                && ! collect($cases)->pluck('slug')->contains($concept->slug)));
+
+    $this->get(route('cases.show', $published))
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page
+            ->where('moreCases', fn ($cases) => ! collect($cases)->pluck('slug')->contains($concept->slug)));
+
+    $this->get('/')
+        ->assertOk()
+        ->assertDontSee($concept->slug);
+
+    // The concept itself stays previewable on its own URL.
+    $this->get(route('cases.show', $concept))->assertOk();
+});

@@ -11,8 +11,9 @@ class CaseStudyController extends Controller
 {
     public function index(): Response
     {
+        // Concepts are only previewable on their own URL, never listed (also not for admins).
         $cases = CaseStudy::query()
-            ->when(! $this->canViewConcepts(), fn ($query) => $query->published())
+            ->published()
             ->orderBy('sort_order')
             ->orderBy('id')
             ->get();

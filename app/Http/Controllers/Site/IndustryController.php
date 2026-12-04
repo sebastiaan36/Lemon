@@ -32,9 +32,10 @@ class IndustryController extends Controller
             ->unique()
             ->values();
 
+        // Concept cases never show up on other pages, also not for admins.
         $cases = CaseStudy::query()
             ->whereKey($caseIds->all())
-            ->when(! $this->canViewConcepts(), fn ($query) => $query->published())
+            ->published()
             ->get()
             ->keyBy(fn (CaseStudy $case): string => (string) $case->getKey());
 
