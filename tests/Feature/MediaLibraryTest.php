@@ -61,3 +61,21 @@ it('does not try to generate thumbnails for videos', function () {
 
     expect(MediaCacheWarmer::warm($video))->toBeFalse();
 });
+
+it('switches the media type with the quick buttons', function () {
+    $video = makeMedia();
+    $image = makeMedia(['name' => 'foto', 'path' => 'foto.jpg', 'ext' => 'jpg', 'type' => 'image/jpeg']);
+
+    Livewire::test(ListMedia::class)
+        ->assertSee('Afbeeldingen')
+        ->call('setMediaTypeFilter', 'image')
+        ->assertCanSeeTableRecords([$image])
+        ->assertCanNotSeeTableRecords([$video])
+        ->call('setMediaTypeFilter', 'video')
+        ->assertCanSeeTableRecords([$video])
+        ->assertCanNotSeeTableRecords([$image])
+        ->call('setMediaTypeFilter', '')
+        ->assertCanSeeTableRecords([$video, $image])
+        ->call('setMediaTypeFilter', 'bogus')
+        ->assertCanSeeTableRecords([$video, $image]);
+});
