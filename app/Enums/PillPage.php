@@ -74,7 +74,7 @@ enum PillPage: string
             ],
             self::CxbyEx => [
                 'hero' => 'Hero',
-                'narrative' => 'Narrative-tekst',
+                'narrative' => 'Ruimte na intro',
                 'case' => 'Case-blok',
                 'body' => 'Tekstkolommen',
                 'quote' => 'Quote',

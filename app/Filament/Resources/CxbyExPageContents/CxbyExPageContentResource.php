@@ -54,16 +54,12 @@ class CxbyExPageContentResource extends Resource
                     Textarea::make('hero_subtitle')
                         ->label('Ondertitel (wit, onder CXbyEX)')
                         ->rows(3),
-                ])->columns(1),
 
-            Section::make('Brand narrative')
-                ->description('De grote vervagende tekst op de gele achtergrond.')
-                ->schema([
                     Textarea::make('narrative_text')
-                        ->label('Tekst')
-                        ->rows(4)
-                        ->columnSpanFull(),
-                ]),
+                        ->label('Tweede alinea (wit, onder de ondertitel)')
+                        ->helperText('Stond eerst in het gele blok; dat is nu een lege strook tussen intro en case.')
+                        ->rows(4),
+                ])->columns(1),
 
             Section::make('Case study kaart')
                 ->description('De grote donkere afbeeldingskaart met case voorbeeld.')

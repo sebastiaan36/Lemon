@@ -79,65 +79,15 @@ function updateHeroProgress(): void {
     );
 }
 
-// ─── Brand narrative: tekst scrollt 1:1 door een vaste fade-band (zelfde effect als de hero-bodytekst op home/about) ───
-const narrativeRef = ref<HTMLElement | null>(null);
-const narrativeTextRef = ref<HTMLElement | null>(null);
-const narrativeTextHeight = ref(0);
-const narrativeTranslate = ref(0);
-
-// Fade aan boven- en onderkant van de band; solide in het midden.
-const NARRATIVE_GRADIENT =
-    'linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.35) 24%, black 42%, black 58%, rgba(0, 0, 0, 0.35) 76%, transparent 100%)';
-
-function measureNarrative(): void {
-    if (narrativeTextRef.value) {
-        narrativeTextHeight.value = narrativeTextRef.value.offsetHeight;
-    }
-}
-
-function updateNarrative(): void {
-    const el = narrativeRef.value;
-
-    if (!el) {
-        return;
-    }
-
-    const rect = el.getBoundingClientRect();
-    const scrollRange = rect.height - window.innerHeight;
-
-    if (scrollRange <= 0) {
-        narrativeTranslate.value = 0;
-
-        return;
-    }
-
-    // rect.top loopt van 0 (net vastgepind) → -scrollRange; tekst beweegt 1:1 omhoog door de band.
-    const scrolled = Math.max(0, Math.min(scrollRange, -rect.top));
-    narrativeTranslate.value = scrollRange / 2 - scrolled;
-}
-
-function onNarrativeScroll(): void {
-    updateNarrative();
-    updateHeroProgress();
-}
-
-function onNarrativeResize(): void {
-    measureNarrative();
-    updateNarrative();
-    updateHeroProgress();
-}
-
 onMounted(() => {
-    measureNarrative();
-    updateNarrative();
     updateHeroProgress();
-    window.addEventListener('scroll', onNarrativeScroll, { passive: true });
-    window.addEventListener('resize', onNarrativeResize, { passive: true });
+    window.addEventListener('scroll', updateHeroProgress, { passive: true });
+    window.addEventListener('resize', updateHeroProgress, { passive: true });
 });
 
 onUnmounted(() => {
-    window.removeEventListener('scroll', onNarrativeScroll);
-    window.removeEventListener('resize', onNarrativeResize);
+    window.removeEventListener('scroll', updateHeroProgress);
+    window.removeEventListener('resize', updateHeroProgress);
 });
 </script>
 
@@ -191,6 +141,13 @@ onUnmounted(() => {
                     class="mt-6 max-w-[840px] font-avenir text-[18px] leading-[1.3] tracking-[-0.02em] text-white md:mt-8 md:text-[22px] lg:text-[29px]"
                 >
                     {{ heroSubtitle }}
+                </p>
+                <!-- Feedback 04-12: de tekst uit het gele blok staat nu in de intro. -->
+                <p
+                    v-if="narrativeText"
+                    class="mt-4 max-w-[840px] font-avenir text-[18px] leading-[1.3] tracking-[-0.02em] text-white md:mt-6 md:text-[22px] lg:text-[29px]"
+                >
+                    {{ narrativeText }}
                 </p>
             </div>
 
@@ -296,32 +253,14 @@ onUnmounted(() => {
 
         <div id="cxbyex-content" />
 
-        <!-- ============ BRAND NARRATIVE (tekst scrollt door een vaste fade-band) ============ -->
+        <!-- ============ ADEMRUIMTE ============
+             Feedback 04-12: het gele blok is een korte lege strook tussen intro en case;
+             de tekst staat in de intro. Houdt data-pill-section voor de pills. -->
         <section
             data-pill-section="narrative"
-            v-if="narrativeText"
-            ref="narrativeRef"
-            class="relative"
-            :style="{ height: `calc(100vh + ${narrativeTextHeight}px)` }"
-        >
-            <div
-                class="sticky top-0 flex h-screen items-center justify-center overflow-hidden px-6 md:px-[59px]"
-                :style="{
-                    maskImage: NARRATIVE_GRADIENT,
-                    WebkitMaskImage: NARRATIVE_GRADIENT,
-                }"
-            >
-                <p
-                    ref="narrativeTextRef"
-                    class="mx-auto max-w-[971px] text-center font-avenir text-[26px] leading-[36px] tracking-[-0.03em] text-black md:text-[38px] md:leading-[50px] lg:text-[50px] lg:leading-[60px]"
-                    :style="{
-                        transform: `translateY(${narrativeTranslate}px)`,
-                    }"
-                >
-                    {{ narrativeText }}
-                </p>
-            </div>
-        </section>
+            aria-hidden="true"
+            class="h-[72px] md:h-[110px] lg:h-[160px]"
+        />
 
         <!-- ============ CASE STUDY CARD ============ -->
         <section
