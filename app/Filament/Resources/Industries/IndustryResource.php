@@ -100,16 +100,6 @@ class IndustryResource extends Resource
                         ->rows(6),
                 ]),
 
-            Section::make('Cases')
-                ->schema([
-                    Select::make('cases')
-                        ->label('Cases (carrousel)')
-                        ->multiple()
-                        ->searchable()
-                        ->options(fn (): array => CaseStudy::query()->orderBy('name')->pluck('name', 'id')->all())
-                        ->helperText('Volgorde = selectievolgorde. Conceptcases worden voor bezoekers verborgen.'),
-                ]),
-
             Section::make('Our approach (eigen pagina)')
                 ->description('Met stappen ingevuld krijgt de branche een eigen approach-pagina (/industries/{slug}/approach) en een knop ernaartoe op de Industries-pagina.')
                 ->schema([
@@ -188,16 +178,32 @@ class IndustryResource extends Resource
                         ->label('Rand-knop: link'),
                 ])->columns(2),
 
-            Section::make('Impact')
-                ->description('Uitgelichte case met cijfers, onder de "Proof"-titel. Zonder cijfers wordt het blok niet getoond.')
+            Section::make('Proof: case en cijfers')
+                ->description('Onder de "Proof"-titel: eerst de case (beeld dat doorklikt naar de case, met titel en tekst), daarna de cijfers.')
                 ->schema([
+                    TextInput::make('proof_title')
+                        ->label('Proof-titel (geel)')
+                        ->placeholder('Proof that counts')
+                        ->maxLength(80),
+
+                    Select::make('impact_case_id')
+                        ->label('Case')
+                        ->searchable()
+                        ->options(fn (): array => CaseStudy::query()->orderBy('name')->pluck('name', 'id')->all())
+                        ->helperText('Het beeld linkt naar deze case. Conceptcases worden niet getoond.'),
+
+                    CuratorPicker::make('impact_media')
+                        ->label('Beeld')
+                        ->acceptedFileTypes(['image/*', 'video/*'])
+                        ->helperText('Leeg = de homepage-foto of -video van de case.'),
+
                     TextInput::make('impact_title')
-                        ->label('Case-titel')
+                        ->label('Titel')
                         ->placeholder('HCOB | Trust Through Every Touchpoint')
                         ->maxLength(120),
 
                     Textarea::make('impact_body')
-                        ->label('Case-tekst')
+                        ->label('Tekst')
                         ->rows(4)
                         ->helperText('Enter = nieuwe regel.'),
 
@@ -240,10 +246,6 @@ class IndustryResource extends Resource
 
             Section::make('Klantlogo\'s')
                 ->schema([
-                    TextInput::make('proof_title')
-                        ->label('Titel (geel)')
-                        ->maxLength(80),
-
                     Repeater::make('proof_logos')
                         ->label('Logo\'s (wit op zwart)')
                         ->schema([

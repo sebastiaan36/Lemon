@@ -38,17 +38,22 @@ it('hides concept industries and concept cases from guests', function () {
     Industry::factory()->create([
         'name' => 'Retail',
         'sort_order' => 1,
-        'cases' => [(string) $concept->id, (string) $published->id],
+        'impact_case_id' => (string) $published->id,
     ]);
-    Industry::factory()->concept()->create(['name' => 'Hidden industry', 'sort_order' => 2]);
+    Industry::factory()->create([
+        'name' => 'Travel',
+        'sort_order' => 2,
+        'impact_case_id' => (string) $concept->id,
+    ]);
+    Industry::factory()->concept()->create(['name' => 'Hidden industry', 'sort_order' => 3]);
 
     $this->get('/industries')
         ->assertOk()
         ->assertInertia(fn ($page) => $page
-            ->has('industries', 1)
+            ->has('industries', 2)
             ->where('industries.0.name', 'Retail')
-            ->has('industries.0.cases', 1)
-            ->where('industries.0.cases.0.slug', $published->slug))
+            ->where('industries.0.impactCase.slug', $published->slug)
+            ->where('industries.1.impactCase', null))
         ->assertDontSee('Secret case')
         ->assertDontSee('Hidden industry');
 });
@@ -139,15 +144,60 @@ it('hides concept cases from industries also for logged-in admins', function () 
     $published = CaseStudy::factory()->published()->create(['name' => 'Open case']);
     $concept = CaseStudy::factory()->concept()->create(['name' => 'Secret case']);
 
-    Industry::factory()->create([
-        'name' => 'Retail',
-        'cases' => [(string) $concept->id, (string) $published->id],
-    ]);
+    Industry::factory()->create(['name' => 'Retail', 'sort_order' => 1, 'impact_case_id' => (string) $published->id]);
+    Industry::factory()->create(['name' => 'Travel', 'sort_order' => 2, 'impact_case_id' => (string) $concept->id]);
 
     $this->actingAs(User::factory()->create())
         ->get('/industries')
         ->assertOk()
         ->assertInertia(fn ($page) => $page
-            ->has('industries.0.cases', 1)
-            ->where('industries.0.cases.0.slug', $published->slug));
+            ->where('industries.0.impactCase.slug', $published->slug)
+            ->where('industries.1.impactCase', null));
+});
+
+it('shows the proof case with its own image, linking to the case', function () {
+    Industry::query()->delete();
+    Storage::fake('public');
+
+    $case = CaseStudy::factory()->published()->create(['name' => 'Delta Air Lines', 'client_name' => null]);
+    $image = Media::query()->create([
+        'disk' => 'public', 'directory' => null, 'visibility' => 'public',
+        'name' => 'delta-proof', 'path' => 'delta-proof.jpg', 'ext' => 'jpg',
+        'type' => 'image/jpeg', 'size' => 1, 'title' => 'Delta proof',
+    ]);
+
+    Industry::factory()->create([
+        'name' => 'Aviation',
+        'impact_case_id' => (string) $case->id,
+        'impact_media' => (string) $image->id,
+        'impact_title' => 'Delta | Crew first',
+    ]);
+
+    $this->get('/industries')
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page
+            ->where('industries.0.impactCase.slug', $case->slug)
+            ->where('industries.0.impactCase.name', 'Delta Air Lines')
+            ->where('industries.0.impactCase.photo', fn ($url) => str_contains((string) $url, 'delta-proof'))
+            ->where('industries.0.impactCase.video', null)
+            ->missing('industries.0.cases'));
+});
+
+it('shows a proof image without a case as an unlinked image', function () {
+    Industry::query()->delete();
+    Storage::fake('public');
+
+    $image = Media::query()->create([
+        'disk' => 'public', 'directory' => null, 'visibility' => 'public',
+        'name' => 'hcob', 'path' => 'hcob.jpg', 'ext' => 'jpg',
+        'type' => 'image/jpeg', 'size' => 1, 'title' => 'HCOB',
+    ]);
+
+    Industry::factory()->create(['name' => 'Financial services', 'impact_media' => (string) $image->id]);
+
+    $this->get('/industries')
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page
+            ->where('industries.0.impactCase.slug', null)
+            ->where('industries.0.impactCase.photo', fn ($url) => filled($url)));
 });

@@ -25,16 +25,9 @@ class IndustryController extends Controller
             ->orderBy('id')
             ->get();
 
-        $caseIds = $industries
-            ->flatMap(fn (Industry $industry): array => $industry->cases ?? [])
-            ->filter()
-            ->map(fn (mixed $id): string => (string) $id)
-            ->unique()
-            ->values();
-
         // Concept cases never show up on other pages, also not for admins.
         $cases = CaseStudy::query()
-            ->whereKey($caseIds->all())
+            ->whereKey($industries->pluck('impact_case_id')->filter()->unique()->values()->all())
             ->published()
             ->get()
             ->keyBy(fn (CaseStudy $case): string => (string) $case->getKey());
@@ -63,6 +56,7 @@ class IndustryController extends Controller
             $content->cta_avatar,
             $cases->pluck('homepage_photo_id')->all(),
             $cases->pluck('homepage_video_id')->all(),
+            $industries->pluck('impact_media')->all(),
             $industries->flatMap(fn (Industry $industry): array => collect($industry->proof_logos ?? [])->pluck('logo')->all())->all(),
         );
 
@@ -82,6 +76,44 @@ class IndustryController extends Controller
     }
 
     /**
+     * The case in the proof block: its own image (or the case's homepage media),
+     * linking to the case when it is published.
+     *
+     * @param  Collection<string, CaseStudy>  $cases
+     * @return array{name: string|null, slug: string|null, photo: string|null, video: string|null, autoplayVideo: bool, touchpoints: array<int, string>}|null
+     */
+    private function impactCase(Industry $industry, Collection $cases): ?array
+    {
+        $case = $cases->get((string) $industry->impact_case_id);
+        $media = mediaItem($industry->impact_media);
+
+        if ($media !== null) {
+            $isVideo = str_starts_with((string) $media['type'], 'video/');
+            $photo = $isVideo ? null : $media['url'];
+            $video = $isVideo ? $media['url'] : null;
+        } elseif ($case !== null) {
+            $photo = mediaUrl($case->homepage_photo_id);
+            $video = mediaUrl($case->homepage_video_id);
+        } else {
+            return null;
+        }
+
+        if ($case === null && $photo === null && $video === null) {
+            return null;
+        }
+
+        return [
+            'name' => $case ? ($case->client_name ?: $case->name) : null,
+            'slug' => $case?->slug,
+            'photo' => $photo,
+            'video' => $video,
+            // Without a photo a video has to play by itself, else the card stays empty.
+            'autoplayVideo' => $photo === null || (bool) $case?->autoplay_video,
+            'touchpoints' => $case?->touchpoints ?? [],
+        ];
+    }
+
+    /**
      * @param  Collection<string, CaseStudy>  $cases
      * @param  Collection<string, Blog>  $blogs
      * @param  Collection<int, Blog>  $latestBlogs
@@ -96,18 +128,6 @@ class IndustryController extends Controller
             'whyTitle' => $industry->why_title,
             'whyLead' => $industry->why_lead,
             'whyBody' => $industry->why_body,
-            'cases' => collect($industry->cases ?? [])
-                ->map(fn (mixed $id): ?CaseStudy => $cases->get((string) $id))
-                ->filter()
-                ->map(fn (CaseStudy $case): array => [
-                    'name' => $case->client_name ?: $case->name,
-                    'slug' => $case->slug,
-                    'video' => mediaUrl($case->homepage_video_id),
-                    'photo' => mediaUrl($case->homepage_photo_id),
-                    'touchpoints' => $case->touchpoints ?? [],
-                ])
-                ->values()
-                ->all(),
             'approachUrl' => $this->approachItems($industry) !== []
                 ? route('industries.approach', $industry, absolute: false)
                 : null,
@@ -131,6 +151,7 @@ class IndustryController extends Controller
                 ->all(),
             'impactTitle' => $industry->impact_title,
             'impactBody' => $industry->impact_body,
+            'impactCase' => $this->impactCase($industry, $cases),
             'impactStats' => collect($industry->impact_stats ?? [])
                 ->map(fn (array $stat): array => [
                     'value' => $stat['value'] ?? '',

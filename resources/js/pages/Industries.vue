@@ -1,19 +1,22 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
-import CasesCarousel from '@/components/CasesCarousel.vue';
+import CaseCard from '@/components/cases/CaseCard.vue';
 import CmsImage from '@/components/CmsImage.vue';
+import HlsVideo from '@/components/HlsVideo.vue';
 import PagePills from '@/components/PagePills.vue';
 import SiteFooter from '@/components/SiteFooter.vue';
 import SiteHeader from '@/components/SiteHeader.vue';
 import VideoHero from '@/components/VideoHero.vue';
 import { useLightBackgroundBehindHeader } from '@/composables/useLightBackgroundBehindHeader';
 
-type IndustryCase = {
-    name: string;
-    slug: string;
+type ImpactCase = {
+    /** Null when the image has no (published) case to link to. */
+    name: string | null;
+    slug: string | null;
     video: string | null;
     photo: string | null;
+    autoplayVideo: boolean;
     touchpoints: string[];
 };
 
@@ -24,7 +27,6 @@ type Industry = {
     whyTitle: string | null;
     whyLead: string | null;
     whyBody: string | null;
-    cases: IndustryCase[];
     approachUrl: string | null;
     approachButtonText: string;
     beliefTitle: string | null;
@@ -39,6 +41,7 @@ type Industry = {
     proofLogos: { name: string; logo: string }[];
     impactTitle: string | null;
     impactBody: string | null;
+    impactCase: ImpactCase | null;
     impactStats: { value: string; label: string }[];
     insightsTitle: string | null;
     insights: {
@@ -253,21 +256,6 @@ onBeforeUnmount(() => {
                     </p>
                 </div>
 
-                <!-- Figma: kaarten van 805×449, lopen rechts uit beeld -->
-                <div
-                    v-if="industry.cases.length"
-                    class="mt-12 -mr-6 lg:mt-[54px] lg:-mr-[5.4vw]"
-                >
-                    <CasesCarousel
-                        :cases="industry.cases"
-                        card-width="min(805px, 85vw)"
-                        aspect-ratio="805 / 449"
-                        gap="clamp(16px, 2.2vw, 36px)"
-                        controls-padding-right="max(24px, 5.4vw)"
-                        :leading-gap="false"
-                    />
-                </div>
-
                 <!-- De approach staat op een eigen pagina (feedback 01-12); hier alleen de knop. -->
                 <Link
                     v-if="industry.approachUrl"
@@ -374,9 +362,13 @@ onBeforeUnmount(() => {
                     </div>
                 </div>
 
-                <!-- Proof: Impact (case + cijfers), Insights (blogs) en klantlogo's -->
+                <!-- Proof (feedback 04-12, opmaak van Financial voor elke branche):
+                     titel > case (beeld dat doorklikt naar de case, met tekst) > cijfers,
+                     daarna Insights (blogs) en klantlogo's -->
                 <div
                     v-if="
+                        industry.impactCase ||
+                        industry.impactTitle ||
                         industry.impactStats.length ||
                         industry.insights.length ||
                         industry.proofLogos.length
@@ -391,10 +383,53 @@ onBeforeUnmount(() => {
                     </h3>
 
                     <div
-                        v-if="industry.impactStats.length"
-                        class="mt-8 grid gap-10 lg:mt-[45px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-[6vw]"
+                        v-if="industry.impactCase || industry.impactTitle"
+                        class="mt-8 lg:mt-[45px]"
                     >
-                        <div>
+                        <CaseCard
+                            v-if="
+                                industry.impactCase?.slug &&
+                                (industry.impactCase.photo ||
+                                    industry.impactCase.video)
+                            "
+                            :case-item="{
+                                ...industry.impactCase,
+                                name: industry.impactCase.name ?? '',
+                                slug: industry.impactCase.slug,
+                            }"
+                            rotation="0deg"
+                            width-class="w-full"
+                            aspect-class="aspect-[805/449]"
+                        />
+                        <div
+                            v-else-if="
+                                industry.impactCase?.photo ||
+                                industry.impactCase?.video
+                            "
+                            class="relative aspect-[805/449] overflow-hidden rounded-[16px] bg-neutral-900"
+                        >
+                            <CmsImage
+                                v-if="industry.impactCase.photo"
+                                sizes="(min-width: 1024px) 60vw, 100vw"
+                                :src="industry.impactCase.photo"
+                                :alt="industry.impactTitle ?? ''"
+                                class="absolute inset-0 h-full w-full object-cover"
+                            />
+                            <HlsVideo
+                                v-else-if="industry.impactCase.video"
+                                :src="industry.impactCase.video"
+                                autoplay
+                                muted
+                                loop
+                                playsinline
+                                class="absolute inset-0 h-full w-full object-cover"
+                            />
+                        </div>
+
+                        <div
+                            v-if="industry.impactTitle || industry.impactBody"
+                            class="mt-8 lg:mt-[45px]"
+                        >
                             <p
                                 class="text-[14px] tracking-[0.08em] text-white/50 uppercase"
                             >
@@ -408,38 +443,50 @@ onBeforeUnmount(() => {
                             </h4>
                             <p
                                 v-if="industry.impactBody"
-                                class="mt-4 text-[16px] leading-[1.6] tracking-[-0.01em] whitespace-pre-line text-white/70 lg:text-[17px]"
+                                class="mt-4 max-w-[760px] text-[16px] leading-[1.6] tracking-[-0.01em] whitespace-pre-line text-white/70 lg:text-[17px]"
                             >
                                 {{ industry.impactBody }}
                             </p>
-                            <Link
-                                href="/cases"
-                                class="mt-8 inline-flex h-[52px] items-center rounded-[30px] border border-white/60 px-7 text-[15px] tracking-[-0.03em] text-white transition-colors hover:border-[#ffc700] hover:bg-[#ffc700] hover:text-black"
-                            >
-                                View more cases
-                            </Link>
                         </div>
-                        <dl class="grid grid-cols-2 gap-x-6 gap-y-8 self-start">
-                            <div
-                                v-for="stat in industry.impactStats"
-                                :key="stat.value + stat.label"
-                                class="border-t border-white/15 pt-5"
-                            >
-                                <dt class="sr-only">{{ stat.label }}</dt>
-                                <dd
-                                    class="text-[clamp(40px,3.3vw,56px)] leading-none font-black tracking-[-0.03em] text-[#ffc700] italic"
-                                >
-                                    {{ stat.value }}
-                                </dd>
-                                <dd
-                                    class="mt-3 text-[15px] leading-[1.35] tracking-[-0.01em] text-white/70 lg:text-[17px]"
-                                    aria-hidden="true"
-                                >
-                                    {{ stat.label }}
-                                </dd>
-                            </div>
-                        </dl>
+                        <Link
+                            :href="
+                                industry.impactCase?.slug
+                                    ? `/cases/${industry.impactCase.slug}`
+                                    : '/cases'
+                            "
+                            class="mt-8 inline-flex h-[52px] items-center rounded-[30px] border border-white/60 px-7 text-[15px] tracking-[-0.03em] text-white transition-colors hover:border-[#ffc700] hover:bg-[#ffc700] hover:text-black"
+                        >
+                            {{
+                                industry.impactCase?.slug
+                                    ? 'View case'
+                                    : 'View more cases'
+                            }}
+                        </Link>
                     </div>
+
+                    <dl
+                        v-if="industry.impactStats.length"
+                        class="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 lg:mt-[64px] lg:grid-cols-4"
+                    >
+                        <div
+                            v-for="stat in industry.impactStats"
+                            :key="stat.value + stat.label"
+                            class="border-t border-white/15 pt-5"
+                        >
+                            <dt class="sr-only">{{ stat.label }}</dt>
+                            <dd
+                                class="text-[clamp(40px,3.3vw,56px)] leading-none font-black tracking-[-0.03em] text-[#ffc700] italic"
+                            >
+                                {{ stat.value }}
+                            </dd>
+                            <dd
+                                class="mt-3 text-[15px] leading-[1.35] tracking-[-0.01em] text-white/70 lg:text-[17px]"
+                                aria-hidden="true"
+                            >
+                                {{ stat.label }}
+                            </dd>
+                        </div>
+                    </dl>
 
                     <div
                         v-if="industry.insights.length"

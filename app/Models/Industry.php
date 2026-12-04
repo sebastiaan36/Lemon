@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Cache;
 
 #[Fillable([
@@ -38,6 +39,8 @@ use Illuminate\Support\Facades\Cache;
     'proof_logos',
     'impact_title',
     'impact_body',
+    'impact_case_id',
+    'impact_media',
     'impact_stats',
     'insights_title',
     'insights_blogs',
@@ -69,6 +72,14 @@ class Industry extends Model
             'impact_stats' => 'array',
             'insights_blogs' => 'array',
         ];
+    }
+
+    /**
+     * @return BelongsTo<CaseStudy, $this>
+     */
+    public function impactCase(): BelongsTo
+    {
+        return $this->belongsTo(CaseStudy::class, 'impact_case_id');
     }
 
     protected function slugSource(): string
