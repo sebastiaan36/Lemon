@@ -201,3 +201,15 @@ it('shows a proof image without a case as an unlinked image', function () {
             ->where('industries.0.impactCase.slug', null)
             ->where('industries.0.impactCase.photo', fn ($url) => filled($url)));
 });
+
+it('gives every seeded industry the same proof block with placeholder figures and logos', function () {
+    $industries = Industry::query()->get();
+
+    expect($industries)->not->toBeEmpty();
+
+    foreach ($industries as $industry) {
+        expect($industry->proof_title)->toBe('Proof that counts')
+            ->and($industry->impact_stats)->toHaveCount(4)
+            ->and($industry->proof_logos)->not->toBeEmpty();
+    }
+});

@@ -65,5 +65,5 @@ it('uses the chosen blogs in selection order when an industry picks them', funct
         ->assertInertia(fn ($page) => $page
             ->where('industries.0.slug', 'aviation')
             ->where('industries.0.insights', fn ($insights) => collect($insights)->pluck('title')->all() === ['Tweede keuze', 'Eerste keuze'])
-            ->has('industries.0.impactStats', 0));
+            ->has('industries.0.impactStats', 4));
 });

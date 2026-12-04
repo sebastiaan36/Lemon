@@ -13,7 +13,7 @@ it('publishes Hospitality and Lifestyle with the copy-doc texts', function (stri
         ->status->toBe(CaseStatus::Published)
         ->headline->toBe($headline)
         ->belief_highlight->toBe($highlight)
-        ->proof_title->toBe('Proof that delivers')
+        ->proof_title->toBe('Proof that counts')
         ->cta_primary_href->toBe('/contact');
 })->with([
     ['hospitality', 'Elevating the guest experience through brand, culture and creativity.', 'That’s where your brand lives.'],
