@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import CmsImage from '@/components/CmsImage.vue';
 import HlsVideo from '@/components/HlsVideo.vue';
 import { useAnimationLoop } from '@/composables/useAnimationLoop';
@@ -10,9 +10,6 @@ const props = defineProps<{
     cases: HomeCase[];
     viewportWidth: number;
 }>();
-
-const CASES_ARROW_URL =
-    '/figma-assets/d80e54ef-48d6-43a4-8629-0801cfe41603.svg';
 
 type CardSize = {
     width: number;
@@ -38,9 +35,47 @@ const MOBILE_CARD_SIZES: CardSize[] = [
 ];
 
 const isCompact = computed(() => props.viewportWidth < 768);
-const CARD_SIZES = computed(() =>
+const BASE_CARD_SIZES = computed(() =>
     isCompact.value ? MOBILE_CARD_SIZES : DESKTOP_CARD_SIZES,
 );
+
+// Het blok is precies één scherm hoog (feedback 04-12); op lage schermen krimpen
+// de kaarten mee zodat ze in de ruimte tussen titel en footer passen.
+const carouselAreaRef = ref<HTMLElement | null>(null);
+const carouselAreaHeight = ref(0);
+let carouselAreaObserver: ResizeObserver | null = null;
+
+const cardScale = computed(() => {
+    const tallest = Math.max(
+        ...BASE_CARD_SIZES.value.map((size) => size.height),
+    );
+
+    if (carouselAreaHeight.value <= 0) {
+        return 1;
+    }
+
+    return Math.min(1, Math.max(0.55, carouselAreaHeight.value / tallest));
+});
+
+const CARD_SIZES = computed(() =>
+    BASE_CARD_SIZES.value.map((size) => ({
+        width: Math.round(size.width * cardScale.value),
+        height: Math.round(size.height * cardScale.value),
+    })),
+);
+
+onMounted(() => {
+    if (!carouselAreaRef.value || typeof ResizeObserver === 'undefined') {
+        return;
+    }
+
+    carouselAreaObserver = new ResizeObserver(([entry]) => {
+        carouselAreaHeight.value = entry.contentRect.height;
+    });
+    carouselAreaObserver.observe(carouselAreaRef.value);
+});
+
+onUnmounted(() => carouselAreaObserver?.disconnect());
 const CARD_GAP = computed(() => (isCompact.value ? 16 : 32));
 /** Automatisch tempo in px/s (desktop sneller, feedback 01-12). */
 const CAROUSEL_SPEED = computed(() => (isCompact.value ? 60 : 90));
@@ -258,33 +293,24 @@ function onCaseMouseLeave(displayIndex: number): void {
 </script>
 
 <template>
-    <div ref="rootRef" class="relative h-full overflow-hidden bg-[#0c0c0c]">
-        <!-- "↙ Cases" titel rechtsboven — pijl links van de titel -->
-        <div
-            class="absolute top-[88px] right-5 z-10 flex items-center gap-3 md:top-6 md:right-[59px]"
+    <!-- Feedback 04-12: blok vult het scherm (100vh), ruime padding boven en onder,
+         titel gecentreerd zonder pijl, carrousel in de resterende ruimte. -->
+    <div
+        ref="rootRef"
+        class="relative flex h-full flex-col overflow-hidden bg-[#0c0c0c] pt-[clamp(88px,14vh,180px)] pb-[clamp(48px,10vh,150px)]"
+    >
+        <h2
+            class="text-center font-avenir text-[48px] leading-[1] tracking-[-0.03em] text-white md:text-[80px] md:leading-[71px]"
+            style="font-weight: 700; font-style: oblique"
         >
-            <img
-                loading="lazy"
-                :src="CASES_ARROW_URL"
-                alt=""
-                class="size-9 md:h-[52px] md:w-[52px]"
-            />
-            <h2
-                class="font-avenir text-[48px] leading-[1] tracking-[-0.03em] text-white md:text-[80px] md:leading-[71px]"
-                style="font-weight: 700; font-style: oblique"
-            >
-                Cases
-            </h2>
-        </div>
+            Cases
+        </h2>
 
         <!-- Auto-scroll + draggable carousel -->
         <div
-            class="absolute overflow-hidden"
+            ref="carouselAreaRef"
+            class="relative mt-[clamp(24px,5vh,80px)] min-h-0 flex-1 overflow-hidden"
             :style="{
-                top: isCompact ? '150px' : '88px',
-                bottom: isCompact ? '150px' : '112px',
-                left: 0,
-                right: 0,
                 display: 'flex',
                 alignItems: 'center',
                 touchAction: 'pan-y',
@@ -442,10 +468,10 @@ function onCaseMouseLeave(displayIndex: number): void {
         </div>
 
         <!-- Cases footer -->
-        <div class="absolute right-0 bottom-0 left-0">
+        <div class="mt-[clamp(24px,4vh,56px)] shrink-0">
             <div class="mx-5 border-t border-white/20 md:mx-[59px]" />
             <div
-                class="flex min-h-[132px] flex-col items-end justify-start px-5 pt-8 md:min-h-[168px] md:px-[59px] md:pt-[48px]"
+                class="flex flex-col items-end justify-start px-5 pt-6 md:px-[59px] md:pt-8"
             >
                 <p
                     class="font-avenir"
