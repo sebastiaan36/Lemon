@@ -54,6 +54,7 @@ use Illuminate\Support\Facades\Cache;
     'optional_panel_body',
     'optional_panel_button_text',
     'is_featured',
+    'show_in_menu',
     'sort_order',
     'status',
     'homepage_video_id',
@@ -61,6 +62,7 @@ use Illuminate\Support\Facades\Cache;
     'autoplay_video',
     'seo_title',
     'meta_description',
+    'seo_image',
 ])]
 class CaseStudy extends Model
 {
@@ -81,7 +83,14 @@ class CaseStudy extends Model
             $caseStudy->results_heading ??= 'Results';
         });
 
-        static::saved(fn () => Cache::forget('site-header.highlighted-cases'));
+        // Er is maar één menu-case: zet je hem bij een case aan, dan gaat hij bij de rest uit.
+        static::saved(function (self $caseStudy): void {
+            if ($caseStudy->show_in_menu && ($caseStudy->wasRecentlyCreated || $caseStudy->wasChanged('show_in_menu'))) {
+                static::query()->whereKeyNot($caseStudy->getKey())->where('show_in_menu', true)->update(['show_in_menu' => false]);
+            }
+
+            Cache::forget('site-header.highlighted-cases');
+        });
         static::deleted(fn () => Cache::forget('site-header.highlighted-cases'));
     }
 
@@ -90,6 +99,7 @@ class CaseStudy extends Model
         return [
             'style_variant' => 'integer',
             'is_featured' => 'boolean',
+            'show_in_menu' => 'boolean',
             'autoplay_video' => 'boolean',
             'touchpoints' => 'array',
             'results_stats' => 'array',

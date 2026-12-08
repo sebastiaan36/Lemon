@@ -72,7 +72,7 @@ class IndustryController extends Controller
             'industries' => $industries
                 ->map(fn (Industry $industry): array => $this->industry($industry, $cases, $blogs, $latestBlogs))
                 ->all(),
-        ], $content->seo_title ?: 'Industries — Lemon Scented Tea', $content->meta_description, $heroBgImage['url'] ?? null);
+        ], $content->seo_title ?: 'Industries — Lemon Scented Tea', $content->meta_description, $heroBgImage['url'] ?? null, shareImage: mediaUrl($content->seo_image));
     }
 
     /**

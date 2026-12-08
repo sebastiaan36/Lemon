@@ -64,6 +64,6 @@ class AboutController extends Controller
             'teamPhotos' => mediaUrls($content->team_photos),
             'joinTeamText' => $content->join_team_text,
             'joinTeamHref' => $content->join_team_href,
-        ], $content->seo_title ?? 'About — Lemon Scented Tea', $content->meta_description, $heroBgImage['url'] ?? null);
+        ], $content->seo_title ?? 'About — Lemon Scented Tea', $content->meta_description, $heroBgImage['url'] ?? null, shareImage: mediaUrl($content->seo_image));
     }
 }

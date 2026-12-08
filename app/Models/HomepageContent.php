@@ -29,6 +29,7 @@ use Illuminate\Support\Facades\Cache;
     'team_photos',
     'seo_title',
     'meta_description',
+    'seo_image',
 ])]
 class HomepageContent extends Model
 {

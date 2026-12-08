@@ -27,6 +27,7 @@ use Illuminate\Database\Eloquent\Model;
     'published_at',
     'seo_title',
     'meta_description',
+    'seo_image',
 ])]
 class Blog extends Model
 {

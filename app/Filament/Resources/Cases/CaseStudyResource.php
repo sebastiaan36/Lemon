@@ -83,6 +83,11 @@ class CaseStudyResource extends Resource
                         ->helperText('Zet aan om deze case in de carousel op de homepage te tonen.')
                         ->default(false),
 
+                    Toggle::make('show_in_menu')
+                        ->label('Tonen in menu')
+                        ->helperText('De uitgelichte case in het uitklapmenu. Er kan er maar één aan staan: zet je hem hier aan, dan gaat hij bij de andere case uit. Staat hij nergens aan, dan toont het menu een willekeurige homepage-case. Gebruikt de homepage-foto of -video van de case.')
+                        ->default(false),
+
                     TextInput::make('sort_order')
                         ->label('Volgorde')
                         ->numeric()
@@ -295,6 +300,11 @@ class CaseStudyResource extends Resource
                         ->rows(3)
                         ->maxLength(160)
                         ->helperText('Aanbevolen ~155 tekens.'),
+
+                    CuratorPicker::make('seo_image')
+                        ->label('Social media afbeelding')
+                        ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                        ->helperText('Beeld bij het delen op LinkedIn, WhatsApp, Facebook enz. Ideaal 1200×630 px (JPG of PNG). Leeg = de hero-afbeelding van de pagina.'),
                 ]),
         ]);
     }
@@ -314,6 +324,10 @@ class CaseStudyResource extends Resource
 
                 IconColumn::make('is_featured')
                     ->label('Op homepage')
+                    ->boolean(),
+
+                IconColumn::make('show_in_menu')
+                    ->label('In menu')
                     ->boolean(),
 
                 TextColumn::make('status')

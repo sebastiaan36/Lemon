@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Model;
     'hero_subtitle',
     'seo_title',
     'meta_description',
+    'seo_image',
 ])]
 class JobsPageContent extends Model
 {

@@ -136,6 +136,6 @@ class CaseStudyController extends Controller
                 'optionalPanelButtonText' => $caseStudy->optional_panel_button_text,
             ],
             'moreCases' => $moreCases,
-        ], $caseStudy->seo_title ?: $caseStudy->name, $caseStudy->meta_description, $heroMedia);
+        ], $caseStudy->seo_title ?: $caseStudy->name, $caseStudy->meta_description, $heroMedia, shareImage: mediaUrl($caseStudy->seo_image));
     }
 }

@@ -43,6 +43,11 @@ class CxbyExPageContentResource extends Resource
                     Textarea::make('meta_description')
                         ->label('Meta beschrijving')
                         ->rows(2),
+
+                    CuratorPicker::make('seo_image')
+                        ->label('Social media afbeelding')
+                        ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                        ->helperText('Beeld bij het delen op LinkedIn, WhatsApp, Facebook enz. Ideaal 1200×630 px (JPG of PNG). Leeg = de hero-afbeelding van de pagina.'),
                 ])->columns(1),
 
             Section::make('Hero')

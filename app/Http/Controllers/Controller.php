@@ -27,9 +27,12 @@ abstract class Controller
      * preloaded in the <head>; `$preloadSizes` must match the `sizes` of that
      * hero's <CmsImage>, or the browser downloads two different candidates.
      *
+     * `$shareImage` (the "Social media afbeelding" from the SEO section)
+     * replaces the hero as the Open Graph image without changing the preload.
+     *
      * @param  array<string, mixed>  $props
      */
-    protected function page(string $component, array $props, ?string $title = null, ?string $description = null, ?string $image = null, bool $preloadImage = true, string $preloadSizes = '100vw', bool $noindex = false): Response
+    protected function page(string $component, array $props, ?string $title = null, ?string $description = null, ?string $image = null, bool $preloadImage = true, string $preloadSizes = '100vw', bool $noindex = false, ?string $shareImage = null): Response
     {
         $media = app(MediaResolver::class);
         $description = filled($description)
@@ -44,7 +47,7 @@ abstract class Controller
             'meta' => [
                 'title' => self::formatTitle($title),
                 'description' => $description,
-                'image' => $media->shareImageFor($image),
+                'image' => $media->shareImageFor(filled($shareImage) ? $shareImage : $image),
                 'preload' => $preloadImage ? $media->preloadFor($image) : null,
                 'preloadSizes' => $preloadSizes,
                 'noindex' => $noindex,

@@ -95,6 +95,59 @@ it('highlights a published featured case in the site header', function () {
     );
 });
 
+it('shows the case marked for the menu instead of a random homepage case', function () {
+    $photo = storeMedia('menu-foto', 'jpg', 'image/jpeg', 'jpg');
+    $other = storeMedia('andere-foto', 'jpg', 'image/jpeg', 'jpg');
+
+    CaseStudy::factory()->published()->count(3)->create(['is_featured' => true, 'homepage_photo_id' => $other->id]);
+    $menuCase = CaseStudy::factory()->published()->create(['show_in_menu' => true, 'homepage_photo_id' => $photo->id]);
+
+    foreach (range(1, 3) as $ignored) {
+        $this->get('/contact')->assertInertia(fn (Assert $page) => $page
+            ->where('siteHeader.highlightedCase.slug', $menuCase->slug)
+            ->where('siteHeader.highlightedCase.photo', fn (string $url): bool => str_contains($url, 'menu-foto'))
+        );
+    }
+});
+
+it('keeps only one case marked for the menu', function () {
+    $first = CaseStudy::factory()->published()->create(['show_in_menu' => true]);
+    $second = CaseStudy::factory()->published()->create(['show_in_menu' => true]);
+
+    expect($first->fresh()->show_in_menu)->toBeFalse()
+        ->and($second->fresh()->show_in_menu)->toBeTrue();
+
+    $first->fresh()->update(['show_in_menu' => true]);
+
+    expect($first->fresh()->show_in_menu)->toBeTrue()
+        ->and($second->fresh()->show_in_menu)->toBeFalse();
+});
+
+it('falls back to a homepage case when the menu case is a concept', function () {
+    $photo = storeMedia('case-foto', 'jpg', 'image/jpeg', 'jpg');
+
+    CaseStudy::factory()->concept()->create(['show_in_menu' => true, 'homepage_photo_id' => $photo->id]);
+    $featured = CaseStudy::factory()->published()->create(['is_featured' => true, 'homepage_photo_id' => $photo->id]);
+
+    $this->get('/contact')->assertInertia(fn (Assert $page) => $page->where('siteHeader.highlightedCase.slug', $featured->slug));
+});
+
+it('uses the social media image from the SEO section as og:image', function () {
+    $hero = storeMedia('hero-foto', 'jpg', 'image/jpeg', 'jpg');
+    $share = storeMedia('deel-foto', 'jpg', 'image/jpeg', 'jpg');
+
+    $case = CaseStudy::factory()->published()->create(['homepage_photo_id' => $hero->id]);
+
+    $this->get("/cases/{$case->slug}")->assertDontSee('deel-foto');
+
+    $case->update(['seo_image' => $share->id]);
+
+    $html = $this->get("/cases/{$case->slug}")->getContent();
+    preg_match('/property="og:image" content="([^"]+)"/', $html, $match);
+
+    expect($match[1] ?? null)->toEndWith('/storage/deel-foto.jpg');
+});
+
 it('sanitizes uploaded svg files in the media library', function () {
     $media = storeMedia('logo', 'svg', 'image/svg+xml', <<<'SVG'
         <svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)" viewBox="0 0 10 10">

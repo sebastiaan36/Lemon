@@ -28,6 +28,7 @@ use Illuminate\Database\Eloquent\Model;
     'brand_logos',
     'seo_title',
     'meta_description',
+    'seo_image',
 ])]
 class CxbyExPageContent extends Model
 {

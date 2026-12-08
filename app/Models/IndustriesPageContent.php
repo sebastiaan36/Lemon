@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Model;
     'cta_avatar',
     'seo_title',
     'meta_description',
+    'seo_image',
 ])]
 class IndustriesPageContent extends Model
 {

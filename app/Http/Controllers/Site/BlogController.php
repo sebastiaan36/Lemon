@@ -72,7 +72,7 @@ class BlogController extends Controller
                 'metaDescription' => $blog->meta_description,
             ],
             'moreBlogs' => $moreBlogs->map(fn (Blog $other): array => $this->card($other))->all(),
-        ], $blog->seo_title ?: $blog->title, $blog->meta_description ?: $blog->intro, $headerPhoto, preloadSizes: '(min-width: 1024px) 47.5vw, 100vw');
+        ], $blog->seo_title ?: $blog->title, $blog->meta_description ?: $blog->intro, $headerPhoto, preloadSizes: '(min-width: 1024px) 47.5vw, 100vw', shareImage: mediaUrl($blog->seo_image));
     }
 
     /**

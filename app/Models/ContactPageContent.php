@@ -24,6 +24,7 @@ use Illuminate\Database\Eloquent\Model;
     'join_button_href',
     'seo_title',
     'meta_description',
+    'seo_image',
 ])]
 class ContactPageContent extends Model
 {

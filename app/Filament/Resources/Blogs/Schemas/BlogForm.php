@@ -139,6 +139,11 @@ class BlogForm
                             ->label('Meta description')
                             ->rows(3)
                             ->maxLength(160),
+
+                        CuratorPicker::make('seo_image')
+                            ->label('Social media afbeelding')
+                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                            ->helperText('Beeld bij het delen op LinkedIn, WhatsApp, Facebook enz. Ideaal 1200×630 px (JPG of PNG). Leeg = de hero-afbeelding van de pagina.'),
                     ]),
             ]);
     }
