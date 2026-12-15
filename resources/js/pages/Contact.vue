@@ -85,6 +85,114 @@ function scrollTeamTo(index: number) {
     currentTeamIndex.value = index;
 }
 
+/** Index van de kaart die het dichtst bij de linkerrand van de carrousel staat. */
+function nearestTeamIndex(): number {
+    const el = teamScrollEl.value;
+
+    if (!el) {
+        return 0;
+    }
+
+    const containerLeft = el.getBoundingClientRect().left;
+    let nearest = 0;
+    let smallest = Infinity;
+
+    el.querySelectorAll<HTMLElement>('[data-team-card]').forEach((card, i) => {
+        const distance = Math.abs(
+            card.getBoundingClientRect().left - containerLeft,
+        );
+
+        if (distance < smallest) {
+            smallest = distance;
+            nearest = i;
+        }
+    });
+
+    return nearest;
+}
+
+// Slepen met de muis (desktop); touch en trackpad scrollen al native.
+const isDraggingTeam = ref(false);
+let teamDrag: { startX: number; startScroll: number; id: number } | null = null;
+let suppressTeamClick = false;
+
+function onTeamPointerDown(event: PointerEvent) {
+    if (
+        event.pointerType !== 'mouse' ||
+        event.button !== 0 ||
+        !teamScrollEl.value
+    ) {
+        return;
+    }
+
+    teamDrag = {
+        startX: event.clientX,
+        startScroll: teamScrollEl.value.scrollLeft,
+        id: event.pointerId,
+    };
+    suppressTeamClick = false;
+}
+
+function onTeamPointerMove(event: PointerEvent) {
+    const el = teamScrollEl.value;
+
+    if (!teamDrag || event.pointerId !== teamDrag.id || !el) {
+        return;
+    }
+
+    const dx = event.clientX - teamDrag.startX;
+
+    if (!isDraggingTeam.value && Math.abs(dx) > 5) {
+        isDraggingTeam.value = true;
+        el.setPointerCapture(event.pointerId);
+    }
+
+    if (isDraggingTeam.value) {
+        el.scrollLeft = teamDrag.startScroll - dx;
+    }
+}
+
+function onTeamPointerUp(event: PointerEvent) {
+    if (!teamDrag || event.pointerId !== teamDrag.id) {
+        return;
+    }
+
+    const el = teamScrollEl.value;
+    const dx = event.clientX - teamDrag.startX;
+    const wasDragging = isDraggingTeam.value;
+
+    teamDrag = null;
+    isDraggingTeam.value = false;
+
+    if (!wasDragging || !el) {
+        return;
+    }
+
+    suppressTeamClick = true;
+
+    // Na loslaten één kaart verder in de sleeprichting, of terug naar de dichtstbijzijnde.
+    const nearest = nearestTeamIndex();
+    const max = (props.teamMembers?.length ?? 1) - 1;
+    let target = nearest;
+
+    if (Math.abs(dx) > 60 && nearest === currentTeamIndex.value) {
+        target = currentTeamIndex.value + (dx < 0 ? 1 : -1);
+    }
+
+    // Wacht een frame zodat scroll-smooth weer actief is voor het uitlijnen.
+    requestAnimationFrame(() =>
+        scrollTeamTo(Math.min(Math.max(target, 0), max)),
+    );
+}
+
+function onTeamClickCapture(event: MouseEvent) {
+    if (suppressTeamClick) {
+        event.preventDefault();
+        event.stopPropagation();
+        suppressTeamClick = false;
+    }
+}
+
 function teamPrev() {
     if (currentTeamIndex.value > 0) {
         scrollTeamTo(currentTeamIndex.value - 1);
@@ -242,8 +350,19 @@ function isVideo(url: string | null | undefined) {
             <div class="w-full min-w-0 flex-1">
                 <div
                     ref="teamScrollEl"
-                    class="flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto scroll-smooth px-5 pb-4 md:snap-none md:gap-5 md:px-0 md:pr-[59px]"
+                    class="flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 md:snap-none md:gap-5 md:px-0 md:pr-[59px]"
+                    :class="
+                        isDraggingTeam
+                            ? 'cursor-grabbing scroll-auto select-none'
+                            : 'cursor-grab scroll-smooth'
+                    "
                     style="scrollbar-width: none; -ms-overflow-style: none"
+                    @pointerdown="onTeamPointerDown"
+                    @pointermove="onTeamPointerMove"
+                    @pointerup="onTeamPointerUp"
+                    @pointercancel="onTeamPointerUp"
+                    @click.capture="onTeamClickCapture"
+                    @dragstart.prevent
                 >
                     <div
                         v-for="(member, i) in teamMembers"
@@ -349,32 +468,38 @@ function isVideo(url: string | null | undefined) {
                     class="mt-6 flex items-center justify-between px-5 md:px-0 md:pr-[59px]"
                 >
                     <p
-                        class="font-avenir text-[14px] tracking-[-0.4px] text-black/50"
+                        class="flex items-center gap-2 font-avenir text-[12px] tracking-[-0.2px] text-black"
                     >
-                        {{ pad2(currentTeamIndex) }} —
-                        {{ String(teamMembers?.length ?? 1).padStart(2, '0') }}
+                        <span>{{ pad2(currentTeamIndex) }}</span>
+                        <span
+                            class="h-px w-[22px] bg-black"
+                            aria-hidden="true"
+                        />
+                        <span>{{
+                            String(teamMembers?.length ?? 1).padStart(2, '0')
+                        }}</span>
                     </p>
                     <div class="flex gap-3">
                         <button
-                            class="flex h-[44px] w-[44px] items-center justify-center rounded-full border border-black/20 transition-colors hover:border-black/60"
+                            class="flex size-[48px] items-center justify-center rounded-full border border-black text-black transition-colors hover:bg-black hover:text-[#ffc700] disabled:hover:bg-transparent disabled:hover:text-black"
                             :disabled="currentTeamIndex === 0"
-                            :class="currentTeamIndex === 0 ? 'opacity-30' : ''"
+                            :class="currentTeamIndex === 0 ? 'opacity-40' : ''"
+                            aria-label="Vorige teamleden"
                             @click="teamPrev"
                         >
                             <svg
-                                class="h-4 w-4"
-                                viewBox="0 0 16 16"
+                                class="h-[14px] w-[20px]"
+                                viewBox="0 0 20 14"
                                 fill="none"
                                 stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
+                                stroke-width="1.3"
+                                aria-hidden="true"
                             >
-                                <path d="M10 3L5 8l5 5" />
+                                <path d="M19 7H1.5M7.5 1L1.5 7l6 6" />
                             </svg>
                         </button>
                         <button
-                            class="flex h-[44px] w-[44px] items-center justify-center rounded-full border border-black/20 transition-colors hover:border-black/60"
+                            class="flex size-[48px] items-center justify-center rounded-full border border-black text-black transition-colors hover:bg-black hover:text-[#ffc700] disabled:hover:bg-transparent disabled:hover:text-black"
                             :disabled="
                                 currentTeamIndex >=
                                 (teamMembers?.length ?? 1) - 1
@@ -382,21 +507,21 @@ function isVideo(url: string | null | undefined) {
                             :class="
                                 currentTeamIndex >=
                                 (teamMembers?.length ?? 1) - 1
-                                    ? 'opacity-30'
+                                    ? 'opacity-40'
                                     : ''
                             "
+                            aria-label="Volgende teamleden"
                             @click="teamNext"
                         >
                             <svg
-                                class="h-4 w-4"
-                                viewBox="0 0 16 16"
+                                class="h-[14px] w-[20px]"
+                                viewBox="0 0 20 14"
                                 fill="none"
                                 stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
+                                stroke-width="1.3"
+                                aria-hidden="true"
                             >
-                                <path d="M6 3l5 5-5 5" />
+                                <path d="M1 7h17.5M12.5 1l6 6-6 6" />
                             </svg>
                         </button>
                     </div>

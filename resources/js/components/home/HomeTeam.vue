@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import type { CSSProperties } from 'vue';
 import CmsImage from '@/components/CmsImage.vue';
 import HlsVideo from '@/components/HlsVideo.vue';
@@ -159,7 +159,130 @@ const buttonStyle = computed<CSSProperties>(() => {
     };
 });
 
-function photoStyle(index: number): CSSProperties {
+/** Minimale horizontale veegafstand (px) voordat de foto's doorschuiven. */
+const SWIPE_THRESHOLD = 40;
+
+/** Hoeveel plekken de foto's zijn doorgeschoven (kan negatief zijn). */
+const shift = ref(0);
+const dragOffset = ref(0);
+const isDragging = ref(false);
+
+let pointerStart: { x: number; y: number; id: number } | null = null;
+let suppressClick = false;
+
+const canSwipe = computed(() => props.photos.length > 1);
+
+function mod(value: number, divisor: number): number {
+    return ((value % divisor) + divisor) % divisor;
+}
+
+/**
+ * Elke foto krijgt een plek in de compositie; bij doorschuiven verhuist hij naar de
+ * volgende plek. Foto's buiten de 5 plekken wachten onzichtbaar bij de dichtstbijzijnde
+ * buitenste plek, zodat ze daar in- en uitfaden.
+ */
+const photoItems = computed(() => {
+    const total = props.photos.length;
+    const slotCount = layout.value.photos.length;
+
+    return props.photos.map((src, index) => {
+        const slot = mod(index + shift.value, total);
+
+        return {
+            src,
+            index,
+            slot:
+                slot < slotCount
+                    ? slot
+                    : slot - slotCount < total - slot
+                      ? slotCount - 1
+                      : 0,
+            visible: slot < slotCount,
+        };
+    });
+});
+
+/** Lege plekken (minder foto's dan plekken) houden hun placeholder. */
+const placeholderSlots = computed(() =>
+    layout.value.photos
+        .map((_, slot) => slot)
+        .filter((slot) => slot >= props.photos.length),
+);
+
+function step(direction: 1 | -1): void {
+    if (canSwipe.value) {
+        shift.value += direction;
+    }
+}
+
+function onPointerDown(event: PointerEvent): void {
+    if (
+        !canSwipe.value ||
+        (event.pointerType === 'mouse' && event.button !== 0)
+    ) {
+        return;
+    }
+
+    pointerStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
+    suppressClick = false;
+}
+
+function onPointerMove(event: PointerEvent): void {
+    if (!pointerStart || event.pointerId !== pointerStart.id) {
+        return;
+    }
+
+    const dx = event.clientX - pointerStart.x;
+    const dy = event.clientY - pointerStart.y;
+
+    if (!isDragging.value) {
+        // Verticaal vegen blijft gewoon scrollen.
+        if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) {
+            pointerStart = null;
+
+            return;
+        }
+
+        if (Math.abs(dx) > 8) {
+            isDragging.value = true;
+            (event.currentTarget as HTMLElement).setPointerCapture?.(
+                event.pointerId,
+            );
+        }
+    }
+
+    if (isDragging.value) {
+        dragOffset.value = dx;
+    }
+}
+
+function onPointerEnd(event: PointerEvent): void {
+    if (!pointerStart || event.pointerId !== pointerStart.id) {
+        return;
+    }
+
+    const dx = isDragging.value ? dragOffset.value : 0;
+
+    if (Math.abs(dx) >= SWIPE_THRESHOLD) {
+        // Naar links vegen = volgende foto's.
+        step(dx < 0 ? 1 : -1);
+        suppressClick = true;
+    }
+
+    pointerStart = null;
+    isDragging.value = false;
+    dragOffset.value = 0;
+}
+
+function onClickCapture(event: MouseEvent): void {
+    if (suppressClick) {
+        event.preventDefault();
+        event.stopPropagation();
+        suppressClick = false;
+    }
+}
+
+function photoStyle(index: number, visible = true): CSSProperties {
     const photo = layout.value.photos[index];
     // Op mobiel liggen foto's dicht op de tekst: minder drift zodat ze er niet overheen schuiven.
     const driftScale = props.viewportWidth < 768 ? 0.3 : 1;
@@ -169,13 +292,22 @@ function photoStyle(index: number): CSSProperties {
         props.passProgress *
         driftScale;
 
+    // Tijdens het slepen volgen de foto's de vinger een beetje.
+    const follow = dragOffset.value * 0.25;
+
     return {
         left: unit(photo.x),
         top: unit(photo.y),
         width: unit(photo.width),
         height: unit(photo.height),
         zIndex: photo.front ? 20 : 0,
-        transform: `translate3d(0, ${(-drift).toFixed(1)}px, 0) rotate(${photo.rotate}deg)`,
+        opacity: visible ? 1 : 0,
+        // Translate (scroll-parallax + slepen) zonder transitie; plek en rotatie animeren.
+        transform: `translate3d(${follow.toFixed(1)}px, ${(-drift).toFixed(1)}px, 0)`,
+        rotate: `${photo.rotate}deg`,
+        transition: isDragging.value
+            ? 'none'
+            : 'left 0.7s cubic-bezier(0.22, 1, 0.36, 1), top 0.7s cubic-bezier(0.22, 1, 0.36, 1), width 0.7s cubic-bezier(0.22, 1, 0.36, 1), height 0.7s cubic-bezier(0.22, 1, 0.36, 1), rotate 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease',
         willChange: 'transform',
         backfaceVisibility: 'hidden',
     };
@@ -183,7 +315,31 @@ function photoStyle(index: number): CSSProperties {
 </script>
 
 <template>
-    <div class="relative w-full overflow-x-clip" :style="containerStyle">
+    <div
+        class="relative w-full overflow-x-clip"
+        :class="
+            canSwipe
+                ? isDragging
+                    ? 'cursor-grabbing select-none'
+                    : 'cursor-grab'
+                : ''
+        "
+        :style="[containerStyle, canSwipe ? { touchAction: 'pan-y' } : {}]"
+        :tabindex="canSwipe ? 0 : undefined"
+        :aria-label="
+            canSwipe
+                ? 'Teamfoto\'s — veeg of gebruik de pijltjestoetsen om door te schuiven'
+                : undefined
+        "
+        @pointerdown="onPointerDown"
+        @pointermove="onPointerMove"
+        @pointerup="onPointerEnd"
+        @pointercancel="onPointerEnd"
+        @click.capture="onClickCapture"
+        @dragstart.prevent
+        @keydown.left.prevent="step(-1)"
+        @keydown.right.prevent="step(1)"
+    >
         <!-- "Team Lemon" — grote achtergrondtekst (Figma node 1:1777) -->
         <p
             class="pointer-events-none absolute z-10 text-center font-avenir whitespace-nowrap select-none"
@@ -196,32 +352,39 @@ function photoStyle(index: number): CSSProperties {
         </p>
         <h2 class="sr-only">Team Lemon</h2>
 
-        <!-- Zwevende foto's (5 stuks) -->
+        <!-- Zwevende foto's: swipen schuift iedere foto door naar de volgende plek -->
         <div
-            v-for="(_, i) in layout.photos"
-            :key="i"
+            v-for="item in photoItems"
+            :key="item.index"
             class="absolute overflow-hidden rounded-[14px]"
-            :style="photoStyle(i)"
+            :style="photoStyle(item.slot, item.visible)"
+            :aria-hidden="!item.visible"
         >
-            <template v-if="photos[i]">
-                <HlsVideo
-                    v-if="isVideoUrl(photos[i])"
-                    :src="photos[i]"
-                    class="h-full w-full object-cover"
-                    autoplay
-                    loop
-                    muted
-                    playsinline
-                />
-                <CmsImage
-                    sizes="(min-width: 768px) 30vw, 60vw"
-                    v-else
-                    :src="photos[i]"
-                    :alt="`Team Lemon — foto ${i + 1}`"
-                    class="h-full w-full object-cover"
-                />
-            </template>
-            <div v-else class="h-full w-full" :class="PLACEHOLDER_CLASSES[i]" />
+            <HlsVideo
+                v-if="isVideoUrl(item.src)"
+                :src="item.src"
+                class="pointer-events-none h-full w-full object-cover"
+                autoplay
+                loop
+                muted
+                playsinline
+            />
+            <CmsImage
+                sizes="(min-width: 768px) 30vw, 60vw"
+                v-else
+                :src="item.src"
+                :alt="`Team Lemon — foto ${item.index + 1}`"
+                class="pointer-events-none h-full w-full object-cover"
+                draggable="false"
+            />
+        </div>
+        <div
+            v-for="slot in placeholderSlots"
+            :key="`placeholder-${slot}`"
+            class="absolute overflow-hidden rounded-[14px]"
+            :style="photoStyle(slot)"
+        >
+            <div class="h-full w-full" :class="PLACEHOLDER_CLASSES[slot]" />
         </div>
 
         <!-- Beschrijving + knop -->
