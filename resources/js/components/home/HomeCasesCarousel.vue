@@ -290,6 +290,82 @@ function setCaseVideoRef(instance: unknown, displayIndex: number): void {
     }
 }
 
+/** Splitst een casenaam na de eerste dubbele punt: "Sunny Cars: Sunny & Car" → ["Sunny Cars:", "Sunny & Car"]. */
+function nameLines(name: string): string[] {
+    const colon = name.indexOf(':');
+
+    if (colon === -1 || colon === name.length - 1) {
+        return [name];
+    }
+
+    return [name.slice(0, colon + 1), name.slice(colon + 1).trim()];
+}
+
+/** Ruimte rond de hover-titel: zijkanten, en boven/onder vrij van de pijl rechtsonder. */
+const HOVER_TITLE_PADDING_X = 32;
+const HOVER_TITLE_PADDING_Y = 80;
+const HOVER_TITLE_MIN_SIZE = 18;
+
+const hoverTitleRefs = new Map<number, HTMLElement>();
+
+function setHoverTitleRef(element: unknown, displayIndex: number): void {
+    if (element instanceof HTMLElement) {
+        hoverTitleRefs.set(displayIndex, element);
+    } else {
+        hoverTitleRefs.delete(displayIndex);
+    }
+}
+
+/**
+ * Zoekt de grootste lettergrootte waarbij de hover-titel binnen zijn kaart past:
+ * het langste woord op één regel en het geheel vrij van de pijl.
+ */
+function fitHoverTitle(element: HTMLElement, size: CardSize): void {
+    const maxWidth = size.width - HOVER_TITLE_PADDING_X * 2;
+    const maxHeight = size.height - HOVER_TITLE_PADDING_Y * 2;
+    let low = HOVER_TITLE_MIN_SIZE;
+    let high = isCompact.value ? 32 : 80;
+
+    element.style.maxWidth = `${maxWidth}px`;
+
+    const fits = (fontSize: number): boolean => {
+        element.style.fontSize = `${fontSize}px`;
+
+        return (
+            element.scrollWidth <= maxWidth && element.offsetHeight <= maxHeight
+        );
+    };
+
+    if (fits(high)) {
+        return;
+    }
+
+    while (high - low > 1) {
+        const middle = Math.floor((low + high) / 2);
+
+        if (fits(middle)) {
+            low = middle;
+        } else {
+            high = middle;
+        }
+    }
+
+    element.style.fontSize = `${low}px`;
+}
+
+function fitHoverTitles(): void {
+    hoverTitleRefs.forEach((element, displayIndex) =>
+        fitHoverTitle(element, caseCardSize(displayIndex)),
+    );
+}
+
+onMounted(() => {
+    fitHoverTitles();
+    document.fonts?.ready.then(fitHoverTitles);
+});
+
+watch([CARD_SIZES, casesDisplayItems], fitHoverTitles, { flush: 'post' });
+
 function onCaseMouseEnter(displayIndex: number): void {
     const i = caseIndex(displayIndex);
     hoveredCaseIndex.value = i;
@@ -431,17 +507,24 @@ function onCaseMouseLeave(displayIndex: number): void {
 
                             <!-- Standaard naam: linksboven, klein -->
                             <div
-                                class="absolute top-4 left-4 transition-opacity duration-300 md:top-5 md:left-5"
+                                class="absolute top-4 right-4 left-4 transition-opacity duration-300 md:top-5 md:right-5 md:left-5"
                                 :style="{ opacity: isCaseHovered(i) ? 0 : 1 }"
                             >
                                 <span
-                                    class="font-avenir text-[19px] leading-[1] tracking-[-0.03em] text-[#ffc700] md:text-[26px]"
+                                    class="block font-avenir text-[19px] leading-[1] tracking-[-0.03em] text-[#ffc700] md:text-[26px]"
                                     style="
                                         font-weight: 900;
                                         font-style: oblique;
                                     "
                                 >
-                                    {{ caseItem.name }}
+                                    <template
+                                        v-for="(line, lineIndex) in nameLines(
+                                            caseItem.name,
+                                        )"
+                                        :key="lineIndex"
+                                    >
+                                        <br v-if="lineIndex > 0" />{{ line }}
+                                    </template>
                                 </span>
                             </div>
 
@@ -451,7 +534,8 @@ function onCaseMouseLeave(displayIndex: number): void {
                                 :style="{ opacity: isCaseHovered(i) ? 1 : 0 }"
                             >
                                 <span
-                                    class="text-center font-avenir text-[32px] leading-[1] tracking-[-0.03em] text-[#ffc700] md:text-[80px]"
+                                    :ref="(el) => setHoverTitleRef(el, i)"
+                                    class="block text-center font-avenir text-[32px] leading-[1] tracking-[-0.03em] break-normal text-[#ffc700] md:text-[80px]"
                                     style="
                                         font-weight: 900;
                                         font-style: oblique;
