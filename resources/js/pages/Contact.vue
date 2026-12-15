@@ -220,7 +220,7 @@ function isVideo(url: string | null | undefined) {
             </p>
         </section>
 
-        <!-- ============ MEET THE LEMONS ============ -->
+        <!-- ============ MEET THE LEMON CORE TEAM ============ -->
         <section
             data-pill-section="team"
             v-if="teamMembers && teamMembers.length"
@@ -234,7 +234,7 @@ function isVideo(url: string | null | undefined) {
                     class="font-avenir text-[36px] leading-tight tracking-[-0.03em] text-black md:text-[40px] lg:text-[50px]"
                     style="font-weight: 900; font-style: oblique"
                 >
-                    Meet the<br />Lemons
+                    Meet the Lemon<br />core team
                 </h2>
             </div>
 
