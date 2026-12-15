@@ -885,9 +885,21 @@ function pad2(n: number): string {
                 v-if="hasPreCalloutBlock"
                 data-section="pre-callout-gallery"
                 data-pill-section="pre-callout-gallery"
-                class="grid gap-10 px-[33px] py-[80px] lg:grid-cols-[minmax(280px,374px)_minmax(0,1fr)] lg:gap-[60px] lg:pt-[180px] lg:pr-0 lg:pb-[120px] lg:pl-[8.7vw]"
+                class="grid gap-10 px-[33px] py-[80px] lg:gap-[60px] lg:pt-[180px] lg:pb-[120px]"
+                :class="
+                    preCalloutGalleryCount
+                        ? 'lg:grid-cols-[minmax(280px,374px)_minmax(0,1fr)] lg:pr-0 lg:pl-[8.7vw]'
+                        : 'lg:px-[59px]'
+                "
             >
-                <div class="text-center lg:pt-2 lg:text-left">
+                <div
+                    class="text-center lg:pt-2"
+                    :class="
+                        preCalloutGalleryCount
+                            ? 'lg:text-left'
+                            : 'mx-auto w-full max-w-[765px]'
+                    "
+                >
                     <h2
                         v-if="caseStudy.preCalloutTitle"
                         class="mx-auto max-w-[340px] font-avenir text-[32px] leading-[1.15] tracking-[-0.03em] whitespace-pre-line lg:mx-0 lg:max-w-none lg:text-[48px] lg:leading-[1.12] lg:tracking-[-1.44px]"
@@ -1112,18 +1124,18 @@ function pad2(n: number): string {
                     class="border-b px-[33px] py-6 lg:py-[32px] lg:pr-[5%] lg:pl-[7.3vw]"
                     :style="{ borderColor: palette.divider }"
                 >
-                    <div class="flex items-center gap-4 lg:gap-[34px]">
+                    <div class="flex items-center gap-3 lg:gap-[22px]">
                         <svg
-                            width="28"
-                            height="28"
+                            width="26"
+                            height="26"
                             viewBox="0 0 24 24"
                             fill="none"
-                            class="shrink-0 lg:h-9 lg:w-9"
+                            class="shrink-0 lg:h-[46px] lg:w-[46px]"
                             :style="{ color: accentColor }"
                             aria-hidden="true"
                         >
                             <path
-                                d="M7 7l10 10M17 17H10M17 17V10"
+                                d="M3 3l18 18M21 21H9M21 21V9"
                                 stroke="currentColor"
                                 stroke-width="1.6"
                                 stroke-linecap="round"

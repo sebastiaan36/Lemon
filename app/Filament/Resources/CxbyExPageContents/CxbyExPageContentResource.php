@@ -154,6 +154,7 @@ class CxbyExPageContentResource extends Resource
                         ->label('Merklogo\'s')
                         ->schema([
                             CuratorPicker::make('logo')
+                                ->constrained()
                                 ->label('Logo')
                                 ->acceptedFileTypes(['image/*'])
                                 ->required(),

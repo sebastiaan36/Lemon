@@ -94,6 +94,10 @@ const videoStyle = computed<CSSProperties>(() => {
         // Video's en de crossfade krijgen een eigen compositing-laag; daarop knipt
         // overflow + border-radius niet altijd af. clip-path doet dat wel.
         clipPath: `inset(0 round ${radius.toFixed(1)}px)`,
+        // Safari negeert die afronding toch op video's met een eigen laag (o.a. tijdens
+        // de crossfade tussen diensten); een mask dwingt de clip op alle lagen af.
+        WebkitMaskImage: 'radial-gradient(white, black)',
+        maskImage: 'radial-gradient(white, black)',
         isolation: 'isolate',
         pointerEvents: 'none',
         transform: 'translateY(0)',

@@ -250,6 +250,7 @@ class IndustryResource extends Resource
                         ->label('Logo\'s (wit op zwart)')
                         ->schema([
                             CuratorPicker::make('logo')
+                                ->constrained()
                                 ->label('Logo')
                                 ->acceptedFileTypes(['image/*'])
                                 ->required(),

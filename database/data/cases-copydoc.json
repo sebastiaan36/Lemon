@@ -1,0 +1,979 @@
+{
+    "_bron": "Copy-doc 'Lemon website: Copy-doc', cases C01 t/m C09 (tabel ingevuld, klaar op 11 dec). Beeld volgens de tab Beeld. Blokken: Aanpak = campagneblok (met beeld 04, zonder beeld het highlight-blok), Campagne = storyblok (beeld 05), Verhaal = beeldcarousel (beelden 06), slotbeeld 07 = tweede storyblok.",
+    "cases": [
+        {
+            "id": "C01",
+            "slug": "cortina-original-as-you",
+            "name": "Cortina: Original as you",
+            "client_name": "Cortina",
+            "style_variant": 2,
+            "hero_title_lines": [
+                "Original",
+                "as you"
+            ],
+            "hero": "C01-01_hero_film-surfer.mp4",
+            "logo": "logo_cortina.png",
+            "touchpoints": [
+                "Digital TV",
+                "OOH",
+                "YouTube",
+                "Instagram",
+                "TikTok"
+            ],
+            "overview_title": "Can't get more original than you.",
+            "overview_body": "Cortina doesn’t follow the crowd. In a world where bikes blend in more and more, Cortina bikes stand out in color, character and personality. A bike brand for people who do things their own way. And look good doing it, too.",
+            "gallery": [
+                "C01-03a_galerij_surfer-op-brug.jpg",
+                "C01-03b_galerij_surfer-bij-kruispunt.jpg",
+                "C01-03c_galerij_surfer-op-fiets.jpg"
+            ],
+            "aanpak": {
+                "title": "Celebrate those who choose their own path.",
+                "body": "Originality is the foundation of Cortina’s new positioning. We found our enemy in the sea of sameness and a voice in three simple words: Original as You.",
+                "media": "C01-04_aanpak_film-surfer-6s-breed.mp4"
+            },
+            "campagne": {
+                "title": "Not everyone is built for the bike lane.",
+                "body": "Through a series of films, we celebrated individuality in all its forms. From surfers to double-denim enthusiasts to unconventional dancers. Different people, same sentiment: life gets a lot more interesting when you follow your own path.",
+                "media": "C01-05_campagne_film-surfer-20s-staand.mp4"
+            },
+            "verhaal": {
+                "title": "Big growth in Cortina love.",
+                "body": "Refuse to follow the crowd and you attract one of your own. Original as You helped bring Cortina's brand preference to its highest point in ten years, with brand awareness steady on the rise.",
+                "media": []
+            },
+            "slot": null,
+            "results": {
+                "heading": "Credible results that speak for themselves",
+                "stats": [
+                    {
+                        "prefix": "+",
+                        "value": "6%",
+                        "suffix": null,
+                        "label": "Brand awareness"
+                    },
+                    {
+                        "prefix": "+",
+                        "value": "7%",
+                        "suffix": null,
+                        "label": "Brand preference"
+                    },
+                    {
+                        "prefix": "+",
+                        "value": "2%",
+                        "suffix": null,
+                        "label": "Market share"
+                    }
+                ]
+            },
+            "seo_title": "Cortina: Original as you | Lemon Scented Tea",
+            "meta_description": "Original as you: how Lemon gave Cortina a brand platform about originality. Campaign films that took brand preference to a 10-year high.",
+            "homepage_photo": "C01-01-home_still.jpg",
+            "featured": true
+        },
+        {
+            "id": "C02",
+            "slug": "sunny-cars",
+            "name": "Sunny Cars: Sunny & Car",
+            "client_name": "Sunny Cars",
+            "style_variant": 2,
+            "hero_title_lines": [
+                "The feeling of",
+                "worry-free",
+                "car rental"
+            ],
+            "hero": "C02-01_hero_cabrio-tussen-schapen.mp4",
+            "logo": "logo_sunny-cars.png",
+            "touchpoints": [
+                "Online video",
+                "Radio",
+                "OOH",
+                "Podcasts",
+                "Display",
+                "Branded content"
+            ],
+            "overview_title": "Holidays that actually feel like holidays.",
+            "overview_body": "With Sunny Cars, holiday car rental is taken care of upfront. From insurance to coverage and support. That’s the type of worry free guarantee that keeps you from drowning in paperwork, and gives you all the time to enjoy your holiday.",
+            "gallery": [],
+            "aanpak": {
+                "title": "Two dashboard heroes tell the story.",
+                "body": "Meet Sunny & Car. We created a lovable and talkative duo with a front-row seat to holiday trouble. Together, they show just how much easier vacations can get when you've booked with Sunny Cars.",
+                "media": "C02-04_aanpak_film-sunny-en-car-FR.mp4"
+            },
+            "campagne": {
+                "title": "Shifting into holiday mode.",
+                "body": "Renting a car doesn’t have to be the stressful start of your holiday. When there's no fine print to worry about, no unexpected costs and no insurance dilemmas, there's only one thing left to do: casually shift into holiday mode. The central idea behind our second campaign with Sunny & Car.",
+                "media": "C02-05_campagne_film-dat-is-even-schakelen.mp4"
+            },
+            "verhaal": {
+                "title": "Uno. Dos. No stress.",
+                "body": "Even when something goes wrong on holiday, it's no excuse to stop enjoying your time. In our next campaign, Sunny & Car showed how a quick call to Sunny Cars can get you back on the road in no time. We took the carefree mindset across Europe through online video, radio, out-of-home, podcasts, display and branded content.",
+                "media": [
+                    "C02-06a_verhaal_film-uno-dos-no-stress.mp4",
+                    "C02-06b_verhaal_stel-bij-schapen.jpg"
+                ]
+            },
+            "slot": null,
+            "results": {
+                "heading": "No one wants to worry on holiday.",
+                "stats": [
+                    {
+                        "prefix": "+",
+                        "value": "23%",
+                        "suffix": null,
+                        "label": "Brand consideration"
+                    },
+                    {
+                        "prefix": "+",
+                        "value": "11%",
+                        "suffix": null,
+                        "label": "Brand preference"
+                    },
+                    {
+                        "prefix": "+",
+                        "value": "20%",
+                        "suffix": null,
+                        "label": "Brand awareness"
+                    }
+                ]
+            },
+            "seo_title": "Sunny Cars: Sunny & Car | Lemon Scented Tea",
+            "meta_description": "Sunny & Car: how Lemon brought worry-free car rental by Sunny Cars to life with two dashboard heroes, across video, radio, OOH and podcasts.",
+            "homepage_photo": "C02-01-home_still.jpg",
+            "featured": true
+        },
+        {
+            "id": "C03",
+            "slug": "lynx-real-traders-know",
+            "name": "LYNX: Real traders know",
+            "client_name": "LYNX",
+            "style_variant": 3,
+            "hero_title_lines": [
+                "Real traders",
+                "know"
+            ],
+            "hero": "C03-01_hero_tvc-real-traders-know.mp4",
+            "logo": "logo_lynx.png",
+            "touchpoints": [
+                "FD",
+                "IEX",
+                "Quote",
+                "BNR Radio",
+                "CTV",
+                "Cinema",
+                "OOH",
+                "Social",
+                "YouTube"
+            ],
+            "overview_title": "The world of trading never stops changing.",
+            "overview_body": "LYNX is the online broker for investors who know having all the information is no longer an edge. Knowing what to do with it is. LYNX is the online broker for traders who know that trading takes discipline, patience and the ability to see beyond what's immediately in front of them.",
+            "gallery": [
+                "C03-03a_galerij_vrouw-wall-street.jpg",
+                "C03-03b_galerij_persvisual-real-traders-know.jpg"
+            ],
+            "aanpak": {
+                "title": "Not your average e-broker for the not so average trader.",
+                "body": "News, charts, headlines, volatility. Where most people see noise, experienced traders see opportunity. We built a brand positioning around this difference, celebrating the expertise of real traders and the tools LYNX gives them to turn their understanding into better results.",
+                "media": "C03-04_aanpak_film-ai-boom.mp4"
+            },
+            "campagne": {
+                "title": "LYNX goes where traders go.",
+                "body": "We launched the campaign in the places traders turn to for their daily insights, including FD, IEX, Quote and BNR Radio. Alongside CTV, cinema, out-of-home, social and YouTube, we reached both experienced traders and emerging investors.",
+                "media": "C03-05_campagne_film-nikkei.mp4"
+            },
+            "verhaal": {
+                "title": null,
+                "body": "In a category that keeps telling people how easy trading is, LYNX does the opposite. Real Traders Know makes expertise something to aspire to, creating a brand traders want to be associated with. The campaign had a fantastic impact on the brand while share of voice was relatively small compared to competitors.",
+                "media": [
+                    "C03-06_campagne_film-invoer.mp4"
+                ]
+            },
+            "slot": "C03-07_campagne_film-suez.mp4",
+            "results": {
+                "heading": "LYNX made significant gains",
+                "stats": [
+                    {
+                        "prefix": "+",
+                        "value": "7%",
+                        "suffix": null,
+                        "label": "Brand awareness"
+                    },
+                    {
+                        "prefix": "+",
+                        "value": "5%",
+                        "suffix": null,
+                        "label": "Brand consideration"
+                    },
+                    {
+                        "prefix": "+",
+                        "value": "6%",
+                        "suffix": null,
+                        "label": "Advertising recall"
+                    }
+                ]
+            },
+            "seo_title": "LYNX: Real traders know | Lemon Scented Tea",
+            "meta_description": "Real traders know: the LYNX brand campaign by Lemon for experienced investors. Brand awareness +7%, consideration +5% and ad recall +6%.",
+            "homepage_photo": "C03-01-home_still.jpg",
+            "featured": true
+        },
+        {
+            "id": "C04",
+            "slug": "the-dalmore-masterpieces",
+            "name": "The Dalmore: Masterpieces",
+            "client_name": "The Dalmore",
+            "style_variant": 3,
+            "hero_title_lines": [
+                "Masterpieces",
+                "by The Dalmore"
+            ],
+            "hero": "C04-01_hero_film-echoes-of-flow.mp4",
+            "logo": "logo_the-dalmore.png",
+            "touchpoints": [
+                "Analog photography",
+                "Exhibition",
+                "Launch event"
+            ],
+            "overview_title": "An analog photo series developed with The Dalmore Luminary No.3 Whisky.",
+            "overview_body": "The Dalmore Luminary No.3 is a limited-edition single malt defined by craftsmanship and creativity. To mark its launch, we set out to create something that reflected those qualities. Not just a campaign about craftsmanship, but a piece of craftsmanship in its own right.",
+            "gallery": [
+                "C04-03a_galerij_foto-brug.jpg",
+                "C04-03b_galerij_foto-hert.jpg",
+                "C04-03c_galerij_foto-danser.jpg"
+            ],
+            "aanpak": {
+                "title": "Made by humans. Not machines.",
+                "body": "In a world surrounded by AI-generated visuals, it's no longer possible to distinguish real from fake. The desire for genuine human craftsmanship grows. We chose to celebrate the craft behind The Dalmore Luminary No.3 by working completely analog in our photography. From start to finish.",
+                "media": "C04-04_aanpak_fotos-aan-de-muur.jpg"
+            },
+            "campagne": {
+                "title": "The Echoes of Flow.",
+                "body": "Inspired by the Scottish landscape and architecture behind Luminary No.3, we explored the concept of flow. Together with photographer Maarten Groen, we captured moments in Scotland and the Netherlands that echoed each other in shape, movement and composition. We then submerged the film rolls in Luminary No.3 itself. The chemical reaction left a different signature on every photograph, creating a series of images that could never be replicated exactly.",
+                "media": "C04-05_campagne_expositie.jpg"
+            },
+            "verhaal": {
+                "title": "A single malt with a signature effect.",
+                "body": "The resulting photo series was exhibited at the sold-out launch event of Luminary No.3. Giving guests the opportunity to experience the whisky through more than just its taste. Every photograph carried a unique visual imprint paired with the single malt.",
+                "media": [
+                    "C04-06a_verhaal_etalage-echoes-of-flow.jpg",
+                    "C04-06b_verhaal_film-launch-event-staand.mp4"
+                ]
+            },
+            "slot": null,
+            "results": {
+                "heading": "A spirit worth talking about",
+                "stats": [
+                    {
+                        "prefix": null,
+                        "value": "100%",
+                        "suffix": null,
+                        "label": "Sold out"
+                    },
+                    {
+                        "prefix": null,
+                        "value": "75",
+                        "suffix": "k",
+                        "label": "Free PR"
+                    }
+                ]
+            },
+            "seo_title": "The Dalmore: Masterpieces | Lemon Scented Tea",
+            "meta_description": "Masterpieces by The Dalmore: an analog photo series with film rolls soaked in Luminary No.3 whisky. Created by Lemon. 100% sold out.",
+            "homepage_photo": "C04-01-home_still.jpg",
+            "featured": true
+        },
+        {
+            "id": "C05",
+            "slug": "delta-air-lines",
+            "name": "Delta Air Lines",
+            "client_name": "Delta Air Lines",
+            "style_variant": 3,
+            "hero_title_lines": [
+                "If customers are king,",
+                "employees",
+                "are queen"
+            ],
+            "hero": "C05-01_hero_film-weve-got-you.mp4",
+            "logo": "logo_delta.png",
+            "touchpoints": [
+                "Brand strategy",
+                "Customer experience",
+                "Employee experience"
+            ],
+            "overview_title": "40,000 new faces of Delta.",
+            "overview_body": "As travel took off again after the pandemic, Delta Air Lines welcomed 40,000 new employees in just three years. With the ambition of becoming one of the world's leading premium airlines, the challenge was to turn every single employee into a brand ambassador capable of setting a new standard for customer experience.",
+            "gallery": [
+                "C05-03a_galerij_red-coat-met-reizigers.jpg",
+                "C05-03b_galerij_red-coat-met-klant.jpg",
+                "C05-03c_galerij_red-coat-bij-gate.jpg"
+            ],
+            "aanpak": {
+                "title": "Company wide change",
+                "body": "A premium experience is as much about the people delivering it as the service itself. Starting with Delta's brand mission, \"No one better connects the world,\" we worked with its CXD team to bring three core Brand Beliefs to life: Welcoming, Elevated and Caring. We translated these beliefs into clear brand behaviors throughout the customer journey. Giving employees something to act on, rather than just something to remember.",
+                "media": "C05-04_aanpak_training-red-coats.jpg"
+            },
+            "campagne": {
+                "title": "More than a redcoat",
+                "body": "As Delta set its sights on becoming one of the world's leading premium airlines post covid, its iconic Red Coats needed to become more than problem solvers. Under the mantra We've got you, we developed a new role and engagement program, turning obligatory training modules into the respected Star Academy. A three-year learning program where Red Coats could earn their stars.",
+                "media": "C05-05_campagne_film-manifesto-vierkant.mp4"
+            },
+            "verhaal": {
+                "title": null,
+                "body": "As employee engagement among the Red Coats grew, we extended our campaign across Delta divisions. From airport customer service to inflight service and reservations. We also developed the North Star, strategy and experience concept for the multi-billion-dollar transformation of Delta's biggest hub in Atlanta.",
+                "media": []
+            },
+            "slot": "C05-07_slot_launch-event.jpg",
+            "results": {
+                "heading": "Excellent employee experiences create excellent customer experiences.",
+                "stats": [
+                    {
+                        "prefix": "+",
+                        "value": "4",
+                        "suffix": null,
+                        "label": "NPS"
+                    },
+                    {
+                        "prefix": "+",
+                        "value": "7",
+                        "suffix": null,
+                        "label": "Employee engagement Red Coats"
+                    },
+                    {
+                        "prefix": "No.",
+                        "value": "1",
+                        "suffix": null,
+                        "label": "JD Power award for best customer service"
+                    }
+                ]
+            },
+            "seo_title": "Delta Air Lines: employees are queen | Lemon Scented Tea",
+            "meta_description": "If customers are king, employees are queen: how Lemon helped Delta Air Lines turn 40,000 new hires into brand ambassadors.",
+            "homepage_photo": "C05-01-home_still.jpg",
+            "featured": true
+        },
+        {
+            "id": "C06",
+            "slug": "qurrent",
+            "name": "Qurrent",
+            "client_name": "Qurrent",
+            "style_variant": 1,
+            "hero_title_lines": [
+                "I’ve got a guy",
+                "for that"
+            ],
+            "hero": "C06-01_hero_film-verjaardag-15s-4K.mp4",
+            "logo": "logo_qurrent.png",
+            "touchpoints": [
+                "Online video",
+                "Social",
+                "CTV"
+            ],
+            "overview_title": "Dynamic energy is not a hobby.",
+            "overview_body": "Everyone likes the idea of saving money on energy. Not everyone likes the idea of planning their life around it. Greenchoice is bringing Qurrent back as a standalone energy brand for people who want to enjoy the financial benefits of dynamic energy without the hassle of managing it themselves.",
+            "gallery": [
+                "C06-03_galerij_ad-dynamisch-hoeft-geen-ding.jpg"
+            ],
+            "aanpak": {
+                "title": "No more hassle.",
+                "body": "Most dynamic energy brands cater to energy obsessives. People who genuinely enjoy keeping track of electricity prices and planning their energy usage accordingly. But there's a much larger audience that wants the same financial benefits without putting in the hours. We positioned Qurrent as the brand for people who have better things to do and built a brand platform around this choice: Dynamisch hoeft geen ding te zijn.",
+                "media": "C06-04_aanpak_animatie-quin-6s-4K.mp4"
+            },
+            "campagne": {
+                "title": "I’ve got a guy for that.",
+                "body": "From running a leaf blower at night to checking electricity prices around the clock, three campaign films show the ridiculous lengths people go to save on energy. The Qurrent customers' response? \"I've got a guy for that.\" Introducing Quin, the digital assistant in the Qurrent app who helps you make the most of dynamic energy. The films ran across online video, social and CTV.",
+                "media": "C06-05_campagne_film-buurman-30s.mp4"
+            },
+            "verhaal": {
+                "title": "Rebuilding a brand",
+                "body": "The first campaign put Qurrent back on the radar. As curiosity grows, we show people how Quin helps them benefit from changing prices. Finally, we turn that understanding into action with product and price-led communications.",
+                "media": [
+                    "C06-06a_verhaal_film-bladblazer-30s.mp4",
+                    "C06-06b_verhaal_ad-ons-mannetje.jpg"
+                ]
+            },
+            "slot": null,
+            "results": {
+                "heading": "Launched December 2026",
+                "stats": []
+            },
+            "seo_title": "Qurrent: brand relaunch | Lemon Scented Tea",
+            "meta_description": "Dynamic energy doesn't have to be a thing: how Lemon relaunched Qurrent as a standalone energy brand, with Quin as your guy in the app.",
+            "homepage_photo": "C06-01-home_still.jpg",
+            "featured": true
+        },
+        {
+            "id": "C07",
+            "slug": "hcob-clarity-is-capital",
+            "name": "HCOB: Clarity is capital",
+            "client_name": "Hamburg Commercial Bank",
+            "style_variant": 3,
+            "hero_title_lines": [
+                "Clarity",
+                "is capital"
+            ],
+            "hero": "C07-01_hero_vrouw-bij-rathaus.jpg",
+            "logo": "logo_hcob.png",
+            "touchpoints": [
+                "Video",
+                "Outdoor",
+                "Social",
+                "PR",
+                "Activations",
+                "Events",
+                "Internal",
+                "Website design",
+                "CX optimizations"
+            ],
+            "overview_title": "Re-entering the market",
+            "overview_body": "Following its acquisition by private equity in 2019 and four years of transformation, Hamburg Commercial Bank was ready to turn its attention to growth. We were tasked with refreshing its brand identity, sharpening its propositions and customer experience, and creating a growth campaign to attract new clients and talent.",
+            "gallery": [
+                "C07-03a_galerij_man-met-bril.jpg",
+                "C07-03b_galerij_vrouw-met-koffie.jpg",
+                "C07-03c_galerij_man-in-menigte.jpg"
+            ],
+            "aanpak": {
+                "title": "Clarity is capital.",
+                "body": "Hamburg is a city that values straight talk and getting things done. So is its bank. Where traditional banking often comes with lengthy processes, complex language and vague promises, HCOB has a refreshingly straightforward mentality. We made that distinctly Hamburg mindset the foundation of HCOB's new positioning. Making clarity not just a way of communicating, but a reason to do business with the bank: Clarity is capital.",
+                "media": "C07-04_aanpak_twee-bankiers.jpg"
+            },
+            "campagne": {
+                "title": "Moments of clarity.",
+                "body": "We refreshed HCOB's brand identity to reflect its commitment to bringing clarity to clients. Through its colors, photography and typography, we deliberately gave HCOB the confidence of an established bank. We brought that same promise to life in a growth campaign capturing banking professionals in their moment of clarity. The campaign launched across three European financial centers: London, Frankfurt and Hamburg.",
+                "media": "C07-05_campagne_film-great-talent-vierkant.mp4"
+            },
+            "verhaal": {
+                "title": "Bringing the bank on board",
+                "body": "Clarity couldn't just be something the bank promised. It had to be experienced by people working at, and doing business with HCOB. An internal engagement program and a redesign of the Hamburg headquarters brought employees on board with the bank's new direction.",
+                "media": [
+                    "C07-06a_verhaal_reclamezuil-hamburg.jpg",
+                    "C07-06b_verhaal_film-it-engineers-vierkant.mp4"
+                ]
+            },
+            "slot": null,
+            "results": {
+                "heading": "The returns on clarity.",
+                "stats": [
+                    {
+                        "prefix": "+",
+                        "value": "23%",
+                        "suffix": null,
+                        "label": "Brand awareness"
+                    },
+                    {
+                        "prefix": null,
+                        "value": "300%",
+                        "suffix": null,
+                        "label": "Higher web traffic"
+                    },
+                    {
+                        "prefix": "+",
+                        "value": "5%",
+                        "suffix": null,
+                        "label": "New business score"
+                    }
+                ]
+            },
+            "seo_title": "HCOB: Clarity is capital | Lemon Scented Tea",
+            "meta_description": "Clarity is capital: the brand refresh, customer experience and growth campaign Lemon created for Hamburg Commercial Bank.",
+            "featured": true
+        },
+        {
+            "id": "C08",
+            "slug": "visit-twente",
+            "name": "Visit Twente: Liesje22",
+            "client_name": "Visit Twente",
+            "style_variant": 1,
+            "hero_title_lines": [
+                "Liesje22"
+            ],
+            "hero": "C08-01_hero_film-meet-liesje22.mp4",
+            "logo": "logo_visit-twente.png",
+            "touchpoints": [
+                "Social",
+                "PR",
+                "Design",
+                "Activation"
+            ],
+            "overview_title": "Promoting the outdoors when everyone was stuck inside",
+            "overview_body": "Visit Twente promotes one of the Netherlands' most beautiful outdoor destinations. But when lockdown forced everyone indoors, visiting was suddenly off the table. The challenge was to keep Twente top of mind as a holiday destination, even when people couldn't leave their own homes.",
+            "gallery": [],
+            "aanpak": {
+                "title": "Introducing Liesje22",
+                "body": "While everyone was stuck inside, the cows in Twente were heading out to pasture for the first time that spring. That contrast sparked an idea. If people couldn't come to Twente, we'd bring Twente to them. And who better to promote the great outdoors than someone who's happiest in a field? We created Liesje22, the world's first cowfluencer, to become the face of Twente.",
+                "media": "C08-04_aanpak_animatie-liesje-polaroid.mp4"
+            },
+            "campagne": {
+                "title": "Twente from a cow’s perspective",
+                "body": "For four weeks, we handed Visit Twente's Instagram account over to Liesje22. She took her followers along as she explored the region, showing off its most beautiful spots from a rather unconventional perspective. With a cheeky tone of voice and quick-witted replies, we turned a tourism campaign into an ongoing conversation between a cow and an increasingly large community of fans.",
+                "media": "C08-05_campagne_animatie-instagram-like.mp4"
+            },
+            "verhaal": {
+                "title": "From the feed to national fame",
+                "body": "Liesje quickly became the talk of the town and far beyond. She attracted a growing following, generated national publicity and even became an award-winning cow. But most importantly, when people could finally go on holiday again, Twente was almost fully booked.",
+                "media": []
+            },
+            "slot": "C08-07_slot_pers-collage.jpg",
+            "results": {
+                "heading": "A boooooming success",
+                "stats": [
+                    {
+                        "prefix": null,
+                        "value": "2.5",
+                        "suffix": "M",
+                        "label": "Media impressions"
+                    },
+                    {
+                        "prefix": "+",
+                        "value": "56%",
+                        "suffix": null,
+                        "label": "Instagram followers"
+                    },
+                    {
+                        "prefix": null,
+                        "value": "2",
+                        "suffix": null,
+                        "label": "Lovie Awards"
+                    }
+                ]
+            },
+            "seo_title": "Visit Twente: Liesje22, the cowfluencer | Lemon Scented Tea",
+            "meta_description": "Meet Liesje22, the world's first cowfluencer. Lemon's lockdown campaign for Visit Twente: 2.5 million media impressions and 2 Lovie Awards.",
+            "homepage_photo": "C08-01-home_still.jpg",
+            "featured": true
+        },
+        {
+            "id": "C09",
+            "slug": "goat-global-warming-socks",
+            "name": "GOAT: Global Warming Socks",
+            "client_name": "GOAT Organic Apparel",
+            "style_variant": 1,
+            "hero_title_lines": [
+                "Global Warming",
+                "Socks"
+            ],
+            "hero": "C09-01_hero_film-wet-sock-apocalypse.mp4",
+            "homepage_photo": "C09-02_hero_pot-op-strand.jpg",
+            "logo": "logo_goat.png",
+            "touchpoints": [
+                "Website",
+                "Social",
+                "Online",
+                "PR"
+            ],
+            "overview_title": "Using fashion as a power to do good.",
+            "overview_body": "GOAT Organic Apparel is a sustainable streetwear brand on a mission to change the fashion industry for the better. But making a big statement as a small fashion brand isn't easy. Our challenge was to build awareness for GOAT and its mission without the media budgets of its competitors.",
+            "gallery": [
+                "C09-03a_galerij_piramide-potten.jpg",
+                "C09-03b_galerij_pot-in-branding-staand.jpg"
+            ],
+            "aanpak": {
+                "title": "The right piece of clothing can feel uncomfortable.",
+                "body": "The environmental impact of the fashion industry is no secret. But whenever we need something new, convenience often wins over conscience. We found our adversary in the convenience of bad choices. We developed a series of product innovations designed to challenge those choices and generate their own publicity. Starting by making the consequences of global warming feel a little more uncomfortable.",
+                "media": null
+            },
+            "campagne": {
+                "title": "Global Warming Sucks. Uh, Socks.",
+                "body": "Introducing Global Warming Socks. A pair of socks that came soaking wet, packaged in a jar of seawater. A little preview of what we might wear in 2050 if we keep buying poorly produced clothing and the sea levels keep rising. Together with our friends at Freshmen, we created a campaign film depicting the wet sock apocalypse, shot on analog film. The socks themselves were sold through GOAT's webshop and in stores.",
+                "media": "C09-05_campagne_potten-in-winkel.jpg"
+            },
+            "verhaal": {
+                "title": "Socks going global",
+                "body": "Rather than buying our way into people's feeds, we gave fashion and lifestyle editors a story worth covering. A global PR campaign got the Global Warming Socks featured across leading fashion and lifestyle publications. And for a product designed to make people think twice about their consumption, it sold surprisingly well.",
+                "media": [
+                    "C09-06b_verhaal_winkelschap.jpg"
+                ]
+            },
+            "slot": null,
+            "results": {
+                "heading": "Stopping the wet sock apocalypse",
+                "stats": [
+                    {
+                        "prefix": null,
+                        "value": "100%",
+                        "suffix": null,
+                        "label": "Sold out"
+                    },
+                    {
+                        "prefix": null,
+                        "value": "85",
+                        "suffix": "k",
+                        "label": "Free PR"
+                    },
+                    {
+                        "prefix": "+",
+                        "value": "18%",
+                        "suffix": null,
+                        "label": "Branded search"
+                    }
+                ]
+            },
+            "seo_title": "GOAT: Global Warming Socks | Lemon Scented Tea",
+            "meta_description": "Global Warming Socks: wet socks in a jar, made with GOAT Organic Apparel to show the impact of the textile industry. A campaign by Lemon."
+        }
+    ],
+    "alt": {
+        "C01-01_hero_film-surfer.mp4": "Film from Cortina's Original as you campaign: a surfer cycles through the city with his board",
+        "logo_cortina.png": "Cortina logo",
+        "C01-03a_galerij_surfer-op-brug.jpg": "Surfer with his board and Cortina bike on a city bridge",
+        "C01-03b_galerij_surfer-bij-kruispunt.jpg": "Surfer waiting at a crossing with his Cortina bike and surfboard",
+        "C01-03c_galerij_surfer-op-fiets.jpg": "Surfer riding a Cortina bike with a surfboard under his arm",
+        "C01-04_aanpak_film-surfer-6s-breed.mp4": "Short film from the Cortina campaign Original as you",
+        "C01-05_campagne_film-surfer-20s-staand.mp4": "Vertical social film from the Cortina campaign Original as you",
+        "C02-01_hero_cabrio-tussen-schapen.mp4": "Couple relaxing in a Sunny Cars convertible on a country road",
+        "logo_sunny-cars.png": "Sunny Cars logo",
+        "C02-04_aanpak_film-sunny-en-car-FR.mp4": "Film with Sunny and Car, the dashboard heroes of Sunny Cars, on a road trip",
+        "C02-05_campagne_film-dat-is-even-schakelen.mp4": "Film from the Sunny Cars campaign Dat is even schakelen",
+        "C02-06a_verhaal_film-uno-dos-no-stress.mp4": "Film from the Sunny Cars campaign Uno, dos, no stress",
+        "C02-06b_verhaal_stel-bij-schapen.jpg": "Couple with their convertible on a dirt road, surrounded by sheep",
+        "C03-01_hero_tvc-real-traders-know.mp4": "LYNX TV commercial Real traders know",
+        "logo_lynx.png": "LYNX logo",
+        "C03-03a_galerij_vrouw-wall-street.jpg": "Experienced investor on a New York street, LYNX campaign visual",
+        "C03-03b_galerij_persvisual-real-traders-know.jpg": "LYNX campaign visual Real traders know, a city at night",
+        "C03-04_aanpak_film-ai-boom.mp4": "Close-up of a trader's eye, from the LYNX spot about the AI boom",
+        "C03-05_campagne_film-nikkei.mp4": "LYNX spot about the Nikkei, from the campaign Real traders know",
+        "C03-06_campagne_film-invoer.mp4": "LYNX spot from the campaign Real traders know",
+        "C03-07_campagne_film-suez.mp4": "LYNX spot about the Suez Canal, from the campaign Real traders know",
+        "C04-01_hero_film-echoes-of-flow.mp4": "Film about Echoes of Flow, The Dalmore's analog photo series",
+        "logo_the-dalmore.png": "The Dalmore logo",
+        "C04-03a_galerij_foto-brug.jpg": "Analog photo of a bridge from The Dalmore series Echoes of Flow",
+        "C04-03b_galerij_foto-hert.jpg": "Analog photo of a deer from The Dalmore series Echoes of Flow",
+        "C04-03c_galerij_foto-danser.jpg": "Analog photo of a dancer from The Dalmore series Echoes of Flow",
+        "C04-04_aanpak_fotos-aan-de-muur.jpg": "Analog photos from the series hung on a white wall",
+        "C04-05_campagne_expositie.jpg": "Exhibition of The Dalmore Masterpieces photographs",
+        "C04-06a_verhaal_etalage-echoes-of-flow.jpg": "Shop window presenting Echoes of Flow by The Dalmore",
+        "C04-06b_verhaal_film-launch-event-staand.mp4": "Vertical film of The Dalmore launch event",
+        "C05-01_hero_film-weve-got-you.mp4": "Delta Air Lines film We've got you, about the Red Coats",
+        "logo_delta.png": "Delta Air Lines logo",
+        "C05-03a_galerij_red-coat-met-reizigers.jpg": "Delta Red Coat helping travellers at the airport",
+        "C05-03b_galerij_red-coat-met-klant.jpg": "Delta Red Coat assisting a customer",
+        "C05-03c_galerij_red-coat-bij-gate.jpg": "Delta Red Coat with a radio at the gate",
+        "C05-04_aanpak_training-red-coats.jpg": "Training session for Delta Red Coats",
+        "C05-05_campagne_film-manifesto-vierkant.mp4": "Delta Red Coats manifesto film",
+        "C05-07_slot_launch-event.jpg": "Delta Red Coats at the launch event",
+        "C06-01_hero_film-verjaardag-15s-4K.mp4": "Qurrent commercial set at a birthday party",
+        "logo_qurrent.png": "Qurrent logo",
+        "C06-03_galerij_ad-dynamisch-hoeft-geen-ding.jpg": "Qurrent ad: Dynamisch hoeft geen ding te zijn",
+        "C06-04_aanpak_animatie-quin-6s-4K.mp4": "Animation of Quin, the Qurrent character",
+        "C06-05_campagne_film-buurman-30s.mp4": "Qurrent commercial with the neighbour",
+        "C06-06a_verhaal_film-bladblazer-30s.mp4": "Qurrent commercial with the leaf blower",
+        "C06-06b_verhaal_ad-ons-mannetje.jpg": "Qurrent ad featuring Quin",
+        "C07-01_hero_vrouw-bij-rathaus.jpg": "Woman in front of Hamburg City Hall, from the HCOB campaign Clarity is capital",
+        "logo_hcob.png": "Hamburg Commercial Bank logo",
+        "C07-03a_galerij_man-met-bril.jpg": "Man with glasses, HCOB campaign portrait",
+        "C07-03b_galerij_vrouw-met-koffie.jpg": "Woman walking with a coffee, HCOB campaign",
+        "C07-03c_galerij_man-in-menigte.jpg": "Man standing out in a crowd, HCOB campaign",
+        "C07-04_aanpak_twee-bankiers.jpg": "Two bankers in conversation, HCOB campaign",
+        "C07-05_campagne_film-great-talent-vierkant.mp4": "HCOB recruitment film Great talent hires great talent",
+        "C07-06a_verhaal_reclamezuil-hamburg.jpg": "HCOB campaign on a digital billboard in Hamburg",
+        "C07-06b_verhaal_film-it-engineers-vierkant.mp4": "HCOB recruitment film for IT engineers",
+        "C08-01_hero_film-meet-liesje22.mp4": "Film introducing Liesje22, the cowfluencer of Visit Twente",
+        "logo_visit-twente.png": "Visit Twente logo",
+        "C08-04_aanpak_animatie-liesje-polaroid.mp4": "Animated polaroid of Liesje22 the cow",
+        "C08-05_campagne_animatie-instagram-like.mp4": "Animation of an Instagram like for Liesje22",
+        "C08-07_slot_pers-collage.jpg": "Collage of press coverage about Liesje22",
+        "C09-01_hero_film-wet-sock-apocalypse.mp4": "GOAT film Stop the wet sock apocalypse, shot on analog film",
+        "C09-02_hero_pot-op-strand.jpg": "Jar of wet Global Warming Socks on a beach",
+        "logo_goat.png": "GOAT Organic Apparel logo",
+        "C09-03a_galerij_piramide-potten.jpg": "Pyramid of jars with Global Warming Socks",
+        "C09-03b_galerij_pot-in-branding-staand.jpg": "Jar of Global Warming Socks in the surf",
+        "C09-05_campagne_potten-in-winkel.jpg": "Global Warming Socks jars on display in a store",
+        "C09-06b_verhaal_winkelschap.jpg": "Store shelf with Global Warming Socks",
+        "P01-01_header_showreel-oud-tijdelijk.mp4": "Showreel with highlights from Lemon Scented Tea campaigns",
+        "P01-04_services-brand_film-lynx-nikkei.mp4": "Close-up of a trader's eye, from the LYNX campaign Real traders know",
+        "P01-05_services-experience_film-sunny-cars-10s.mp4": "Couple relaxing in a convertible on a country road, from a Sunny Cars campaign",
+        "P01-06_services-employee_film-delta.mp4": "Delta Air Lines ground crew at work beside an aircraft",
+        "P03-01_header_timelapse-vliegtuig-4K.mp4": "Aircraft flying through a clear blue sky, leaving contrails",
+        "P04-03a_team_portret-gijs.jpg": "Portrait of Gijs, Lemon Scented Tea leadership team",
+        "P04-03b_team_portret-tim.jpg": "Portrait of Tim, Lemon Scented Tea leadership team",
+        "P04-03c_team_portret-jan.jpg": "Portrait of Jan, Lemon Scented Tea leadership team",
+        "P04-03d_team_portret-lena.jpg": "Portrait of Lena, Lemon Scented Tea leadership team",
+        "C01-01-home_still.jpg": "Surfer cycling with his board on a Cortina bike",
+        "C02-01-home_still.jpg": "Couple relaxing in a Sunny Cars convertible",
+        "C03-01-home_still.jpg": "Experienced investor looking out over the dunes, from the LYNX campaign",
+        "C04-01-home_still.jpg": "Deer in a Scottish landscape, from The Dalmore film Echoes of Flow",
+        "C05-01-home_still.jpg": "Child watching a Delta Air Lines aircraft from the airport window",
+        "C06-01-home_still.jpg": "Birthday party scene from the Qurrent commercial",
+        "C08-01-home_still.jpg": "Liesje22 the cow on a lakeside jetty in Twente"
+    },
+    "homepage": {
+        "hero": "P01-01_header_showreel-oud-tijdelijk.mp4",
+        "services": {
+            "Brand": "P01-04_services-brand_film-lynx-nikkei.mp4",
+            "Experience": "P01-05_services-experience_film-sunny-cars-10s.mp4",
+            "Employee": "P01-06_services-employee_film-delta.mp4"
+        }
+    },
+    "pages": {
+        "cxbyex": {
+            "hero": "P03-01_header_timelapse-vliegtuig-4K.mp4",
+            "brand_logos": [
+                {
+                    "name": "Delta Air Lines",
+                    "file": "logo_delta.png"
+                },
+                {
+                    "name": "Just Eat Takeaway",
+                    "file": "logo_just-eat-takeaway.png"
+                },
+                {
+                    "name": "Lufthansa",
+                    "file": "logo_lufthansa.png"
+                },
+                {
+                    "name": "Delta Lloyd",
+                    "file": "logo_delta-lloyd.png"
+                },
+                {
+                    "name": "LATAM",
+                    "file": "logo_latam.png"
+                },
+                {
+                    "name": "Eneco",
+                    "file": "logo_eneco.png"
+                },
+                {
+                    "name": "Hartsfield-Jackson Atlanta International Airport",
+                    "file": "logo_hartsfield-jackson.png"
+                },
+                {
+                    "name": "NIBC",
+                    "file": "logo_nibc.png"
+                },
+                {
+                    "name": "Munich Airport",
+                    "file": "logo_munich-airport.png"
+                },
+                {
+                    "name": "ISS Facility Services",
+                    "file": "logo_iss.png"
+                },
+                {
+                    "name": "Unifi",
+                    "file": "logo_unifi.png"
+                },
+                {
+                    "name": "Schiphol",
+                    "file": "logo_schiphol.png"
+                }
+            ]
+        },
+        "contact": {
+            "team": [
+                {
+                    "name": "Gijs",
+                    "photo": "P04-03a_team_portret-gijs.jpg"
+                },
+                {
+                    "name": "Tim",
+                    "photo": "P04-03b_team_portret-tim.jpg"
+                },
+                {
+                    "name": "Jan",
+                    "photo": "P04-03c_team_portret-jan.jpg"
+                },
+                {
+                    "name": "Lena",
+                    "photo": "P04-03d_team_portret-lena.jpg"
+                }
+            ]
+        },
+        "industries": {
+            "aviation": {
+                "impact_case": "delta-air-lines",
+                "impact_stats": [
+                    {
+                        "value": "+4",
+                        "label": "NPS"
+                    },
+                    {
+                        "value": "+7",
+                        "label": "Employee engagement Red Coats"
+                    },
+                    {
+                        "value": "9/10",
+                        "label": "Rating of the Summits"
+                    },
+                    {
+                        "value": "No. 1",
+                        "label": "JD Power award for best customer service"
+                    }
+                ],
+                "proof_logos": [
+                    {
+                        "name": "Delta Air Lines",
+                        "file": "logo_delta.png"
+                    },
+                    {
+                        "name": "Hartsfield-Jackson Atlanta International Airport",
+                        "file": "logo_hartsfield-jackson.png"
+                    },
+                    {
+                        "name": "Schiphol",
+                        "file": "logo_schiphol.png"
+                    },
+                    {
+                        "name": "LATAM",
+                        "file": "logo_latam.png"
+                    },
+                    {
+                        "name": "Lufthansa",
+                        "file": "logo_lufthansa.png"
+                    },
+                    {
+                        "name": "Unifi",
+                        "file": "logo_unifi.png"
+                    }
+                ]
+            },
+            "financial-services": {
+                "impact_case": "hcob-clarity-is-capital",
+                "proof_logos": [
+                    {
+                        "name": "Insify",
+                        "file": "logo_insify.png"
+                    },
+                    {
+                        "name": "LYNX",
+                        "file": "logo_lynx.png"
+                    },
+                    {
+                        "name": "Delta Lloyd",
+                        "file": "logo_delta-lloyd.png"
+                    },
+                    {
+                        "name": "NN",
+                        "file": "logo_nn.png"
+                    },
+                    {
+                        "name": "ING",
+                        "file": "logo_ing.png"
+                    },
+                    {
+                        "name": "Robeco",
+                        "file": "logo_robeco.png"
+                    }
+                ]
+            },
+            "hospitality": {
+                "proof_logos": [
+                    {
+                        "name": "Hotel Okura",
+                        "file": "logo_okura.png"
+                    },
+                    {
+                        "name": "ISS Global",
+                        "file": "logo_iss.png"
+                    },
+                    {
+                        "name": "Hotel V",
+                        "file": "logo_hotel-v.png"
+                    },
+                    {
+                        "name": "Conscious Hotels",
+                        "file": "logo_conscious-hotels.png"
+                    },
+                    {
+                        "name": "Hilton",
+                        "file": "logo_hilton.png"
+                    }
+                ]
+            },
+            "lifestyle": {
+                "proof_logos": [
+                    {
+                        "name": "KNAAP",
+                        "file": "logo_knaap.png"
+                    },
+                    {
+                        "name": "GOAT",
+                        "file": "logo_goat.png"
+                    },
+                    {
+                        "name": "Veloretti",
+                        "file": "logo_veloretti.png"
+                    },
+                    {
+                        "name": "Schaap & Citroen",
+                        "file": "logo_schaap-citroen.svg"
+                    },
+                    {
+                        "name": "Adidas",
+                        "file": "logo_adidas.png"
+                    },
+                    {
+                        "name": "Cortina",
+                        "file": "logo_cortina.png"
+                    },
+                    {
+                        "name": "Loods 5",
+                        "file": "logo_loods-5.png"
+                    }
+                ]
+            }
+        }
+    },
+    "jobs": [
+        {
+            "slug": "strateeg",
+            "title": "Strateeg",
+            "job_title": "Lemon groeit en zoekt een Strateeg",
+            "short_description": "Wij zijn Lemon. En we geloven in Credible Creativity: we helpen merken ontdekken wie ze écht zijn en vertalen die kern naar een geloofwaardig, creatief en consistent merkverhaal dat mensen aanspreekt. Merken die doen wat ze zeggen en hun belofte kunnen waarmaken, creëren impact, van klant tot medewerker. We brengen dit tot leven in de gehele customer- en employee journey. Van merkstrategie, PR, merkcampagnes tot social. En alles daartussenin. Dat doen we voor o.a. Qurrent, LYNX, Sunny Cars, Cortina, Insify, Ouwehands Dierenpark, Delta Airlines en meer. We zijn een hechte club mensen met een flinke dosis ambitie om verder te groeien. Groei je met ons mee?",
+            "tags": [
+                "Fulltime",
+                "Amsterdam"
+            ],
+            "apply_email": "info@lemonscentedtea.com",
+            "body": "<p><strong>We zijn opzoek naar jou</strong></p><p>We zijn op zoek naar een strateeg met de drive om ingewikkelde zaken eenvoudig en pakkend te maken. Iemand die graag werkt op het gebied van creativiteit, merkbouw en brand experience.</p><p>Iemand die niet achterover leunt, maar meedoet. Bij Lemon zit jij tussen data én intuïtie, tussen merk én creatief antwoord. Je houdt van graven. Op welk niveau dan ook, of het nou op merk, markt of mens is. Je komt terug met een inzicht dat hout snijdt. Scherp genoeg om discussies en creatieven te starten. Let’s go Credible Creativity.</p><p><strong>Gewilde eigenschappen</strong></p><ul><li><p>4 tot 6 jaar ervaring bij een reclamebureau</p></li><li><p>Een sterk analytisch brein, met gevoel voor een goed concept</p></li><li><p>Liefde voor reclame</p></li><li><p>Je spreekt vloeiend Nederlands en Engels</p></li><li><p>Geen 9-tot-5 mentaliteit</p></li></ul><p>We investeren in jouw groei met het Lemon Growth Program; coaching van ervaren strategen.</p><p>Zoeken wij jou en jij ons? Stuur dan een mail naar <a href=\"mailto:info@lemonscentedtea.com\">info@lemonscentedtea.com</a></p>"
+        },
+        {
+            "slug": "account-manager",
+            "title": "Account Manager",
+            "job_title": "Lemon groeit en zoekt een Account Manager",
+            "short_description": "Wij zijn Lemon. En we geloven in Credible Creativity: we helpen merken ontdekken wie ze écht zijn en vertalen die kern naar een geloofwaardig, creatief en consistent merkverhaal dat mensen aanspreekt. Merken die doen wat ze zeggen en hun belofte kunnen waarmaken, creëren impact, van klant tot medewerker. We brengen dit tot leven in de gehele customer- en employee journey. Van merkstrategie, PR, merkcampagnes tot social. En alles daartussenin. Dat doen we voor o.a. Qurrent, LYNX, Sunny Cars, Cortina, Insify, Ouwehands Dierenpark, Delta Airlines, ISS en meer. We zijn een hechte club mensen met een flinke dosis ambitie om verder te groeien. Groei je met ons mee?",
+            "tags": [
+                "Fulltime",
+                "Amsterdam"
+            ],
+            "apply_email": "info@lemonscentedtea.com",
+            "body": "<p><strong>We zijn opzoek naar jou</strong></p><p>Een ondernemende accountmanager met ervaring. Krijg je energie van een dynamische omgeving, diverse projecten en vooruitstrevende merken? Spreek je daarnaast goed Engels? Dan zijn wij op zoek naar jou!</p><p>Jij bent het eerste aanspreekpunt voor de bestaande klanten van Lemon Scented Tea. Samen met het team zet jij je elke dag in om merken te laten groeien. Je bent een inhoudelijke sparringpartner voor klanten en je kunt hun wensen en behoeften op een heldere manier communiceren. Daarbij werk je nauw samen met strategie en creatie en streef je altijd naar het beste resultaat.</p><p><strong>Dit is wat je hebt</strong></p><ul><li><p>Minimaal 3-4 jaar ervaring als accountmanager aan bureauzijde (vereist)</p></li><li><p>Passie voor merken, advertising en creativiteit</p></li><li><p>Behoefte om impact te maken met het werk dat je doet</p></li><li><p>Hands-on, aanpak mentaliteit</p></li><li><p>Een nieuwsgierige, commerciële en positieve blik</p></li></ul><p><strong>Dit is wat je krijgt</strong></p><p>Bij Lemon Scented Tea werk je in een open en energiek team, waar elk idee en initiatief welkom is. Je wordt écht onderdeel van het team: je werkt mee aan vooruitstrevende merken, krijgt ruimte om initiatief te nemen en ziet direct het resultaat van je werk. En dat allemaal in hartje Amsterdam: op de Korte Prinsengracht.</p><p>We investeren in jouw groei met het Lemon Growth Program, met trainingen en coaching. We zorgen voor genoeg welzijn en plezier met onder andere vaste sportmomenten en meerdere teamuitjes en borrels aan onze Lemon-bar.</p><p>Klaar om te groeien? Zoeken wij jou en jij ons? Stuur dan je CV en motivatiebrief naar <a href=\"mailto:info@lemonscentedtea.com\">info@lemonscentedtea.com</a>.</p>"
+        },
+        {
+            "slug": "account-stagaire",
+            "title": "Account Stagiair(e)",
+            "job_title": "Lemon groeit en zoekt Account Stagiair(e)!",
+            "short_description": "Ben je sociaal, georganiseerd en iemand met wie iedereen graag samenwerkt? Als Accountstagiair(e) ondersteun je ons accountteam bij alles wat te maken heeft met client relations. Samen is het jouw taak om een relatie met onze klanten op te bouwen, te onderhouden en hen de best mogelijke klantervaring te bieden. Je helpt onze accountafdeling met de lopende projecten door overzicht te houden op de planning, klein onderzoek te doen, presentaties te maken en client meetings bij te wonen. Daarnaast krijg je de kans om nauw samen te werken met alle afdelingen van het bedrijf en te helpen met producties, new business en het organiseren van Lemon-evenementen.",
+            "tags": [
+                "Fulltime",
+                "Amsterdam",
+                "€300-€500"
+            ],
+            "apply_email": "info@lemonscentedtea.com",
+            "body": "<p><strong>Over Lemon:</strong></p><p>Wij zijn een creatief bureau, gevestigd in het hart van Amsterdam, aan de Korte Prinsengracht. Ons team is gevuld met gedreven, enthousiaste en creatieve Lemons. Wij zijn open doorzetters en vieren onze successen graag. Bij Lemon Scented Tea word je echt onderdeel van het team en werk je met veel verantwoordelijkheid aan je eigen projecten. Je werkt aan echte campagnes, voor echte klanten.</p><p><strong>Lemon zoekt:</strong></p><ul><li><p>Een derde- of vierdejaars HBO of WO-student in de richting Media- en/of communicatie.</p></li><li><p>Vloeiend in zowel Nederlands als Engels.</p></li><li><p>Een communicatief vaardig persoon met een strategische mindset, sociaal, zelfsturend en leergierig.</p></li><li><p>Iemand die graag projecten organiseert, coördineert en het overzicht bewaart.</p></li><li><p>En nog belangrijker, je bent meer dan gemiddeld geïnteresseerd in merken en reclame.</p></li><li><p>Een stagiair voor minimaal 4 maanden vanaf september (eerder of later in overleg).</p></li><li><p>Het gaat om een fulltime meewerkstage van 40 uur (5 dagen per week). In overleg kan deze stage gecombineerd worden met een afstudeeropdracht.</p></li></ul><p><strong>Wat biedt Lemon?</strong></p><ul><li><p>Een open cultuur en een echte ‘Let’s Go’ mentaliteit</p></li><li><p>Een passende stagevergoeding</p></li><li><p>Een creatieve werkplek in een inspirerend en modern kantoor aan de Korte Prinsengracht</p></li><li><p>En onze bar in kantoor waar regelmatig wordt geborreld</p></li><li><p>Lemon Fit (wekelijkse sport ochtend in tijd van de baas)</p></li><li><p>Start: februari (min. 4 maanden, 5 dagen per week, flexibel in overleg).</p></li></ul><p><strong>We houden ook van teamwork en plezier:</strong></p><ul><li><p>Onze borrels, healthy shots, zomerboottochten door de grachten, Lemoffs (kantoor dicht, Lemons op inspiratie-tour)</p></li><li><p>We houden niet van grote ego’s of onnodige, ingewikkelde processen</p></li><li><p>We houden wel van een pro-actieve houding, het werk van jezelf en dat van anderen willen verbeteren, stressbestendigheid en een gezonde dosis humor.</p></li></ul><p>Herken je jezelf in dit profiel en ben jij net zo enthousiast als wij? Stuur dan je CV en korte motivatie naar <a href=\"mailto:info@lemonscentedtea.com\">info@lemonscentedtea.com</a> en groei met ons mee.</p><p>*Om ervoor te zorgen dat jouw stage bij ons succesvol wordt, vragen we je alleen te solliciteren als je voldoet aan de belangrijkste eisen.</p>"
+        },
+        {
+            "slug": "social-new-business-events-stagiaire",
+            "title": "Social, New Business & Events Stagiair(e)",
+            "job_title": "Lemon groeit en zoekt een: Social, New Business & Events Stagiair(e)",
+            "short_description": "Zin in een stage waar je niet langs de zijlijn staat, maar echt invloed hebt en toffe dingen maakt? Bij Lemon Scented Tea duik je midden in de wereld van merken, verhalen, mensen en creativiteit.",
+            "tags": [
+                "Fulltime",
+                "Amsterdam",
+                "€300-500"
+            ],
+            "apply_email": "info@lemonscentedtea.com",
+            "body": "<p><strong>Over Lemon</strong></p><p>Wij zijn een creatief bureau, gevestigd in het hart van Amsterdam, aan de Korte Prinsengracht. Ons team is gevuld met gedreven, enthousiaste en creatieve Lemons. Wij zijn open doorzetters en vieren onze successen graag. Bij Lemon Scented Tea wordt je echt onderdeel van het team en werk je met veel verantwoordelijkheid aan je eigen projecten. Je werkt aan echte campagnes, voor echte klanten.</p><p><strong>Wat je gaat doen</strong></p><p>Je werkt mee op het snijvlak van new business, social en events, de plek waar creativiteit, commercie en communicatie samenkomen.</p><p><strong>Social</strong></p><ul><li><p>Social strategie plannen maken samen met Lemon social team</p></li><li><p>Meeschrijven aan persberichten, social posts en blogs.</p></li><li><p>Social content bedenken en maken voor onze klanten</p></li><li><p>Meebouwen aan Lemon’s zichtbaarheid en reputatie</p></li></ul><p><strong>New Business</strong></p><ul><li><p>Onderzoek doen naar merken en markten</p></li><li><p>Helpen bij pitches en klantpresentaties.</p></li><li><p>Meedenken over online campagnes en social activaties.</p></li></ul><p><strong>Event</strong></p><ul><li><p>Organiseren van events en borrels van gastenlijst tot sprekers</p></li><li><p>Social content maken rondom deze momenten.</p></li></ul><p><strong>Wie jij bent</strong></p><ul><li><p>Je bent een HBO- of WO-student (commercieel, communicatie of marketing).</p></li><li><p>Je krijgt energie van mensen, merken en verhalen.</p></li><li><p>Je schrijft vlot (in Nederlands én Engels).</p></li><li><p>Je bent georganiseerd, proactief en houdt van aanpakken.</p></li><li><p>Je bent nieuwsgierig en niet bang om in het diepe te springen.</p></li></ul><p><strong>Wat biedt Lemon?</strong></p><ul><li><p>Een open cultuur met een ‘Let’s Go!’-mentaliteit</p></li><li><p>Begeleiding van ons new business &amp; social team</p></li><li><p>Een creatieve werkplek aan de Amsterdamse grachten</p></li><li><p>Wekelijkse Lemon Fit-ochtend (sporten in werktijd 💪)</p></li><li><p>Gezellige borrels, healthy shots, zomerboottochten &amp; Lemoffs.</p></li><li><p>Een passende stagevergoeding.</p></li><li><p>Start: februari (min. 4 maanden, 5 dagen per week, flexibel in overleg).</p></li></ul><p>Herken je jezelf in dit profiel en ben jij net zo enthousiast als wij? Stuur dan je CV en korte motivatie naar <a href=\"mailto:info@lemonscentedtea.com\">info@lemonscentedtea.com</a> en groei met ons mee.</p><p>*Om ervoor te zorgen dat jouw stage bij ons succesvol wordt, vragen we je alleen te solliciteren als je voldoet aan de belangrijkste eisen.</p>"
+        },
+        {
+            "slug": "creatief-team",
+            "title": "Creatief Team",
+            "job_title": "Lemon groeit en zoekt een Creatief Team",
+            "short_description": null,
+            "tags": [
+                "Fulltime",
+                "Amsterdam"
+            ],
+            "apply_email": "jan@lemonscentedtea.com",
+            "body": "<p><strong>Over Lemon</strong></p><p>We bieden jullie de kans om werk te maken op o.a. LYNX, Sunny Cars, Cortina, ISS, Insify, Ouwehands Dierenpark, Delta Airlines, ISS en meer. Daarnaast hebben we een zeer pro-actieve cultuur. We maken werk van een goed idee.</p><p><strong>Lemon zoekt een creatief team, art en copy:</strong></p><ul><li><p>Minimaal 5 jaar bureau ervaring</p></li><li><p>Passie voor merken, advertising en creativiteit</p></li><li><p>Hands-on, aanpak mentaliteit</p></li><li><p>Een nieuwsgierige, commerciële en positieve blik</p></li></ul><p><strong>Wat biedt Lemon</strong></p><p>We bieden jullie de kans om werk te maken op o.a. LYNX, Sunny Cars, Cortina, ISS, Insify, Ouwehands Dierenpark, Delta Airlines, ISS en meer. Daarnaast hebben we een zeer pro-actieve cultuur. We maken werk van een goed idee.</p><p>We investeren in jullie groei met het Lemon Growth Program, met trainingen en coaching. We zorgen voor genoeg welzijn en plezier met o.a. vaste sport-momenten en meerdere teamuitjes en borrels aan onze Lemon-bar.</p><p>En dat allemaal in hartje Amsterdam: op de Korte Prinsengracht.</p><p>Klaar om te groeien? Zoeken wij jullie en jullie ons? Stuur een mail naar <a href=\"mailto:jan@lemonscentedtea.com\">jan@lemonscentedtea.com</a>.</p>"
+        }
+    ]
+}

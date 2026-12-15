@@ -125,6 +125,7 @@ class CaseStudyResource extends Resource
             Section::make('Metadata onder hero')
                 ->schema([
                     CuratorPicker::make('intro_logo')
+                        ->constrained()
                         ->label('Klein klantlogo')
                         ->acceptedFileTypes(['image/*'])
                         ->maxSize(10 * 1024),

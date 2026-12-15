@@ -141,6 +141,7 @@ class HomepageContentResource extends Resource
                         ->maxSize(10 * 1024),
 
                     CuratorPicker::make('testimonial_logo')
+                        ->constrained()
                         ->label('Logo bedrijf (bijv. Delta)')
                         ->acceptedFileTypes(['image/*'])
                         ->maxSize(10 * 1024),
@@ -151,6 +152,7 @@ class HomepageContentResource extends Resource
                 ->description('De rij met klantlogo\'s onder het testimonial-blok.')
                 ->schema([
                     CuratorPicker::make('client_logos')
+                        ->constrained()
                         ->label('Logo\'s')
                         ->multiple()
                         ->acceptedFileTypes(['image/*'])

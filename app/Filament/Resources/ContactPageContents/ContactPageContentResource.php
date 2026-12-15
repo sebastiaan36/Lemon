@@ -71,7 +71,7 @@ class ContactPageContentResource extends Resource
                 ]),
 
             // ─── Team ─────────────────────────────────────────────────────────
-            Section::make('Meet the Lemons')
+            Section::make('Meet the Lemon core team')
                 ->description('Teamleden die in de carrousel worden getoond.')
                 ->schema([
                     Repeater::make('team_members')
@@ -113,6 +113,7 @@ class ContactPageContentResource extends Resource
                         ->maxLength(100),
 
                     CuratorPicker::make('client_logos')
+                        ->constrained()
                         ->label('Logo\'s')
                         ->acceptedFileTypes(['image/*', 'image/svg+xml'])
                         ->maxSize(50 * 1024)

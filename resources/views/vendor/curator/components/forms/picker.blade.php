@@ -55,15 +55,12 @@
 
                                     <div class="flex items-center justify-center flex-none w-8 h-8">
                                         <x-filament-actions::group
-                                            :actions="[
+                                            :group="\Filament\Actions\ActionGroup::make([
                                                 $getAction('view')(['url' => $item['url']]),
                                                 $getAction('edit')(['id' => $item['id']]),
                                                 $getAction('download')(['uuid' => $uuid]),
-                                                $getAction('remove')(['uuid' => $uuid]),
-                                            ]"
-                                            color="gray"
-                                            size="xs"
-                                            dropdown-placement="bottom-end"
+                                                $getAction('remove')(['uuid' => $uuid])
+                                            ])->color('gray')->size('xs')->dropdownPlacement('bottom-end')->dropdownTeleport()"
                                         />
                                     </div>
                                 </div>
@@ -84,6 +81,7 @@
                                     :lazy="true"
                                     icon-classes="size-24"
                                     :constrained="$constrained"
+                                    @class(['h-full w-full p-4 pb-10' => $constrained])
                                 />
 
                                 @if (! curator()->isVideo($item['ext']))
@@ -104,15 +102,12 @@
 
                                     <div class="flex items-center justify-center flex-none w-10 h-10">
                                         <x-filament-actions::group
-                                            :actions="[
+                                            :group="\Filament\Actions\ActionGroup::make([
                                                 $getAction('view')(['url' => $item['url']]),
                                                 $getAction('edit')(['id' => $item['id']]),
                                                 $getAction('download')(['uuid' => $uuid]),
-                                                $getAction('remove')(['uuid' => $uuid]),
-                                            ]"
-                                            color="gray"
-                                            size="xs"
-                                            dropdown-placement="bottom-end"
+                                                $getAction('remove')(['uuid' => $uuid])
+                                            ])->color('gray')->size('xs')->dropdownPlacement('bottom-end')->dropdownTeleport()"
                                         />
                                     </div>
                                 </div>
