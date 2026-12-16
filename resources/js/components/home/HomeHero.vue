@@ -392,6 +392,9 @@ const scrollButtonStyle = computed<CSSProperties>(() => {
         position: 'fixed',
         transform: 'translateX(-50%)',
         opacity: scrollIndicatorOpacity.value,
+        // Uitgefade pijl niet meer klikbaar: hij ligt precies over de pijl van het
+        // services-blok en zou die klik anders afvangen (terug naar boven).
+        visibility: scrollIndicatorOpacity.value > 0 ? 'visible' : 'hidden',
         background: 'none',
         border: 'none',
         padding: 0,

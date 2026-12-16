@@ -194,7 +194,6 @@ function onCarouselPointerDown(e: PointerEvent): void {
     carouselVelocity = 0;
     carouselLastDragX = e.clientX;
     carouselLastDragTime = performance.now();
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
 }
 
 function onCarouselPointerMove(e: PointerEvent): void {
@@ -207,6 +206,17 @@ function onCarouselPointerMove(e: PointerEvent): void {
         carouselDragDistance,
         Math.abs(carouselDragStartX - e.clientX),
     );
+
+    // Pas vangen zodra er echt gesleept wordt: bij een gewone klik moet de
+    // klik bij de link van de case aankomen, niet bij de carrousel.
+    const carousel = e.currentTarget as HTMLElement;
+
+    if (
+        carouselDragDistance > DRAG_CLICK_THRESHOLD &&
+        !carousel.hasPointerCapture(e.pointerId)
+    ) {
+        carousel.setPointerCapture(e.pointerId);
+    }
 
     if (total > 0) {
         carouselOffset = wrap(

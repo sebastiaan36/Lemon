@@ -413,7 +413,12 @@ function scrollToCases(): void {
                 padding: 0;
                 z-index: 3;
             "
-            :style="{ opacity: scrollIndicatorOpacity }"
+            :style="{
+                opacity: scrollIndicatorOpacity,
+                // De laag eromheen is click-through; alleen de zichtbare pijl is klikbaar.
+                pointerEvents: scrollIndicatorOpacity > 0 ? 'auto' : 'none',
+                visibility: scrollIndicatorOpacity > 0 ? 'visible' : 'hidden',
+            }"
             aria-label="Scroll to cases"
             @click="scrollToCases"
         >
