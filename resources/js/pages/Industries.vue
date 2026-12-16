@@ -563,17 +563,26 @@ onBeforeUnmount(() => {
                         v-if="industry.proofLogos.length"
                         class="mt-16 flex max-w-[886px] flex-wrap items-center justify-between gap-x-10 gap-y-8 lg:mt-[96px]"
                     >
+                        <!-- Geel ingekleurd via CSS-mask (zoals home en CX by EX),
+                             ongeacht de bronkleur van het logo -->
                         <li
                             v-for="logo in industry.proofLogos"
                             :key="logo.logo"
-                        >
-                            <CmsImage
-                                sizes="180px"
-                                :src="logo.logo"
-                                :alt="logo.name"
-                                class="h-auto max-h-[68px] w-auto max-w-[180px] object-contain"
-                            />
-                        </li>
+                            role="img"
+                            :aria-label="logo.name"
+                            class="h-[48px] w-[140px] md:h-[60px] md:w-[170px]"
+                            :style="{
+                                backgroundColor: '#ffc700',
+                                maskImage: `url(${logo.logo})`,
+                                WebkitMaskImage: `url(${logo.logo})`,
+                                maskRepeat: 'no-repeat',
+                                WebkitMaskRepeat: 'no-repeat',
+                                maskPosition: 'center',
+                                WebkitMaskPosition: 'center',
+                                maskSize: 'contain',
+                                WebkitMaskSize: 'contain',
+                            }"
+                        />
                     </ul>
                 </div>
             </div>
