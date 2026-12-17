@@ -573,6 +573,35 @@ function pad2(n: number): string {
                             </span>
                         </button>
                     </template>
+                    <CmsImage
+                        priority
+                        v-else-if="caseStudy.heroMedia"
+                        :src="caseStudy.heroMedia"
+                        :alt="caseStudy.name"
+                        class="aspect-[483/550] w-full object-cover lg:aspect-[1529/901]"
+                    />
+                    <div
+                        v-else
+                        class="aspect-[483/550] w-full bg-neutral-200 lg:aspect-[1529/901]"
+                    />
+
+                    <span
+                        v-if="caseStudy.heroDuration && !heroPlaying"
+                        class="pointer-events-none absolute right-6 bottom-6 font-avenir text-[15px] tracking-[-0.47px] text-white"
+                    >
+                        {{ caseStudy.heroDuration }}
+                    </span>
+                </div>
+            </section>
+
+            <!-- ============ META (client + touchpoints) ============ -->
+            <section
+                data-section="meta"
+                data-pill-section="meta"
+                class="px-[33px] pb-[24px] lg:px-[59px]"
+            >
+                <!-- Mobile: logo links + verticale stack van Client/Touchpoints rechts -->
+                <div class="flex items-start gap-8 lg:hidden">
                     <LogoMark
                         v-if="caseStudy.introLogo"
                         :src="caseStudy.introLogo"

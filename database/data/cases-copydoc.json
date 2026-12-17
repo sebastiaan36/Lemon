@@ -609,6 +609,397 @@
             },
             "seo_title": "GOAT: Global Warming Socks | Lemon Scented Tea",
             "meta_description": "Global Warming Socks: wet socks in a jar, made with GOAT Organic Apparel to show the impact of the textile industry. A campaign by Lemon."
+        },
+        {
+            "id": "C10",
+            "slug": "ouwehands-dierenpark",
+            "name": "Ouwehands Dierenpark: Nature is calling",
+            "client_name": "Ouwehands Dierenpark",
+            "style_variant": 1,
+            "hero_title_lines": [
+                "Nature is",
+                "calling"
+            ],
+            "hero": "C10-01_hero_film-de-natuur-roept.mp4",
+            "homepage_photo": "C10-01-home_still.jpg",
+            "logo": "logo_ouwehands.png",
+            "touchpoints": [
+                "TV",
+                "DOOH",
+                "Social",
+                "Online",
+                "Experiential",
+                "PR"
+            ],
+            "overview_title": "With great animals comes great responsibility.",
+            "overview_body": "Ouwehands Dierenpark is among the most well-known zoos in the Netherlands. With that fame comes the responsibility to educate about the importance of the natural world. Ouwehand is an exciting inspirator, educator and conservator for endangered species.",
+            "gallery": [],
+            "aanpak": {
+                "title": "Nature has to shout to be heard.",
+                "body": "Zoos are sensitive subjects and the old idea of a zoo is no longer acceptable. Ouwehands Dierenpark is a park for the little ones to be amazed at the animals, but also to educate them about their importance and invest in worldwide preservation. Two completely different sides of the same coin. The traditional monkey-peeking image of zoos is over. It's time for a new, more purposeful meaning of the zoo. A zoo that's two things needs a brand that's both. Nature is calling is Mother Earth calling us to act. But it also lights a fire of excitement inside us to be amazed at all the incredible animals.",
+                "media": "C10-04_aanpak_poster-chimpansee.jpg"
+            },
+            "campagne": {
+                "title": "See yourself in a chimpanzee.",
+                "body": "The brand narrative and campaign encourage people to visit Ouwehand to get inspired by nature. It drives people to find nature within themselves. All the while making people aware that the animal world is in need of help.",
+                "media": "C10-05_campagne_film-go-go-koala.mp4"
+            },
+            "verhaal": {
+                "title": "Three record-breaking summers",
+                "body": "The brand repositioning started four years ago and has created tremendous impact on the brand and the business. With three record-breaking summers in a row and a Gouden Loekie, the campaign has brought more awareness to the brand.",
+                "media": [
+                    "C10-06a_verhaal_poster-olifant.jpg",
+                    "C10-06b_verhaal_animatie-aap.mp4"
+                ]
+            },
+            "slot": null,
+            "results": {
+                "heading": "Nature called, and people came",
+                "stats": [
+                    {
+                        "prefix": null,
+                        "value": "2",
+                        "suffix": "x",
+                        "label": "Record-breaking annual visitor numbers"
+                    },
+                    {
+                        "prefix": "+",
+                        "value": "7.5%",
+                        "suffix": null,
+                        "label": "Brand awareness"
+                    },
+                    {
+                        "prefix": "Top",
+                        "value": "10",
+                        "suffix": null,
+                        "label": "Gouden Loekie"
+                    }
+                ]
+            },
+            "seo_title": "Ouwehands Dierenpark: Nature is calling | Lemon Scented Tea",
+            "meta_description": "Nature is calling: Lemon's brand narrative and campaign for Ouwehands Dierenpark. Record visitor numbers and +7.5% brand awareness."
+        },
+        {
+            "id": "C13",
+            "slug": "veloretti-an-amsterdam-bicycle-story",
+            "name": "Veloretti: An Amsterdam bicycle story",
+            "client_name": "Veloretti",
+            "style_variant": 2,
+            "hero_title_lines": [
+                "An Amsterdam",
+                "bicycle story"
+            ],
+            "hero": "C13-01_hero_film-an-amsterdam-bicycle-story.mp4",
+            "homepage_photo": "C13-01-home_still.jpg",
+            "logo": "logo_veloretti.png",
+            "touchpoints": [
+                "Social",
+                "Online",
+                "DOOH",
+                "Store experience",
+                "Customer experience",
+                "PR",
+                "Loyalty"
+            ],
+            "overview_title": "Known in Amsterdam, unknown in Europe.",
+            "overview_body": "Veloretti came to us when the brand was in its infancy. They were known in Amsterdam, but completely unknown in the rest of the Netherlands and Europe. That was exactly the assignment: build awareness of the brand in the Netherlands and in the main European cities, like London, Paris, Berlin, Madrid, Copenhagen, Stockholm and Milan. The challenge was not just to build awareness, but to build an attitude around the bike, drive quality cues and play up its Amsterdam roots.",
+            "gallery": [
+                "C13-03a_galerij_fiets-onder-water.jpg",
+                "C13-03b_galerij_fiets-tegen-heg.jpg",
+                "C13-03c_galerij_vrouw-met-fiets.jpg"
+            ],
+            "aanpak": {
+                "title": "Trivia for Dutchies: not everyone uses a bicycle everywhere.",
+                "body": "Internationally, the bicycle isn't the most obvious way to get around. And nationally, the Veloretti bicycle was seen as pretty, not sturdy. Amsterdam became our testing ground to prove every city can become a bicycle city. The thinking behind the campaign was to make cycling attractive by putting Amsterdam's bicycle culture centre stage. That way, we battled people's old transport habits, which are no longer optimal. Let alone cool. A proud story that made Amsterdammers, and Dutch people in general, fall in love with the brand too.",
+                "media": null
+            },
+            "campagne": {
+                "title": "The ultimate testing ground",
+                "body": "The online campaign portrays Amsterdam as the ultimate testing ground, with the perfect test drivers: Amsterdam cyclists with their no-holds-barred style of riding. The film formed the image library of the online and social activities. The first (and well-deserved) ode to Amsterdam cyclists captured on film.",
+                "media": "C13-05_campagne_dam-amsterdam.jpg"
+            },
+            "verhaal": {
+                "title": "Taking the market by storm",
+                "body": "An incredible growth case. A full new brand positioning, store redesign, visual identity and campaign in Europe. Resulting in a 67% sales lift and taking the market by storm.",
+                "media": [
+                    "C13-06a_verhaal_teaser-staand-1.mp4",
+                    "C13-06b_verhaal_teaser-staand-2.mp4"
+                ]
+            },
+            "slot": null,
+            "results": {
+                "heading": "The total brand growth",
+                "stats": [
+                    {
+                        "prefix": null,
+                        "value": "67%",
+                        "suffix": null,
+                        "label": "Sales increase in the EU"
+                    },
+                    {
+                        "prefix": "+",
+                        "value": "75%",
+                        "suffix": null,
+                        "label": "Brand awareness"
+                    },
+                    {
+                        "prefix": null,
+                        "value": "3",
+                        "suffix": null,
+                        "label": "Lovie Awards"
+                    }
+                ]
+            },
+            "seo_title": "Veloretti: An Amsterdam bicycle story | Lemon Scented Tea",
+            "meta_description": "An Amsterdam bicycle story: Lemon's campaign made Amsterdam the testing ground for Veloretti. A 67% sales lift in the EU and +75% awareness."
+        },
+        {
+            "id": "C15",
+            "slug": "nuon-vattenfall-ome-jan",
+            "name": "Nuon/Vattenfall: Ome Jan",
+            "client_name": "Nuon/Vattenfall",
+            "style_variant": 2,
+            "hero_title_lines": [
+                "Ome Jan"
+            ],
+            "hero": "C15-01_hero_ome-jan-dienblad-6s.mp4",
+            "homepage_photo": "C15-01-home_still.jpg",
+            "logo": "logo_nuon.png",
+            "touchpoints": [
+                "TVC",
+                "DOOH",
+                "Social",
+                "Online",
+                "DM",
+                "Activation",
+                "PR",
+                "Customer experience",
+                "Employee experience"
+            ],
+            "overview_title": "Listening gives energy.",
+            "overview_body": "The business model of energy providers is under pressure from the growing number of switchers. The focus for the whole company was retention: keeping their most valuable customers. The challenge was to transform Nuon from a cold and distant energy provider into a lovable service brand that puts its existing customers first in everything it does.",
+            "gallery": [
+                "C15-03a_galerij_tribune-ome-jan.jpg",
+                "C15-03b_galerij_still-seintje.jpg"
+            ],
+            "aanpak": {
+                "title": "No customer wants to feel like a number.",
+                "body": "With the 'Listening gives energy' brand positioning, we played into the insight that many customers of energy providers feel treated like a number instead of a valued customer. This slogan says exactly the opposite: we are here for you. To give the new brand position credible proof, Nuon launched a new product, Nuon Blijven Loont: a discount that grows every year a customer stays with Nuon, up to a maximum of 25%. The big creative choice was not to treat this as a cold discount, but to share it with customers as a warm gesture of appreciation. Two other services were launched alongside it: the Energy scan and 'choose your own pay day'. All three were developed directly from listening to Nuon customers, and all three were an instant success.",
+                "media": "C15-04_aanpak_tvc-trucker-40s.mp4"
+            },
+            "campagne": {
+                "title": "Who do you truly value? And how often do you show it?",
+                "body": "In the fifth campaign within the brand positioning 'Listening gives energy', we built further on the theme of appreciation. To show people the value of appreciation, we developed a commercial around the story of Ome Jan. Ome Jan is a volunteer at the football club. He does an incredible amount of work, and has done so for an incredibly long time. That's why we put him in the spotlight. Ome Jan symbolises the deep feeling of being seen and valued. A short and small snippet that carried a big impact.",
+                "media": "C15-05_campagne_tvc-ome-jan-30s.mp4"
+            },
+            "verhaal": {
+                "title": "One of the most effective campaigns in energy land",
+                "body": "While most other energy providers were still trying to win new customers all the time, Nuon showed the way of the future: appreciating its customers and serving them in the best way. That resulted in the biggest market share in years, the best consideration and the lowest churn rates in the market.",
+                "media": []
+            },
+            "slot": "C15-07_slot_luisteren-geeft-energie.jpg",
+            "results": {
+                "heading": "The story of Ome Jan. Small snippet. Big impact.",
+                "stats": [
+                    {
+                        "prefix": "+",
+                        "value": "5%",
+                        "suffix": null,
+                        "label": "Brand preference"
+                    },
+                    {
+                        "prefix": "+",
+                        "value": "8%",
+                        "suffix": null,
+                        "label": "Client retention"
+                    },
+                    {
+                        "prefix": "+",
+                        "value": "10",
+                        "suffix": null,
+                        "label": "Net Promoter Score"
+                    }
+                ]
+            },
+            "seo_title": "Nuon/Vattenfall: Ome Jan | Lemon Scented Tea",
+            "meta_description": "Ome Jan: Lemon's commercial for Nuon/Vattenfall about appreciation, part of Listening gives energy. +5% brand preference, +8% retention."
+        },
+        {
+            "id": "C27",
+            "slug": "cortina-bro",
+            "name": "Cortina: Bro",
+            "client_name": "Cortina",
+            "style_variant": 2,
+            "hero_title_lines": [
+                "Bro"
+            ],
+            "hero": "C27-01_hero_film-bro.mp4",
+            "homepage_photo": "C27-01-home_still.jpg",
+            "logo": "logo_cortina.png",
+            "touchpoints": [
+                "Activation",
+                "PR",
+                "Social"
+            ],
+            "overview_title": "Back to school with the U4.",
+            "overview_body": "After launching the new brand positioning, Cortina asked us to boost their core product: the U4. This iconic bike brought Cortina all its success when the company started, and it is popular among young teenagers. Now it was time to boost its sales during the back-to-school moment.",
+            "gallery": [
+                "C27-03a_galerij_meisje-op-fiets.jpg",
+                "C27-03b_galerij_meisje-met-krat.jpg",
+                "C27-03c_galerij_krat-met-charms.jpg"
+            ],
+            "aanpak": {
+                "title": "An incentive that hits the right chord.",
+                "body": "To sell a huge number of bikes in a short period, an incentive is a must. We chose to give away free Cortina crates with charms with every Cortina U4. We created a smart social activation and experiential campaign that stood out and hit the right chord with the target audience.",
+                "media": "C27-04_aanpak_keyvisual-bro.jpg"
+            },
+            "campagne": {
+                "title": null,
+                "body": null,
+                "media": "C27-05_campagne_film-bro-waar-bro-daar-vierkant.mp4"
+            },
+            "verhaal": {
+                "title": null,
+                "body": null,
+                "media": [
+                    "C27-06a_verhaal_film-recap-staand.mp4",
+                    "C27-06b_verhaal_film-wat-je-krat-zegt-staand.mp4"
+                ]
+            },
+            "slot": null,
+            "results": {
+                "heading": null,
+                "stats": []
+            },
+            "seo_title": "Cortina: Bro | Lemon Scented Tea",
+            "meta_description": "Bro waar, bro daar: Lemon's school campaign for Cortina, built around the bike crate, with social films for students and their parents."
+        },
+        {
+            "id": "C28",
+            "slug": "nuon-vattenfall-sweden-journey",
+            "name": "Nuon/Vattenfall: Sweden journey",
+            "client_name": "Nuon/Vattenfall",
+            "style_variant": 1,
+            "hero_title_lines": [
+                "Sweden",
+                "journey"
+            ],
+            "hero": "C28-01_hero_film-sweden-journey.mp4",
+            "homepage_photo": "C28-01-home_still.jpg",
+            "logo": "logo_nuon-vattenfall.png",
+            "touchpoints": [
+                "TVC",
+                "Radio",
+                "Online",
+                "Digital",
+                "Activation",
+                "PR",
+                "Customer experience",
+                "Employee experience"
+            ],
+            "overview_title": "A full brand transfer, without losing a customer.",
+            "overview_body": "Nuon was acquired by Vattenfall in 2015. Four years later, they decided to actually replace the Nuon brand with the Vattenfall brand. With a clear task: how to execute a full brand transfer without losing any customers.",
+            "gallery": [
+                "C28-03a_galerij_veerboot.jpg",
+                "C28-03b_galerij_windmolen-sneeuw.jpg",
+                "C28-03c_galerij_bos.jpg"
+            ],
+            "aanpak": {
+                "title": "Nuon warmth, Vattenfall strength.",
+                "body": "The strategy was built around transferring Nuon's strong values and customer intimacy to the more sustainable and robust Vattenfall brand. Vattenfall has its roots in energy generation, while Nuon is strong in building customer relationships. Especially in recent years, with its renewed focus on existing customers.",
+                "media": null
+            },
+            "campagne": {
+                "title": "A road trip to Sweden",
+                "body": "In the big transition campaign, we showed a mother and daughter going on a road trip to Sweden. The film brings the human warmth of the Nuon brand and introduces Sweden and Vattenfall in a natural and entertaining way.",
+                "media": "C28-05_campagne_rood-huis-laadpaal.jpg"
+            },
+            "verhaal": {
+                "title": "A hit, on screen and off",
+                "body": "The campaign ran multiple times during one year, boosting the brand awareness of Vattenfall in a short period of time. Brand awareness and familiarity jumped by 40% and 65% in six months. And the music became one of the most wanted songs: with more than 6.6 million streams, it is one of the best advertising tunes in history.",
+                "media": []
+            },
+            "slot": null,
+            "results": {
+                "heading": "A new brand, the same warmth",
+                "stats": [
+                    {
+                        "prefix": "+",
+                        "value": "40%",
+                        "suffix": null,
+                        "label": "Brand awareness"
+                    },
+                    {
+                        "prefix": "+",
+                        "value": "65%",
+                        "suffix": null,
+                        "label": "Brand familiarity"
+                    },
+                    {
+                        "prefix": null,
+                        "value": "6.6",
+                        "suffix": "M",
+                        "label": "Streams"
+                    }
+                ]
+            },
+            "seo_title": "Nuon/Vattenfall: Sweden journey | Lemon Scented Tea",
+            "meta_description": "Sweden journey: an internal film by Lemon that took Nuon employees to Sweden, to show them the roots of Vattenfall."
+        },
+        {
+            "id": "C29",
+            "slug": "delta-rez-care",
+            "name": "Delta: Rez + Care",
+            "client_name": "Delta Air Lines",
+            "style_variant": 3,
+            "hero_title_lines": [
+                "Rez + Care"
+            ],
+            "hero": "C29-01_hero_film-rez-and-care.mp4",
+            "homepage_photo": "C29-01-home_still.jpg",
+            "logo": "logo_delta.png",
+            "touchpoints": [
+                "Social",
+                "Leader scripts",
+                "Toolkits",
+                "Digital platform",
+                "Video",
+                "Event materials",
+                "Internal communication",
+                "Office design"
+            ],
+            "overview_title": "Every division its own chapter.",
+            "overview_body": "After creating and launching the new customer experience strategy, brand beliefs and behaviors across the full enterprise, it was clear that every division needed its own chapter of the story to truly make it their own. For wide adoption by the frontline, a corporate message won’t do the trick. A recognizable and emotional narrative that the frontline can truly relate to does.",
+            "gallery": [
+                "C29-03a_galerij_agent-op-kantoor.jpg",
+                "C29-03b_galerij_agent-in-gang.jpg",
+                "C29-03c_galerij_welcoming-elevated-caring.jpg"
+            ],
+            "aanpak": {
+                "title": "World-class service delivery.",
+                "body": "The Reservations and Care leadership aimed to become world-class in service delivery.",
+                "media": "C29-04_aanpak_agent-thuiswerkplek-staand.jpg"
+            },
+            "campagne": {
+                "title": null,
+                "body": null,
+                "media": "C29-05_campagne_agent-met-headset-staand.jpg"
+            },
+            "verhaal": {
+                "title": null,
+                "body": null,
+                "media": [
+                    "C29-06a_verhaal_poster-a-smile.jpg",
+                    "C29-06b_verhaal_poster-saying-sorry.jpg"
+                ]
+            },
+            "slot": null,
+            "results": {
+                "heading": null,
+                "stats": []
+            },
+            "seo_title": "Delta: Rez + Care | Lemon Scented Tea",
+            "meta_description": "Rez + Care: how Lemon brought Delta's brand beliefs Welcoming, Elevated and Caring to life for its reservations and care agents."
         }
     ],
     "alt": {
@@ -693,7 +1084,56 @@
         "C04-01-home_still.jpg": "Deer in a Scottish landscape, from The Dalmore film Echoes of Flow",
         "C05-01-home_still.jpg": "Child watching a Delta Air Lines aircraft from the airport window",
         "C06-01-home_still.jpg": "Birthday party scene from the Qurrent commercial",
-        "C08-01-home_still.jpg": "Liesje22 the cow on a lakeside jetty in Twente"
+        "C08-01-home_still.jpg": "Liesje22 the cow on a lakeside jetty in Twente",
+        "C10-01_hero_film-de-natuur-roept.mp4": "Close-up of a chimpanzee, from the Ouwehands Dierenpark film Nature is calling",
+        "C10-01-home_still.jpg": "Close-up of a chimpanzee, from the Ouwehands Dierenpark campaign Nature is calling",
+        "C10-04_aanpak_poster-chimpansee.jpg": "Ouwehands Dierenpark poster with a chimpanzee",
+        "C10-05_campagne_film-go-go-koala.mp4": "Go Go Koala, a film for Ouwehands Dierenpark",
+        "C10-06a_verhaal_poster-olifant.jpg": "Ouwehands Dierenpark poster with an elephant",
+        "C10-06b_verhaal_animatie-aap.mp4": "Animated monkey from the Ouwehands Dierenpark campaign",
+        "logo_ouwehands.png": "Ouwehands Dierenpark logo",
+        "C13-01_hero_film-an-amsterdam-bicycle-story.mp4": "Cyclists in Amsterdam, from the Veloretti film An Amsterdam bicycle story",
+        "C13-01-home_still.jpg": "Cyclist riding a Veloretti bike through a puddle in Amsterdam",
+        "C13-03a_galerij_fiets-onder-water.jpg": "Veloretti bike under water",
+        "C13-03b_galerij_fiets-tegen-heg.jpg": "Veloretti bike against a hedge",
+        "C13-03c_galerij_vrouw-met-fiets.jpg": "Woman with a Veloretti bike",
+        "C13-05_campagne_dam-amsterdam.jpg": "Cyclists on Dam Square in Amsterdam",
+        "C13-06a_verhaal_teaser-staand-1.mp4": "Vertical Veloretti teaser film",
+        "C13-06b_verhaal_teaser-staand-2.mp4": "Vertical Veloretti teaser film",
+        "logo_veloretti.png": "Veloretti logo",
+        "C15-01_hero_ome-jan-dienblad-6s.mp4": "Ome Jan carrying a tray of drinks through the football canteen",
+        "C15-01-home_still.jpg": "Ome Jan carrying a tray of drinks through the football canteen, from the Nuon commercial",
+        "C15-03a_galerij_tribune-ome-jan.jpg": "Ome Jan in the stands at the football club",
+        "C15-03b_galerij_still-seintje.jpg": "Still from the Nuon film Seintje",
+        "C15-04_aanpak_tvc-trucker-40s.mp4": "Nuon commercial about a truck driver, part of Listening gives energy",
+        "C15-05_campagne_tvc-ome-jan-30s.mp4": "Nuon commercial Ome Jan",
+        "C15-07_slot_luisteren-geeft-energie.jpg": "Nuon campaign visual Luisteren geeft energie",
+        "logo_nuon.png": "Nuon logo",
+        "C27-01_hero_film-bro.mp4": "Cortina bike crate with charms, from the Cortina film Bro",
+        "C27-01-home_still.jpg": "Black Cortina bike crate decorated with charms",
+        "C27-03a_galerij_meisje-op-fiets.jpg": "Girl riding a Cortina U4 bike",
+        "C27-03b_galerij_meisje-met-krat.jpg": "Girl with a Cortina bike crate",
+        "C27-03c_galerij_krat-met-charms.jpg": "Cortina bike crate with charms",
+        "C27-04_aanpak_keyvisual-bro.jpg": "Key visual of the Cortina Bro campaign",
+        "C27-05_campagne_film-bro-waar-bro-daar-vierkant.mp4": "Cortina film Bro waar, bro daar",
+        "C27-06a_verhaal_film-recap-staand.mp4": "Vertical recap film of the Cortina Bro campaign",
+        "C27-06b_verhaal_film-wat-je-krat-zegt-staand.mp4": "Vertical Cortina film about what your crate says about you",
+        "C28-01_hero_film-sweden-journey.mp4": "Mother and daughter on a road trip to Sweden, from the Vattenfall film",
+        "C28-01-home_still.jpg": "Sunset over rolling hills, from the Vattenfall film Sweden journey",
+        "C28-03a_galerij_veerboot.jpg": "Ferry to Sweden",
+        "C28-03b_galerij_windmolen-sneeuw.jpg": "Wind turbine in a snowy Swedish landscape",
+        "C28-03c_galerij_bos.jpg": "Swedish forest",
+        "C28-05_campagne_rood-huis-laadpaal.jpg": "Red Swedish house with an electric car charger",
+        "logo_nuon-vattenfall.png": "Nuon and Vattenfall logo",
+        "C29-01_hero_film-rez-and-care.mp4": "Delta reservations agent at work, from the film Rez + Care",
+        "C29-01-home_still.jpg": "Traveller calling Delta reservations from her bedroom",
+        "C29-03a_galerij_agent-op-kantoor.jpg": "Delta agent in the office",
+        "C29-03b_galerij_agent-in-gang.jpg": "Delta agent in a corridor",
+        "C29-03c_galerij_welcoming-elevated-caring.jpg": "Delta brand beliefs Welcoming, Elevated and Caring",
+        "C29-04_aanpak_agent-thuiswerkplek-staand.jpg": "Delta agent at a home workstation",
+        "C29-05_campagne_agent-met-headset-staand.jpg": "Delta agent with a headset",
+        "C29-06a_verhaal_poster-a-smile.jpg": "Delta Rez + Care poster about a smile",
+        "C29-06b_verhaal_poster-saying-sorry.jpg": "Delta Rez + Care poster about saying sorry"
     },
     "homepage": {
         "hero": "P01-01_header_showreel-oud-tijdelijk.mp4",
