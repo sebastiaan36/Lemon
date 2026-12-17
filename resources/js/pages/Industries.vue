@@ -5,7 +5,7 @@ import CaseCard from '@/components/cases/CaseCard.vue';
 import CmsImage from '@/components/CmsImage.vue';
 import HlsVideo from '@/components/HlsVideo.vue';
 import LogoMark from '@/components/LogoMark.vue';
-import type { LogoColor } from '@/components/LogoMark.vue';
+import type { LogoColor, LogoCrop } from '@/components/LogoMark.vue';
 import PagePills from '@/components/PagePills.vue';
 import SiteFooter from '@/components/SiteFooter.vue';
 import SiteHeader from '@/components/SiteHeader.vue';
@@ -41,7 +41,12 @@ type Industry = {
     ctaSecondaryHref: string | null;
     proofTitle: string | null;
     proofLogosColor: LogoColor;
-    proofLogos: { name: string; logo: string; ratio: number | null }[];
+    proofLogos: {
+        name: string;
+        logo: string;
+        ratio: number | null;
+        crop: LogoCrop | null;
+    }[];
     impactTitle: string | null;
     impactBody: string | null;
     impactCase: ImpactCase | null;
@@ -578,10 +583,11 @@ onBeforeUnmount(() => {
                                 :label="logo.name"
                                 :color="industry.proofLogosColor"
                                 :ratio="logo.ratio"
-                                :area="96"
-                                :max-width="190"
-                                :max-height="72"
-                                sizes="190px"
+                                :crop="logo.crop"
+                                :area="92"
+                                :max-width="230"
+                                :max-height="64"
+                                sizes="(min-width: 768px) 460px, 345px"
                             />
                         </li>
                     </ul>

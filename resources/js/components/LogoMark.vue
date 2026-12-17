@@ -12,6 +12,11 @@
  * - `height`: fixed height, width follows the logo's proportions.
  * - neither: the parent sizes the element through its class.
  *
+ * `crop` (fractions of the image, measured on the server) cuts away the
+ * transparent margins many logo files have, so only the visible logo counts.
+ * It applies to `area` and `height` sizing; `ratio` is then the ratio of the
+ * visible part.
+ *
  * Sizes scale with the CSS variable `--logo-scale` (default 1), so a parent
  * can shrink a logo wall on small screens.
  */
@@ -21,6 +26,8 @@ import CmsImage from '@/components/CmsImage.vue';
 
 export type LogoColor = 'yellow' | 'white' | 'black' | 'original';
 
+export type LogoCrop = { x: number; y: number; w: number; h: number };
+
 const props = defineProps<{
     src: string;
     /** Brand name for screen readers; leave empty for a decorative logo. */
@@ -28,6 +35,7 @@ const props = defineProps<{
     color?: LogoColor | null;
     /** Width ÷ height from the server; measured in the browser when missing. */
     ratio?: number | null;
+    crop?: LogoCrop | null;
     area?: number;
     maxWidth?: number;
     maxHeight?: number;
@@ -47,19 +55,19 @@ const FALLBACK_RATIO = 2.5;
 
 const measuredRatio = ref<number | null>(null);
 
-const needsRatio = computed(
-    () => props.area !== undefined || props.height !== undefined,
-);
+const hasServerRatio = computed(() => !!props.ratio && props.ratio > 0);
 
 const effectiveRatio = computed(
     () =>
-        (props.ratio && props.ratio > 0 ? props.ratio : null) ??
+        (hasServerRatio.value ? props.ratio : null) ??
         measuredRatio.value ??
         FALLBACK_RATIO,
 );
 
 onMounted(() => {
-    if (!needsRatio.value || (props.ratio && props.ratio > 0)) {
+    const sized = props.area !== undefined || props.height !== undefined;
+
+    if (!sized || hasServerRatio.value) {
         return;
     }
 
@@ -72,22 +80,16 @@ onMounted(() => {
     image.src = props.src;
 });
 
-function scaled(px: number): string {
-    return `calc(${px.toFixed(1)}px * var(--logo-scale, 1))`;
-}
-
-const sizeStyle = computed<CSSProperties>(() => {
+/** Size of the visible logo in px (before `--logo-scale`), or null when the parent sizes it. */
+const box = computed<{ width: number; height: number } | null>(() => {
     const ratio = effectiveRatio.value;
 
     if (props.height !== undefined) {
-        return {
-            height: scaled(props.height),
-            width: scaled(props.height * ratio),
-        };
+        return { width: props.height * ratio, height: props.height };
     }
 
     if (props.area === undefined) {
-        return {};
+        return null;
     }
 
     let width = props.area * Math.sqrt(ratio);
@@ -103,24 +105,75 @@ const sizeStyle = computed<CSSProperties>(() => {
         height = props.maxHeight;
     }
 
-    return { width: scaled(width), height: scaled(height) };
+    return { width, height };
+});
+
+function scaled(px: number): string {
+    return `calc(${px.toFixed(2)}px * var(--logo-scale, 1))`;
+}
+
+/** Crop only with a known ratio of the visible part, else the margins would be guessed. */
+const activeCrop = computed<LogoCrop | null>(() =>
+    box.value &&
+    hasServerRatio.value &&
+    props.crop &&
+    props.crop.w > 0 &&
+    props.crop.h > 0
+        ? props.crop
+        : null,
+);
+
+const sizeStyle = computed<CSSProperties>(() =>
+    box.value
+        ? { width: scaled(box.value.width), height: scaled(box.value.height) }
+        : {},
+);
+
+/** The whole image, scaled so its visible part fills the box, and shifted onto it. */
+const fullImage = computed(() => {
+    if (!box.value || !activeCrop.value) {
+        return null;
+    }
+
+    const width = box.value.width / activeCrop.value.w;
+    const height = box.value.height / activeCrop.value.h;
+
+    return {
+        width: scaled(width),
+        height: scaled(height),
+        left: scaled(-activeCrop.value.x * width),
+        top: scaled(-activeCrop.value.y * height),
+    };
 });
 
 const maskColor = computed(() =>
     props.color && props.color !== 'original' ? MASK_COLORS[props.color] : null,
 );
 
-const maskStyle = computed<CSSProperties>(() => ({
-    ...sizeStyle.value,
-    backgroundColor: maskColor.value ?? undefined,
-    maskImage: `url("${props.src}")`,
-    WebkitMaskImage: `url("${props.src}")`,
-    maskRepeat: 'no-repeat',
-    WebkitMaskRepeat: 'no-repeat',
-    maskPosition: 'center',
-    WebkitMaskPosition: 'center',
-    maskSize: 'contain',
-    WebkitMaskSize: 'contain',
+const maskStyle = computed<CSSProperties>(() => {
+    const image = fullImage.value;
+    const mask = `url("${props.src}")`;
+    const size = image ? `${image.width} ${image.height}` : 'contain';
+    const position = image ? `${image.left} ${image.top}` : 'center';
+
+    return {
+        ...sizeStyle.value,
+        backgroundColor: maskColor.value ?? undefined,
+        maskImage: mask,
+        WebkitMaskImage: mask,
+        maskRepeat: 'no-repeat',
+        WebkitMaskRepeat: 'no-repeat',
+        maskSize: size,
+        WebkitMaskSize: size,
+        maskPosition: position,
+        WebkitMaskPosition: position,
+    };
+});
+
+const croppedImageStyle = computed<CSSProperties>(() => ({
+    position: 'absolute',
+    maxWidth: 'none',
+    ...fullImage.value,
 }));
 </script>
 
@@ -133,6 +186,18 @@ const maskStyle = computed<CSSProperties>(() => ({
         :aria-label="label || undefined"
         :aria-hidden="label ? undefined : 'true'"
     />
+    <span
+        v-else-if="fullImage"
+        class="relative block shrink-0 overflow-hidden"
+        :style="sizeStyle"
+    >
+        <CmsImage
+            :src="src"
+            :alt="label || ''"
+            :sizes="sizes ?? '200px'"
+            :style="croppedImageStyle"
+        />
+    </span>
     <CmsImage
         v-else
         :src="src"

@@ -146,7 +146,7 @@ class IndustryController extends Controller
                 ->map(fn (array $item): array => [
                     'name' => $item['name'] ?? '',
                     'logo' => mediaUrl($item['logo'] ?? null),
-                    'ratio' => mediaRatio($item['logo'] ?? null),
+                    ...mediaLogo($item['logo'] ?? null),
                 ])
                 ->filter(fn (array $item): bool => filled($item['logo']))
                 ->values()

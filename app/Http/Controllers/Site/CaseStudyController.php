@@ -120,7 +120,7 @@ class CaseStudyController extends Controller
                 'heroDuration' => $caseStudy->hero_duration,
                 'introLogo' => mediaUrl($caseStudy->intro_logo),
                 'introLogoColor' => $caseStudy->intro_logo_color->value,
-                'introLogoRatio' => mediaRatio($caseStudy->intro_logo),
+                'introLogoShape' => mediaLogo($caseStudy->intro_logo),
                 'touchpoints' => $caseStudy->touchpoints ?? [],
                 'overviewTitle' => $caseStudy->overview_title,
                 'overviewBody' => $caseStudy->overview_body,

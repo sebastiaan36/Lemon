@@ -5,7 +5,7 @@ import CasesCarousel from '@/components/CasesCarousel.vue';
 import CmsImage from '@/components/CmsImage.vue';
 import HlsVideo from '@/components/HlsVideo.vue';
 import LogoMark from '@/components/LogoMark.vue';
-import type { LogoColor } from '@/components/LogoMark.vue';
+import type { LogoColor, LogoCrop } from '@/components/LogoMark.vue';
 import PagePills from '@/components/PagePills.vue';
 import SiteFooter from '@/components/SiteFooter.vue';
 import SiteHeader from '@/components/SiteHeader.vue';
@@ -69,7 +69,7 @@ const props = defineProps<{
         heroDuration?: string | null;
         introLogo?: string | null;
         introLogoColor?: LogoColor;
-        introLogoRatio?: number | null;
+        introLogoShape?: { ratio: number | null; crop: LogoCrop | null };
         touchpoints?: string[];
         overviewTitle?: string | null;
         overviewBody?: string | null;
@@ -578,7 +578,8 @@ function pad2(n: number): string {
                         :src="caseStudy.introLogo"
                         :label="`Logo ${caseStudy.clientName || caseStudy.name}`"
                         :color="caseStudy.introLogoColor ?? 'original'"
-                        :ratio="caseStudy.introLogoRatio"
+                        :ratio="caseStudy.introLogoShape?.ratio"
+                        :crop="caseStudy.introLogoShape?.crop"
                         :height="34"
                         sizes="240px"
                     />
@@ -622,7 +623,8 @@ function pad2(n: number): string {
                             :src="caseStudy.introLogo"
                             :label="`Logo ${caseStudy.clientName || caseStudy.name}`"
                             :color="caseStudy.introLogoColor ?? 'original'"
-                            :ratio="caseStudy.introLogoRatio"
+                            :ratio="caseStudy.introLogoShape?.ratio"
+                            :crop="caseStudy.introLogoShape?.crop"
                             :height="44"
                             sizes="240px"
                         />

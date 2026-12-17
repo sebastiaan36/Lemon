@@ -1,5 +1,6 @@
 <?php
 
+use App\Support\LogoContentBox;
 use App\Support\MediaResolver;
 
 if (! function_exists('primeMedia')) {
@@ -101,18 +102,33 @@ if (! function_exists('publicStorageUrl')) {
     }
 }
 
-if (! function_exists('mediaRatio')) {
+if (! function_exists('mediaLogo')) {
     /**
-     * Width ÷ height of a media item, or null when its size is unknown (some SVGs).
+     * Proportions of a logo's visible part plus the crop (fractions of the
+     * image) that removes its transparent margins. Both null when unknown.
+     *
+     * @return array{ratio: float|null, crop: array{x: float, y: float, w: float, h: float}|null}
      */
-    function mediaRatio(mixed $id): ?float
+    function mediaLogo(mixed $id): array
     {
-        $item = mediaItem($id);
+        $media = app(MediaResolver::class)->find($id);
 
-        if (! $item || ! $item['width'] || ! $item['height']) {
-            return null;
+        if (! $media) {
+            return ['ratio' => null, 'crop' => null];
         }
 
-        return round($item['width'] / $item['height'], 4);
+        $crop = LogoContentBox::for($media);
+        $width = (int) $media->width;
+        $height = (int) $media->height;
+
+        if ($width <= 0 || $height <= 0) {
+            return ['ratio' => null, 'crop' => null];
+        }
+
+        $ratio = $crop
+            ? ($width * $crop['w']) / ($height * $crop['h'])
+            : $width / $height;
+
+        return ['ratio' => round($ratio, 4), 'crop' => $crop];
     }
 }
