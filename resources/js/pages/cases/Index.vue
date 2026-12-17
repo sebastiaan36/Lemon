@@ -3,6 +3,7 @@ import { Head } from '@inertiajs/vue3';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import CaseCard from '@/components/cases/CaseCard.vue';
 import type { CaseCardItem } from '@/components/cases/CaseCard.vue';
+import CmsImage from '@/components/CmsImage.vue';
 import PagePills from '@/components/PagePills.vue';
 import SiteFooter from '@/components/SiteFooter.vue';
 import SiteHeader from '@/components/SiteHeader.vue';
@@ -11,9 +12,19 @@ type CaseItem = CaseCardItem;
 
 type RowItem = { type: 'case'; data: CaseItem } | { type: 'editorial' };
 
+type Editorial = {
+    text?: string | null;
+    primaryButtonText?: string | null;
+    primaryButtonUrl: string;
+    contactButtonText?: string | null;
+    contactButtonUrl: string;
+    contactAvatar?: string | null;
+};
+
 const props = defineProps<{
     cases: CaseItem[];
     allTouchpoints: string[];
+    editorial: Editorial;
 }>();
 
 const activeFilter = ref<string | null>(null);
@@ -46,7 +57,6 @@ const filteredCases = computed(() =>
 // Figma: het gele "Credible Creativity"-blok staat na de 4e case. Bij 4 of minder
 // cases komt het achteraan, zodat het altijd zichtbaar is.
 const EDITORIAL_POSITION = 4;
-const CONTACT_AVATAR = '/figma-assets/gijs-avatar.png';
 
 const items = computed<RowItem[]>(() => {
     const result: RowItem[] = filteredCases.value.map((c) => ({
@@ -267,30 +277,43 @@ function rightAspect(rowIndex: number): string {
                             style="transform: rotate(-0.5deg)"
                         >
                             <p
-                                class="mb-6 font-avenir text-[18px] leading-[27px] tracking-[-0.03em] md:mb-8 md:text-[22px] md:leading-[34px]"
+                                v-if="editorial.text"
+                                class="mb-6 font-avenir text-[18px] leading-[27px] tracking-[-0.03em] whitespace-pre-line md:mb-8 md:text-[22px] md:leading-[34px]"
                             >
-                                We love a great story. It's been the recipe for
-                                human engagement since the beginning of time.
-                                Stories engage, simplify and spread. We use that
-                                power for your brand.
+                                {{ editorial.text }}
                             </p>
-                            <div class="flex flex-wrap gap-3">
+                            <div
+                                v-if="
+                                    editorial.primaryButtonText ||
+                                    editorial.contactButtonText
+                                "
+                                class="flex flex-wrap gap-3"
+                            >
                                 <a
-                                    href="/"
+                                    v-if="editorial.primaryButtonText"
+                                    :href="editorial.primaryButtonUrl"
                                     class="flex h-[48px] items-center rounded-[30px] border border-black px-5 font-avenir text-[14px] tracking-[-0.01em] transition-colors hover:bg-black hover:text-[#ffc700] md:h-[52px] md:text-[15px]"
                                 >
-                                    Credible Creativity
+                                    {{ editorial.primaryButtonText }}
                                 </a>
                                 <a
-                                    href="/contact"
-                                    class="flex h-[48px] items-center gap-3 rounded-[30px] bg-black pr-6 pl-2 font-avenir text-[14px] tracking-[-0.01em] text-white transition-colors hover:bg-black/80 md:h-[52px] md:text-[15px]"
+                                    v-if="editorial.contactButtonText"
+                                    :href="editorial.contactButtonUrl"
+                                    class="flex h-[48px] items-center gap-3 rounded-[30px] bg-black pr-6 font-avenir text-[14px] tracking-[-0.01em] text-white transition-colors hover:bg-black/80 md:h-[52px] md:text-[15px]"
+                                    :class="
+                                        editorial.contactAvatar
+                                            ? 'pl-2'
+                                            : 'pl-6'
+                                    "
                                 >
-                                    <img
-                                        :src="CONTACT_AVATAR"
+                                    <CmsImage
+                                        v-if="editorial.contactAvatar"
+                                        :src="editorial.contactAvatar"
+                                        sizes="34px"
                                         alt=""
                                         class="size-[34px] rounded-full object-cover"
                                     />
-                                    Get in touch
+                                    {{ editorial.contactButtonText }}
                                 </a>
                             </div>
                         </div>
@@ -316,7 +339,7 @@ function rightAspect(rowIndex: number): string {
                             <p
                                 class="mb-6 font-avenir text-[22px] leading-[34px] tracking-[-0.66px]"
                             >
-                                We love a great story.
+                                {{ editorial.text }}
                             </p>
                         </div>
                     </template>

@@ -110,3 +110,26 @@ it('edits the hero and drops the intro quote and approach button fields in the A
 
     expect(AboutPageContent::getSingleton()->fresh()->hero_title)->toBe('We are Lemon!');
 });
+
+it('passes the formula graph as an image block when one is uploaded', function () {
+    $this->get(route('about'))
+        ->assertInertia(fn ($page) => $page->where('dimensionsImage', null));
+
+    $graph = Media::query()->create([
+        'disk' => 'public', 'directory' => null, 'visibility' => 'public',
+        'name' => 'lemon-method', 'path' => 'lemon-method.png', 'ext' => 'png',
+        'type' => 'image/png', 'size' => 1, 'width' => 1200, 'height' => 900,
+    ]);
+
+    AboutPageContent::getSingleton()->update([
+        'dimensions_image' => (string) $graph->id,
+        'dimensions_image_alt' => 'De Lemon Method',
+    ]);
+
+    $this->get(route('about'))
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page
+            ->where('dimensionsImage.width', 1200)
+            ->where('dimensionsImage.url', fn (string $url) => str_contains($url, 'lemon-method'))
+            ->where('dimensionsImageAlt', 'De Lemon Method'));
+});

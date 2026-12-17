@@ -73,6 +73,7 @@ class HomeController extends Controller
             'testimonialAuthorAvatar' => mediaUrl($content->testimonial_author_avatar),
             'testimonialLogo' => mediaUrl($content->testimonial_logo),
             'clientLogos' => mediaUrls($content->client_logos),
+            'clientLogosColor' => $content->client_logos_color->value,
             'teamDescription' => $content->team_description,
             'teamButtonText' => $content->team_button_text,
             'teamButtonHref' => $content->team_button_href,

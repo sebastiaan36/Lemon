@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use App\Enums\LogoColor;
 use App\Models\Concerns\LogsActivity;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 
 #[Fillable([
+    'client_logos_color',
     'hero_title',
     'hero_body_text',
     'hero_bg_image',
@@ -43,9 +45,19 @@ class HomepageContent extends Model
         static::saved(fn () => Cache::forget(FloatingPill::CACHE_KEY));
     }
 
+    /**
+     * Matches the column default, so a model that was just created has it too.
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'client_logos_color' => 'yellow',
+    ];
+
     protected function casts(): array
     {
         return [
+            'client_logos_color' => LogoColor::class,
             'services' => 'array',
             'cases' => 'array',
             'hero_floating_images' => 'array',

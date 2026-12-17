@@ -7,6 +7,7 @@ import HomeHeroBackdrop from '@/components/home/HomeHeroBackdrop.vue';
 import HomeServicesLayers from '@/components/home/HomeServicesLayers.vue';
 import HomeTeam from '@/components/home/HomeTeam.vue';
 import HomeTestimonial from '@/components/home/HomeTestimonial.vue';
+import type { LogoColor } from '@/components/LogoMark.vue';
 import PagePills from '@/components/PagePills.vue';
 import SiteFooter from '@/components/SiteFooter.vue';
 import SiteHeader from '@/components/SiteHeader.vue';
@@ -36,6 +37,7 @@ const props = withDefaults(
         testimonialAuthorAvatar?: string | null;
         testimonialLogo?: string | null;
         clientLogos?: string[];
+        clientLogosColor?: LogoColor;
         teamDescription?: string;
         teamButtonText?: string;
         teamButtonHref?: string;
@@ -418,6 +420,7 @@ const resolvedClientLogos = computed(() =>
             :author-avatar="resolvedTestimonialAvatar"
             :logo="resolvedTestimonialLogo"
             :client-logos="resolvedClientLogos"
+            :client-logos-color="clientLogosColor"
             :viewport-width="viewportWidth"
         />
     </section>

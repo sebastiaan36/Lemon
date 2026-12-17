@@ -40,6 +40,7 @@ class CxbyExController extends Controller
             'steps' => $content->steps ?? [],
             'brandsTitleLine1' => $content->brands_title_line1,
             'brandsTitleLine2' => $content->brands_title_line2,
+            'brandLogosColor' => $content->brand_logos_color->value,
             'brandLogos' => $brandLogos
                 ->map(fn (array $item): array => [
                     'logo' => mediaUrl($item['logo'] ?? null),

@@ -32,6 +32,8 @@ use Illuminate\Database\Eloquent\Model;
     'dimensions_center_title',
     'dimensions_center_subtitle',
     'dimensions_items',
+    'dimensions_image',
+    'dimensions_image_alt',
     'services',
     'ancient_title_line1',
     'ancient_title_line2',

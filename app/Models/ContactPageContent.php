@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use App\Enums\LogoColor;
 use App\Models\Concerns\LogsActivity;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
 #[Fillable([
+    'client_logos_color',
     'hero_title',
     'hero_bg_image',
     'hero_address',
@@ -30,9 +32,19 @@ class ContactPageContent extends Model
 {
     use LogsActivity;
 
+    /**
+     * Matches the column default, so a model that was just created has it too.
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'client_logos_color' => 'original',
+    ];
+
     protected function casts(): array
     {
         return [
+            'client_logos_color' => LogoColor::class,
             'team_members' => 'array',
             'client_logos' => 'array',
             'join_jobs' => 'array',

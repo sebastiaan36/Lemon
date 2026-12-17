@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\CaseStatus;
+use App\Enums\LogoColor;
 use App\Models\Concerns\HasUniqueSlug;
 use App\Models\Concerns\LogsActivity;
 use Database\Factories\IndustryFactory;
@@ -14,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Cache;
 
 #[Fillable([
+    'proof_logos_color',
     'name',
     'slug',
     'status',
@@ -61,9 +63,19 @@ class Industry extends Model
         static::deleted(fn () => Cache::forget(self::MENU_CACHE_KEY));
     }
 
+    /**
+     * Matches the column default, so a model that was just created has it too.
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'proof_logos_color' => 'yellow',
+    ];
+
     protected function casts(): array
     {
         return [
+            'proof_logos_color' => LogoColor::class,
             'status' => CaseStatus::class,
             'sort_order' => 'integer',
             'cases' => 'array',

@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\CxbyExPageContents;
 
+use App\Enums\LogoColor;
+use App\Filament\Forms\LogoColorSelect;
 use App\Filament\Resources\CxbyExPageContents\Pages\ManageCxbyExPageContents;
 use App\Models\CxbyExPageContent;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
@@ -149,6 +151,9 @@ class CxbyExPageContentResource extends Resource
                         ->label('Tweede regel (geel)')
                         ->default('choose Lemon')
                         ->maxLength(80),
+
+                    LogoColorSelect::make('brand_logos_color', LogoColor::Yellow)
+                        ->columnSpanFull(),
 
                     Repeater::make('brand_logos')
                         ->label('Merklogo\'s')

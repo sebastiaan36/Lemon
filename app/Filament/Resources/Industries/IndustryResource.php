@@ -3,6 +3,8 @@
 namespace App\Filament\Resources\Industries;
 
 use App\Enums\CaseStatus;
+use App\Enums\LogoColor;
+use App\Filament\Forms\LogoColorSelect;
 use App\Filament\Resources\Industries\Pages\CreateIndustry;
 use App\Filament\Resources\Industries\Pages\EditIndustry;
 use App\Filament\Resources\Industries\Pages\ListIndustries;
@@ -246,8 +248,10 @@ class IndustryResource extends Resource
 
             Section::make('Klantlogo\'s')
                 ->schema([
+                    LogoColorSelect::make('proof_logos_color', LogoColor::Yellow),
+
                     Repeater::make('proof_logos')
-                        ->label('Logo\'s (wit op zwart)')
+                        ->label('Logo\'s')
                         ->schema([
                             CuratorPicker::make('logo')
                                 ->constrained()

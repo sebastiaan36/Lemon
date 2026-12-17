@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\ContactPageContents;
 
+use App\Enums\LogoColor;
+use App\Filament\Forms\LogoColorSelect;
 use App\Filament\Resources\ContactPageContents\Pages\ManageContactPageContents;
 use App\Models\ContactPageContent;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
@@ -73,6 +75,7 @@ class ContactPageContentResource extends Resource
             // ─── Team ─────────────────────────────────────────────────────────
             Section::make('Meet the Lemon core team')
                 ->description('Teamleden die in de carrousel worden getoond.')
+                ->columnSpanFull()
                 ->schema([
                     Repeater::make('team_members')
                         ->label('Teamleden')
@@ -99,14 +102,16 @@ class ContactPageContentResource extends Resource
                                 ->acceptedFileTypes(['image/*'])
                                 ->maxSize(10 * 1024),
                         ])
-                        ->columns(3)
+                        ->columns(['default' => 1, 'md' => 2, 'xl' => 4])
                         ->reorderable()
-                        ->collapsible(),
+                        ->collapsible()
+                        ->itemLabel(fn (array $state): ?string => $state['name'] ?? null),
                 ]),
 
             // ─── Client logos ─────────────────────────────────────────────────
             Section::make('Klantlogo\'s')
                 ->description('Logo\'s van klanten in de logo-strip.')
+                ->columnSpanFull()
                 ->schema([
                     TextInput::make('client_logos_label')
                         ->label('Label boven de logo\'s')
@@ -118,6 +123,8 @@ class ContactPageContentResource extends Resource
                         ->acceptedFileTypes(['image/*', 'image/svg+xml'])
                         ->maxSize(50 * 1024)
                         ->multiple(),
+
+                    LogoColorSelect::make('client_logos_color', LogoColor::Original),
                 ]),
 
             // ─── Join section ─────────────────────────────────────────────────

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\CaseStatus;
+use App\Enums\LogoColor;
 use App\Models\Concerns\HasUniqueSlug;
 use App\Models\Concerns\LogsActivity;
 use Database\Factories\CaseStudyFactory;
@@ -13,6 +14,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 
 #[Fillable([
+    'intro_logo_color',
     'name',
     'slug',
     'client_name',
@@ -53,6 +55,7 @@ use Illuminate\Support\Facades\Cache;
     'optional_panel_title',
     'optional_panel_body',
     'optional_panel_button_text',
+    'block_settings',
     'is_featured',
     'show_in_menu',
     'sort_order',
@@ -94,9 +97,19 @@ class CaseStudy extends Model
         static::deleted(fn () => Cache::forget('site-header.highlighted-cases'));
     }
 
+    /**
+     * Matches the column default, so a model that was just created has it too.
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'intro_logo_color' => 'original',
+    ];
+
     protected function casts(): array
     {
         return [
+            'intro_logo_color' => LogoColor::class,
             'style_variant' => 'integer',
             'is_featured' => 'boolean',
             'show_in_menu' => 'boolean',
@@ -106,6 +119,7 @@ class CaseStudy extends Model
             'gallery_items' => 'array',
             'pre_callout_gallery_items' => 'array',
             'story_images' => 'array',
+            'block_settings' => 'array',
             'status' => CaseStatus::class,
         ];
     }

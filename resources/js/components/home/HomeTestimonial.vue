@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
 import CmsImage from '@/components/CmsImage.vue';
+import LogoMark from '@/components/LogoMark.vue';
+import type { LogoColor } from '@/components/LogoMark.vue';
 import { useAnimationLoop } from '@/composables/useAnimationLoop';
 import { wrap } from '@/lib/scrollAnimation';
 
@@ -10,6 +12,7 @@ const props = defineProps<{
     authorAvatar: string;
     logo: string;
     clientLogos: string[];
+    clientLogosColor?: LogoColor;
     viewportWidth: number;
 }>();
 
@@ -143,20 +146,12 @@ function shiftLogos(direction: 'prev' | 'next'): void {
                             height: `${TESTIMONIAL_LOGO_HEIGHT}px`,
                         }"
                     >
-                        <!-- Geel ingekleurd via CSS-mask, ongeacht de bronkleur van het logo -->
-                        <div
+                        <!-- Kleur per blok in te stellen (standaard geel), ongeacht de bronkleur -->
+                        <LogoMark
+                            :src="clientLogo"
+                            :color="clientLogosColor ?? 'yellow'"
+                            sizes="200px"
                             class="h-full w-full"
-                            :style="{
-                                backgroundColor: '#ffc700',
-                                maskImage: `url(${clientLogo})`,
-                                WebkitMaskImage: `url(${clientLogo})`,
-                                maskRepeat: 'no-repeat',
-                                WebkitMaskRepeat: 'no-repeat',
-                                maskPosition: 'center',
-                                WebkitMaskPosition: 'center',
-                                maskSize: 'contain',
-                                WebkitMaskSize: 'contain',
-                            }"
                         />
                     </div>
                 </div>

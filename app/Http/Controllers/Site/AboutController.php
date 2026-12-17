@@ -39,6 +39,8 @@ class AboutController extends Controller
             'growthTags' => $content->growth_tags ?? [],
             'dimensionsTitle' => $content->dimensions_title,
             'dimensionsBody' => $content->dimensions_body,
+            'dimensionsImage' => mediaItem($content->dimensions_image),
+            'dimensionsImageAlt' => $content->dimensions_image_alt,
             'dimensionsFormulaTitle' => $content->dimensions_formula_title,
             'dimensionsFormulaSubtitle' => $content->dimensions_formula_subtitle,
             'dimensionsCenterTitle' => $content->dimensions_center_title,

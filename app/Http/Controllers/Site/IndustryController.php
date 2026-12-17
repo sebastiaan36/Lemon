@@ -141,10 +141,12 @@ class IndustryController extends Controller
             'ctaSecondaryText' => $industry->cta_secondary_text,
             'ctaSecondaryHref' => $industry->cta_secondary_href,
             'proofTitle' => $industry->proof_title,
+            'proofLogosColor' => $industry->proof_logos_color->value,
             'proofLogos' => collect($industry->proof_logos ?? [])
                 ->map(fn (array $item): array => [
                     'name' => $item['name'] ?? '',
                     'logo' => mediaUrl($item['logo'] ?? null),
+                    'ratio' => mediaRatio($item['logo'] ?? null),
                 ])
                 ->filter(fn (array $item): bool => filled($item['logo']))
                 ->values()

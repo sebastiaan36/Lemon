@@ -99,7 +99,7 @@ class AboutPageContentResource extends Resource
 
             // ─── The 4 dimensions ─────────────────────────────────────────────
             Section::make('The 4 dimensions of Total Brand Growth')
-                ->description('Gele sectie met "Lemon\'s Credible Creativity Formula". Teksten in het schema worden automatisch in hoofdletters getoond.')
+                ->description('Gele sectie met tekst links en de grafiek rechts.')
                 ->schema([
                     TextInput::make('dimensions_title')
                         ->label('Titel'),
@@ -108,34 +108,49 @@ class AboutPageContentResource extends Resource
                         ->label('Bodytekst')
                         ->rows(3),
 
-                    TextInput::make('dimensions_formula_title')
-                        ->label('Schema: titel'),
+                    CuratorPicker::make('dimensions_image')
+                        ->label('Grafiek (afbeelding)')
+                        ->acceptedFileTypes(['image/png', 'image/svg+xml', 'image/webp', 'image/jpeg'])
+                        ->helperText('Rechts naast de tekst. Bij voorkeur een PNG met transparante achtergrond of een SVG. Zolang hier niets staat, wordt het oude opgebouwde schema getoond.'),
 
-                    TextInput::make('dimensions_formula_subtitle')
-                        ->label('Schema: ondertitel'),
+                    TextInput::make('dimensions_image_alt')
+                        ->label('Omschrijving van de grafiek (alt-tekst)')
+                        ->helperText('Voor screenreaders en zoekmachines, bijvoorbeeld: De Lemon Method — Brand narrative in het midden van Campaign and Design, Customer en Employee Experience.')
+                        ->maxLength(255),
 
-                    TextInput::make('dimensions_center_title')
-                        ->label('Midden (bijv. Brand narrative): titel'),
-
-                    TextInput::make('dimensions_center_subtitle')
-                        ->label('Midden: subtitel'),
-
-                    Repeater::make('dimensions_items')
-                        ->label('Dimensies (boven, rechts, onder, links: Brand, Employee experience, Proposition, Customer experience)')
+                    Section::make('Oud schema (opgebouwd uit losse teksten)')
+                        ->description('Wordt alleen getoond zolang er geen grafiek-afbeelding is geüpload.')
+                        ->collapsed()
                         ->schema([
-                            TextInput::make('name')
-                                ->label('Naam')
-                                ->required(),
+                            TextInput::make('dimensions_formula_title')
+                                ->label('Schema: titel'),
 
-                            TextInput::make('subtitle')
-                                ->label('Subtitel'),
-                        ])
-                        ->columns(2)
-                        ->minItems(4)
-                        ->maxItems(4)
-                        ->defaultItems(4)
-                        ->reorderable()
-                        ->itemLabel(fn (array $state): ?string => $state['name'] ?? null),
+                            TextInput::make('dimensions_formula_subtitle')
+                                ->label('Schema: ondertitel'),
+
+                            TextInput::make('dimensions_center_title')
+                                ->label('Midden (bijv. Brand narrative): titel'),
+
+                            TextInput::make('dimensions_center_subtitle')
+                                ->label('Midden: subtitel'),
+
+                            Repeater::make('dimensions_items')
+                                ->label('Dimensies (boven, rechts, onder, links: Brand, Employee experience, Proposition, Customer experience)')
+                                ->schema([
+                                    TextInput::make('name')
+                                        ->label('Naam')
+                                        ->required(),
+
+                                    TextInput::make('subtitle')
+                                        ->label('Subtitel'),
+                                ])
+                                ->columns(2)
+                                ->minItems(4)
+                                ->maxItems(4)
+                                ->defaultItems(4)
+                                ->reorderable()
+                                ->itemLabel(fn (array $state): ?string => $state['name'] ?? null),
+                        ]),
                 ]),
 
             // ─── Services ─────────────────────────────────────────────────────

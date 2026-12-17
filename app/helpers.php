@@ -100,3 +100,19 @@ if (! function_exists('publicStorageUrl')) {
         return MediaResolver::publicDiskUrl($path);
     }
 }
+
+if (! function_exists('mediaRatio')) {
+    /**
+     * Width ÷ height of a media item, or null when its size is unknown (some SVGs).
+     */
+    function mediaRatio(mixed $id): ?float
+    {
+        $item = mediaItem($id);
+
+        if (! $item || ! $item['width'] || ! $item['height']) {
+            return null;
+        }
+
+        return round($item['width'] / $item['height'], 4);
+    }
+}

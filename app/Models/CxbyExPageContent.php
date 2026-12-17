@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use App\Enums\LogoColor;
 use App\Models\Concerns\LogsActivity;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
 #[Fillable([
+    'brand_logos_color',
     'hero_bg_image',
     'hero_subtitle',
     'narrative_text',
@@ -36,9 +38,19 @@ class CxbyExPageContent extends Model
 
     protected $table = 'cxbyex_page_contents';
 
+    /**
+     * Matches the column default, so a model that was just created has it too.
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'brand_logos_color' => 'yellow',
+    ];
+
     protected function casts(): array
     {
         return [
+            'brand_logos_color' => LogoColor::class,
             'case_tags' => 'array',
             'steps' => 'array',
             'brand_logos' => 'array',

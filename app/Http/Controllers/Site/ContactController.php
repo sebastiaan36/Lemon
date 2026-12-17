@@ -40,6 +40,7 @@ class ContactController extends Controller
             ])->all(),
             'clientLogosLabel' => $content->client_logos_label,
             'clientLogos' => mediaUrls($content->client_logos),
+            'clientLogosColor' => $content->client_logos_color->value,
             'joinIntroText' => $content->join_intro_text,
             'joinTitleLine1' => $content->join_title_line1,
             'joinTitleLine2' => $content->join_title_line2,

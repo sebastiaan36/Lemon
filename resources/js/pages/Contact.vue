@@ -3,6 +3,8 @@ import { Head } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import CmsImage from '@/components/CmsImage.vue';
 import HlsVideo from '@/components/HlsVideo.vue';
+import LogoMark from '@/components/LogoMark.vue';
+import type { LogoColor } from '@/components/LogoMark.vue';
 import PagePills from '@/components/PagePills.vue';
 import SiteFooter from '@/components/SiteFooter.vue';
 import SiteHeader from '@/components/SiteHeader.vue';
@@ -33,6 +35,7 @@ const props = defineProps<{
     teamMembers?: TeamMember[];
     clientLogosLabel?: string | null;
     clientLogos?: string[];
+    clientLogosColor?: LogoColor;
     joinIntroText?: string | null;
     joinTitleLine1?: string | null;
     joinTitleLine2?: string | null;
@@ -562,8 +565,7 @@ function isVideo(url: string | null | undefined) {
             <!-- Marquee -->
             <div class="overflow-hidden py-2">
                 <div class="animate-marquee flex w-max items-center gap-20">
-                    <CmsImage
-                        sizes="160px"
+                    <LogoMark
                         v-for="(logo, i) in [
                             ...clientLogos,
                             ...clientLogos,
@@ -572,8 +574,14 @@ function isVideo(url: string | null | undefined) {
                         ]"
                         :key="i"
                         :src="logo"
-                        alt=""
-                        class="h-[40px] w-auto max-w-[160px] object-contain opacity-70"
+                        :color="clientLogosColor ?? 'original'"
+                        sizes="160px"
+                        class="h-[40px] w-[160px]"
+                        :class="
+                            (clientLogosColor ?? 'original') === 'original'
+                                ? 'opacity-70'
+                                : ''
+                        "
                     />
                 </div>
             </div>

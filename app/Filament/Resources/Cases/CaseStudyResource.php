@@ -3,10 +3,13 @@
 namespace App\Filament\Resources\Cases;
 
 use App\Enums\CaseStatus;
+use App\Enums\LogoColor;
+use App\Filament\Forms\LogoColorSelect;
 use App\Filament\Resources\Cases\Pages\CreateCaseStudy;
 use App\Filament\Resources\Cases\Pages\EditCaseStudy;
 use App\Filament\Resources\Cases\Pages\ListCaseStudies;
 use App\Models\CaseStudy;
+use App\Support\CaseBlockSettings;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -20,7 +23,9 @@ use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Forms\Components\ToggleButtons;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Fieldset;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -40,6 +45,40 @@ class CaseStudyResource extends Resource
     protected static ?string $pluralModelLabel = 'Cases';
 
     protected static ?string $modelLabel = 'Case';
+
+    /**
+     * Text position and image darkening for a block with text over an image.
+     */
+    private static function imageBlockFields(string $block): Fieldset
+    {
+        return Fieldset::make('Weergave')
+            ->schema([
+                ToggleButtons::make("block_settings.{$block}.text_position")
+                    ->label('Positie van de tekst')
+                    ->options(CaseBlockSettings::TEXT_POSITIONS)
+                    ->default('right')
+                    ->inline()
+                    ->helperText('Op desktop. Op mobiel staat de tekst altijd onderin het beeld.'),
+                Select::make("block_settings.{$block}.overlay")
+                    ->label('Beeld donkerder maken')
+                    ->options(CaseBlockSettings::overlayOptions())
+                    ->default(0)
+                    ->selectablePlaceholder(false)
+                    ->helperText('Legt een zwarte laag over de foto of video, zodat de tekst beter leesbaar is.'),
+            ])
+            ->columns(2)
+            ->columnSpanFull();
+    }
+
+    private static function backgroundField(string $block, string $defaultLabel = 'Standaard (kleurstelling van de case)'): Select
+    {
+        return Select::make("block_settings.{$block}.background")
+            ->label('Achtergrondkleur van dit blok')
+            ->options(CaseBlockSettings::BACKGROUNDS)
+            ->placeholder($defaultLabel)
+            ->helperText('De tekstkleur past zich automatisch aan, zodat de tekst leesbaar blijft.')
+            ->columnSpanFull();
+    }
 
     public static function form(Schema $schema): Schema
     {
@@ -129,6 +168,7 @@ class CaseStudyResource extends Resource
                         ->label('Klein klantlogo')
                         ->acceptedFileTypes(['image/*'])
                         ->maxSize(10 * 1024),
+                    LogoColorSelect::make('intro_logo_color', LogoColor::Original),
                     TagsInput::make('touchpoints')
                         ->label('Touchpoints')
                         ->placeholder('Voeg touchpoint toe'),
@@ -138,6 +178,7 @@ class CaseStudyResource extends Resource
                     Textarea::make('overview_body')
                         ->label('Rechter introductietekst')
                         ->rows(5),
+                    self::backgroundField('overview'),
                 ])->columns(2),
 
             Section::make('Galerijblok')
@@ -162,6 +203,7 @@ class CaseStudyResource extends Resource
                         ->acceptedFileTypes(['image/*', 'video/*']),
                     TextInput::make('highlight_button_text')
                         ->label('Knoptekst'),
+                    self::backgroundField('highlight', 'Standaard (accentkleur van de case)'),
                 ])->columns(2),
 
             Section::make('Campagneblok')
@@ -174,6 +216,7 @@ class CaseStudyResource extends Resource
                     CuratorPicker::make('campaign_media')
                         ->label('Grote afbeelding of video')
                         ->acceptedFileTypes(['image/*', 'video/*']),
+                    self::imageBlockFields('campaign'),
                 ])->columns(2),
 
             Section::make('Storyblok')
@@ -187,6 +230,7 @@ class CaseStudyResource extends Resource
                     Textarea::make('story_body')
                         ->label('Overlay beschrijving')
                         ->rows(5),
+                    self::imageBlockFields('story'),
                 ])->columns(2),
 
             Section::make('Beeldcarousel boven callout')
@@ -205,6 +249,7 @@ class CaseStudyResource extends Resource
                         ->acceptedFileTypes(['image/*'])
                         ->maxSize(50 * 1024)
                         ->columnSpanFull(),
+                    self::backgroundField('pre_callout'),
                 ])->columns(2),
 
             Section::make('Callout (grote tussentitel)')
@@ -214,6 +259,7 @@ class CaseStudyResource extends Resource
                         ->label('Titel')
                         ->rows(3)
                         ->helperText('Toon op aparte regels door enter te gebruiken.'),
+                    self::backgroundField('callout'),
                 ]),
 
             Section::make('Tweede storyblok')
@@ -228,6 +274,7 @@ class CaseStudyResource extends Resource
                     TextInput::make('secondary_story_button_text')
                         ->label('CTA-knoptekst')
                         ->helperText('Bijvoorbeeld "Tell us about your project". Leeg = geen knop.'),
+                    self::backgroundField('secondary_story'),
                 ])->columns(2),
 
             Section::make('Resultaten')
@@ -256,6 +303,7 @@ class CaseStudyResource extends Resource
                         ->maxItems(3)
                         ->addActionLabel('Stat toevoegen')
                         ->collapsible(),
+                    self::backgroundField('results'),
                 ]),
 
             Section::make('Optioneel onderpaneel')
@@ -267,6 +315,7 @@ class CaseStudyResource extends Resource
                         ->rows(4),
                     TextInput::make('optional_panel_button_text')
                         ->label('Knoptekst'),
+                    self::backgroundField('optional_panel'),
                 ])->columns(2),
 
             Section::make('Homepage media')

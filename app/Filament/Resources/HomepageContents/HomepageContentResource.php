@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\HomepageContents;
 
+use App\Enums\LogoColor;
+use App\Filament\Forms\LogoColorSelect;
 use App\Filament\Resources\HomepageContents\Pages\ManageHomepageContents;
 use App\Models\HomepageContent;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
@@ -151,6 +153,8 @@ class HomepageContentResource extends Resource
             Section::make('Klantlogo\'s')
                 ->description('De rij met klantlogo\'s onder het testimonial-blok.')
                 ->schema([
+                    LogoColorSelect::make('client_logos_color', LogoColor::Yellow),
+
                     CuratorPicker::make('client_logos')
                         ->constrained()
                         ->label('Logo\'s')

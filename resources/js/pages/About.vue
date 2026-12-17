@@ -39,6 +39,12 @@ const props = withDefaults(
         growthTags?: string[];
         dimensionsTitle?: string | null;
         dimensionsBody?: string | null;
+        dimensionsImage?: {
+            url: string;
+            width: number | null;
+            height: number | null;
+        } | null;
+        dimensionsImageAlt?: string | null;
         dimensionsFormulaTitle?: string | null;
         dimensionsFormulaSubtitle?: string | null;
         dimensionsCenterTitle?: string | null;
@@ -407,8 +413,18 @@ onUnmounted(() => {
             </p>
         </div>
 
+        <!-- Grafiek als afbeelding (CMS); zonder afbeelding het oude opgebouwde schema -->
+        <CmsImage
+            v-if="dimensionsImage"
+            :src="dimensionsImage.url"
+            :alt="dimensionsImageAlt || dimensionsTitle || ''"
+            :width="dimensionsImage.width ?? undefined"
+            :height="dimensionsImage.height ?? undefined"
+            sizes="(min-width: 1024px) 44vw, 100vw"
+            class="mx-auto h-auto w-full max-w-[762px]"
+        />
         <BrandDimensions
-            v-if="dimensionsItems && dimensionsItems.length"
+            v-else-if="dimensionsItems && dimensionsItems.length"
             class="mx-auto max-w-[762px]"
             :title="dimensionsFormulaTitle"
             :subtitle="dimensionsFormulaSubtitle"

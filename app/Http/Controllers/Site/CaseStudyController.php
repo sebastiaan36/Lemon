@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
+use App\Models\CasesPageContent;
 use App\Models\CaseStudy;
+use App\Support\CaseBlockSettings;
 use App\Support\PageViews;
 use Inertia\Response;
 
@@ -18,7 +20,9 @@ class CaseStudyController extends Controller
             ->orderBy('id')
             ->get();
 
-        primeMedia($cases->pluck('homepage_photo_id')->all(), $cases->pluck('homepage_video_id')->all());
+        $pageContent = CasesPageContent::getSingleton();
+
+        primeMedia($cases->pluck('homepage_photo_id')->all(), $cases->pluck('homepage_video_id')->all(), $pageContent->contact_avatar);
 
         $mappedCases = $cases->map(fn (CaseStudy $case): array => [
             'name' => $case->client_name ?: $case->name,
@@ -31,6 +35,14 @@ class CaseStudyController extends Controller
 
         return $this->page('cases/Index', [
             'cases' => $mappedCases,
+            'editorial' => [
+                'text' => $pageContent->editorial_text,
+                'primaryButtonText' => $pageContent->primary_button_text,
+                'primaryButtonUrl' => $pageContent->primary_button_url ?: '/',
+                'contactButtonText' => $pageContent->contact_button_text,
+                'contactButtonUrl' => $pageContent->contact_button_url ?: '/contact',
+                'contactAvatar' => mediaUrl($pageContent->contact_avatar),
+            ],
             'allTouchpoints' => collect($mappedCases)
                 ->flatMap(fn (array $case): array => $case['touchpoints'])
                 ->unique()
@@ -107,6 +119,8 @@ class CaseStudyController extends Controller
                 'heroMedia' => $heroMedia,
                 'heroDuration' => $caseStudy->hero_duration,
                 'introLogo' => mediaUrl($caseStudy->intro_logo),
+                'introLogoColor' => $caseStudy->intro_logo_color->value,
+                'introLogoRatio' => mediaRatio($caseStudy->intro_logo),
                 'touchpoints' => $caseStudy->touchpoints ?? [],
                 'overviewTitle' => $caseStudy->overview_title,
                 'overviewBody' => $caseStudy->overview_body,
@@ -134,6 +148,7 @@ class CaseStudyController extends Controller
                 'optionalPanelTitle' => $caseStudy->optional_panel_title,
                 'optionalPanelBody' => $caseStudy->optional_panel_body,
                 'optionalPanelButtonText' => $caseStudy->optional_panel_button_text,
+                'blockSettings' => CaseBlockSettings::forPage($caseStudy->block_settings),
             ],
             'moreCases' => $moreCases,
         ], $caseStudy->seo_title ?: $caseStudy->name, $caseStudy->meta_description, $heroMedia, shareImage: mediaUrl($caseStudy->seo_image));

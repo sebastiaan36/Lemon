@@ -3,6 +3,8 @@ import { Head } from '@inertiajs/vue3';
 import { computed, ref, onMounted, onUnmounted } from 'vue';
 import CmsImage from '@/components/CmsImage.vue';
 import HlsVideo from '@/components/HlsVideo.vue';
+import LogoMark from '@/components/LogoMark.vue';
+import type { LogoColor } from '@/components/LogoMark.vue';
 import PagePills from '@/components/PagePills.vue';
 import SiteFooter from '@/components/SiteFooter.vue';
 import SiteHeader from '@/components/SiteHeader.vue';
@@ -38,6 +40,7 @@ const props = defineProps<{
     brandsTitleLine1?: string | null;
     brandsTitleLine2?: string | null;
     brandLogos?: BrandLogo[];
+    brandLogosColor?: LogoColor;
 }>();
 
 // Menu-icoon en logo: zwart op geel, wit op de video en de zwarte secties.
@@ -494,20 +497,15 @@ onUnmounted(() => {
                     v-for="(brand, i) in resolvedBrandLogos"
                     :key="i"
                     class="h-[48px] w-[calc(50%-16px)] max-w-[170px] sm:w-[calc(33.333%-22px)] md:h-[64px] lg:w-[170px]"
-                    role="img"
-                    :aria-label="brand.name"
-                    :style="{
-                        backgroundColor: '#ffc700',
-                        maskImage: `url(${brand.logo})`,
-                        WebkitMaskImage: `url(${brand.logo})`,
-                        maskRepeat: 'no-repeat',
-                        WebkitMaskRepeat: 'no-repeat',
-                        maskPosition: 'center',
-                        WebkitMaskPosition: 'center',
-                        maskSize: 'contain',
-                        WebkitMaskSize: 'contain',
-                    }"
-                />
+                >
+                    <LogoMark
+                        :src="brand.logo"
+                        :label="brand.name"
+                        :color="brandLogosColor ?? 'yellow'"
+                        sizes="170px"
+                        class="h-full w-full"
+                    />
+                </li>
             </ul>
 
             <a

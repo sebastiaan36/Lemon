@@ -4,6 +4,8 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import CasesCarousel from '@/components/CasesCarousel.vue';
 import CmsImage from '@/components/CmsImage.vue';
 import HlsVideo from '@/components/HlsVideo.vue';
+import LogoMark from '@/components/LogoMark.vue';
+import type { LogoColor } from '@/components/LogoMark.vue';
 import PagePills from '@/components/PagePills.vue';
 import SiteFooter from '@/components/SiteFooter.vue';
 import SiteHeader from '@/components/SiteHeader.vue';
@@ -31,6 +33,19 @@ type ResultStat = {
     label: string;
 };
 
+type BlockBackground = 'white' | 'black' | 'yellow' | 'green';
+type TextPosition = 'left' | 'center' | 'right';
+type ImageBlockSettings = { textPosition: TextPosition; overlay: number };
+type BackgroundBlockSettings = { background: BlockBackground | null };
+type BackgroundBlock =
+    | 'overview'
+    | 'highlight'
+    | 'preCallout'
+    | 'callout'
+    | 'secondaryStory'
+    | 'results'
+    | 'optionalPanel';
+
 type RelatedCase = {
     name: string;
     slug: string;
@@ -53,6 +68,8 @@ const props = defineProps<{
         heroMedia?: string | null;
         heroDuration?: string | null;
         introLogo?: string | null;
+        introLogoColor?: LogoColor;
+        introLogoRatio?: number | null;
         touchpoints?: string[];
         overviewTitle?: string | null;
         overviewBody?: string | null;
@@ -80,6 +97,10 @@ const props = defineProps<{
         optionalPanelTitle?: string | null;
         optionalPanelBody?: string | null;
         optionalPanelButtonText?: string | null;
+        blockSettings?: Partial<
+            Record<'campaign' | 'story', ImageBlockSettings> &
+                Record<BackgroundBlock, BackgroundBlockSettings>
+        >;
     };
     moreCases?: RelatedCase[];
 }>();
@@ -131,6 +152,98 @@ const palette =
     stylePalettes[props.caseStudy.styleVariant ?? 1] ?? stylePalettes[1];
 const accentColor = palette.accent;
 const isDarkTheme = (props.caseStudy.styleVariant ?? 1) === 3;
+
+// Achtergrondkleuren die per blok in Filament te kiezen zijn (huisstijl).
+const BLOCK_BACKGROUNDS: Record<
+    BlockBackground,
+    { background: string; text: string; isDark: boolean }
+> = {
+    white: { background: '#fcfcfc', text: '#101010', isDark: false },
+    black: { background: '#000000', text: '#ffffff', isDark: true },
+    yellow: { background: '#F6C000', text: '#101010', isDark: false },
+    green: { background: '#0A7949', text: '#ffffff', isDark: true },
+};
+
+type BlockColors = {
+    background?: string;
+    text: string;
+    accent: string;
+    divider: string;
+    isDark: boolean;
+};
+
+/**
+ * Kleuren van een blok: zonder eigen achtergrond die van de kleurstelling.
+ * Met eigen achtergrond schakelt de accentkleur over naar de tekstkleur als hij
+ * gelijk is aan de achtergrond (anders zou de titel wegvallen).
+ */
+function blockColors(block: BackgroundBlock): BlockColors {
+    const choice = props.caseStudy.blockSettings?.[block]?.background;
+    const preset = choice ? BLOCK_BACKGROUNDS[choice] : null;
+
+    if (!preset) {
+        return {
+            text: palette.pageText,
+            accent: accentColor,
+            divider: palette.divider,
+            isDark: isDarkTheme,
+        };
+    }
+
+    return {
+        background: preset.background,
+        text: preset.text,
+        accent:
+            accentColor.toLowerCase() === preset.background.toLowerCase()
+                ? preset.text
+                : accentColor,
+        divider: preset.isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
+        isDark: preset.isDark,
+    };
+}
+
+const overviewColors = blockColors('overview');
+const preCalloutColors = blockColors('preCallout');
+const calloutColors = blockColors('callout');
+const secondaryStoryColors = blockColors('secondaryStory');
+const resultsColors = blockColors('results');
+const optionalPanelColors = blockColors('optionalPanel');
+
+// Highlight: standaard de accentkleur als achtergrond met de highlight-tekstkleur.
+const highlightCustom = blockColors('highlight');
+const highlightColors = highlightCustom.background
+    ? {
+          background: highlightCustom.background,
+          text: highlightCustom.text,
+      }
+    : { background: accentColor, text: palette.highlightText };
+
+function imageBlock(block: 'campaign' | 'story'): ImageBlockSettings {
+    return {
+        textPosition:
+            props.caseStudy.blockSettings?.[block]?.textPosition ?? 'right',
+        overlay: props.caseStudy.blockSettings?.[block]?.overlay ?? 0,
+    };
+}
+
+const campaignSettings = imageBlock('campaign');
+const storySettings = imageBlock('story');
+
+/** Desktop-positie van het tekstblok over het beeld; "rechts" is de oorspronkelijke plek. */
+function overlayTextPositionClass(
+    position: TextPosition,
+    rightClass: string,
+): string {
+    if (position === 'left') {
+        return 'lg:left-[8%]';
+    }
+
+    if (position === 'center') {
+        return 'lg:left-1/2 lg:-translate-x-1/2';
+    }
+
+    return rightClass;
+}
 const siteItems = SITE_NAV_ITEMS;
 
 const heroVideoRef = ref<InstanceType<typeof HlsVideo> | null>(null);
@@ -460,41 +573,14 @@ function pad2(n: number): string {
                             </span>
                         </button>
                     </template>
-                    <CmsImage
-                        priority
-                        v-else-if="caseStudy.heroMedia"
-                        :src="caseStudy.heroMedia"
-                        :alt="caseStudy.name"
-                        class="aspect-[483/550] w-full object-cover lg:aspect-[1529/901]"
-                    />
-                    <div
-                        v-else
-                        class="aspect-[483/550] w-full bg-neutral-200 lg:aspect-[1529/901]"
-                    />
-
-                    <span
-                        v-if="caseStudy.heroDuration && !heroPlaying"
-                        class="pointer-events-none absolute right-6 bottom-6 font-avenir text-[15px] tracking-[-0.47px] text-white"
-                    >
-                        {{ caseStudy.heroDuration }}
-                    </span>
-                </div>
-            </section>
-
-            <!-- ============ META (client + touchpoints) ============ -->
-            <section
-                data-section="meta"
-                data-pill-section="meta"
-                class="px-[33px] pb-[24px] lg:px-[59px]"
-            >
-                <!-- Mobile: logo links + verticale stack van Client/Touchpoints rechts -->
-                <div class="flex items-start gap-8 lg:hidden">
-                    <CmsImage
-                        sizes="240px"
+                    <LogoMark
                         v-if="caseStudy.introLogo"
                         :src="caseStudy.introLogo"
-                        :alt="`Logo ${caseStudy.clientName || caseStudy.name}`"
-                        class="h-[34px] w-auto shrink-0 object-contain"
+                        :label="`Logo ${caseStudy.clientName || caseStudy.name}`"
+                        :color="caseStudy.introLogoColor ?? 'original'"
+                        :ratio="caseStudy.introLogoRatio"
+                        :height="34"
+                        sizes="240px"
                     />
                     <div class="flex flex-1 flex-col gap-4">
                         <div>
@@ -531,12 +617,14 @@ function pad2(n: number): string {
                     class="hidden lg:grid lg:grid-cols-[400px_1fr_281px] lg:items-center lg:gap-10"
                 >
                     <div class="flex items-center gap-10">
-                        <CmsImage
-                            sizes="240px"
+                        <LogoMark
                             v-if="caseStudy.introLogo"
                             :src="caseStudy.introLogo"
-                            :alt="`Logo ${caseStudy.clientName || caseStudy.name}`"
-                            class="h-[44px] w-auto shrink-0 object-contain"
+                            :label="`Logo ${caseStudy.clientName || caseStudy.name}`"
+                            :color="caseStudy.introLogoColor ?? 'original'"
+                            :ratio="caseStudy.introLogoRatio"
+                            :height="44"
+                            sizes="240px"
                         />
                         <div class="min-w-0">
                             <p
@@ -573,7 +661,11 @@ function pad2(n: number): string {
             <section
                 data-section="overview"
                 data-pill-section="overview"
-                :style="{ borderColor: palette.divider }"
+                :style="{
+                    borderColor: overviewColors.divider,
+                    backgroundColor: overviewColors.background,
+                    color: overviewColors.text,
+                }"
                 class="border-t px-[33px] pt-[60px] pb-[80px] lg:px-[5%] lg:pt-[118px] lg:pb-[200px]"
             >
                 <div
@@ -582,7 +674,7 @@ function pad2(n: number): string {
                     <h2
                         class="max-w-[76.5vw] font-avenir text-[8.52vw] leading-[1.087] tracking-[-0.03em] lg:max-w-[555px] lg:text-[60px] lg:leading-[70px] lg:tracking-[-1.8px]"
                         :style="{
-                            color: accentColor,
+                            color: overviewColors.accent,
                         }"
                     >
                         {{ caseStudy.overviewTitle }}
@@ -733,12 +825,12 @@ function pad2(n: number): string {
             >
                 <div
                     class="px-[33px] py-[23vw] lg:px-[59px] lg:py-[120px]"
-                    :style="{ backgroundColor: accentColor }"
+                    :style="{ backgroundColor: highlightColors.background }"
                 >
                     <h2
                         class="mx-auto max-w-[70vw] text-center font-avenir text-[12.96vw] leading-[0.93] tracking-[-0.03em] lg:max-w-[800px] lg:text-[140px] lg:leading-[130px] lg:tracking-[-4.2px]"
                         :style="{
-                            color: palette.highlightText,
+                            color: highlightColors.text,
                             fontWeight: '900',
                             fontStyle: 'oblique',
                         }"
@@ -748,7 +840,7 @@ function pad2(n: number): string {
                     <p
                         class="mx-auto mt-8 max-w-[83vw] text-center font-avenir text-[max(16px,4.07vw)] leading-[1.45] tracking-[-0.03em] lg:mt-10 lg:max-w-[765px] lg:text-[22px] lg:leading-[32px] lg:tracking-[-0.66px]"
                         :style="{
-                            color: palette.highlightText,
+                            color: highlightColors.text,
                         }"
                     >
                         {{ caseStudy.highlightBody }}
@@ -761,8 +853,8 @@ function pad2(n: number): string {
                             href="#contact"
                             class="rounded-[30px] border px-8 py-3 font-avenir text-[18px] tracking-[-0.54px] lg:text-[20px] lg:tracking-[-0.6px]"
                             :style="{
-                                color: palette.highlightText,
-                                borderColor: palette.highlightText,
+                                color: highlightColors.text,
+                                borderColor: highlightColors.text,
                             }"
                         >
                             {{ caseStudy.highlightButtonText }}
@@ -796,6 +888,12 @@ function pad2(n: number): string {
                         playsinline
                         class="h-full w-full object-cover"
                     />
+                    <!-- Beeld donkerder (per blok in te stellen) -->
+                    <div
+                        v-if="campaignSettings.overlay > 0"
+                        class="absolute inset-0 bg-black"
+                        :style="{ opacity: campaignSettings.overlay / 100 }"
+                    />
                     <!-- Mobiel: donker onderin naar transparant, voor leesbare tekst over het beeld -->
                     <div
                         class="absolute inset-0 bg-gradient-to-t from-black/85 from-0% via-black/55 via-35% to-transparent to-70% lg:hidden"
@@ -804,7 +902,13 @@ function pad2(n: number): string {
                         class="absolute inset-0 hidden bg-gradient-to-r from-transparent via-transparent to-black/35 lg:block"
                     />
                     <div
-                        class="absolute inset-x-[33px] bottom-[40px] mx-auto max-w-[437px] text-center text-white lg:inset-x-auto lg:right-[211px] lg:bottom-[278px] lg:mx-0 lg:w-[437px] lg:max-w-none lg:text-left"
+                        class="absolute inset-x-[33px] bottom-[40px] mx-auto max-w-[437px] text-center text-white lg:inset-x-auto lg:bottom-[278px] lg:mx-0 lg:w-[437px] lg:max-w-none lg:text-left"
+                        :class="
+                            overlayTextPositionClass(
+                                campaignSettings.textPosition,
+                                'lg:right-[211px]',
+                            )
+                        "
                     >
                         <h3
                             class="font-avenir text-[28px] leading-[34px] tracking-[-0.84px] lg:text-[32px] lg:leading-[38px] lg:tracking-[-0.96px]"
@@ -853,6 +957,13 @@ function pad2(n: number): string {
                         class="h-full w-full object-cover object-[10%_50%] lg:object-center"
                     />
 
+                    <!-- Beeld donkerder (per blok in te stellen) -->
+                    <div
+                        v-if="storySettings.overlay > 0"
+                        class="absolute inset-0 bg-black"
+                        :style="{ opacity: storySettings.overlay / 100 }"
+                    />
+
                     <!-- Mobiel: donker onderin naar transparant, voor leesbare tekst over het beeld -->
                     <div
                         class="absolute inset-0 bg-gradient-to-t from-black/85 from-0% via-black/55 via-35% to-transparent to-70% lg:hidden"
@@ -862,7 +973,13 @@ function pad2(n: number): string {
                     />
 
                     <div
-                        class="absolute inset-x-[33px] bottom-[40px] mx-auto max-w-[415px] text-center text-white lg:inset-x-auto lg:top-1/2 lg:bottom-auto lg:left-[58%] lg:mx-0 lg:w-[415px] lg:max-w-none lg:-translate-y-1/2 lg:text-left"
+                        class="absolute inset-x-[33px] bottom-[40px] mx-auto max-w-[415px] text-center text-white lg:inset-x-auto lg:top-1/2 lg:bottom-auto lg:mx-0 lg:w-[415px] lg:max-w-none lg:-translate-y-1/2 lg:text-left"
+                        :class="
+                            overlayTextPositionClass(
+                                storySettings.textPosition,
+                                'lg:left-[58%]',
+                            )
+                        "
                     >
                         <h2
                             v-if="caseStudy.storyTitle"
@@ -885,6 +1002,7 @@ function pad2(n: number): string {
                 v-if="hasPreCalloutBlock"
                 data-section="pre-callout-gallery"
                 data-pill-section="pre-callout-gallery"
+                :style="{ backgroundColor: preCalloutColors.background }"
                 class="grid gap-10 px-[33px] py-[80px] lg:gap-[60px] lg:pt-[180px] lg:pb-[120px]"
                 :class="
                     preCalloutGalleryCount
@@ -904,7 +1022,7 @@ function pad2(n: number): string {
                         v-if="caseStudy.preCalloutTitle"
                         class="mx-auto max-w-[340px] font-avenir text-[32px] leading-[1.15] tracking-[-0.03em] whitespace-pre-line lg:mx-0 lg:max-w-none lg:text-[48px] lg:leading-[1.12] lg:tracking-[-1.44px]"
                         :style="{
-                            color: accentColor,
+                            color: preCalloutColors.accent,
                         }"
                     >
                         {{ caseStudy.preCalloutTitle }}
@@ -913,7 +1031,7 @@ function pad2(n: number): string {
                         v-if="caseStudy.preCalloutBody"
                         class="mx-auto mt-5 max-w-[420px] font-avenir text-[16px] leading-[1.6] tracking-[-0.3px] whitespace-pre-line lg:mx-0 lg:mt-7 lg:max-w-none lg:text-[18px] lg:leading-[1.65]"
                         :style="{
-                            color: palette.pageText,
+                            color: preCalloutColors.text,
                         }"
                     >
                         {{ caseStudy.preCalloutBody }}
@@ -972,7 +1090,7 @@ function pad2(n: number): string {
                         <p
                             class="font-avenir text-[15px] tracking-[-0.15px]"
                             :style="{
-                                color: accentColor,
+                                color: preCalloutColors.accent,
                             }"
                         >
                             {{ pad2(preCalloutIndex + 1) }} —
@@ -983,7 +1101,7 @@ function pad2(n: number): string {
                             <button
                                 type="button"
                                 class="text-[32px] leading-none transition disabled:opacity-25"
-                                :style="{ color: accentColor }"
+                                :style="{ color: preCalloutColors.accent }"
                                 :disabled="preCalloutIndex === 0"
                                 aria-label="Previous image"
                                 @click="scrollPreCalloutGallery(-1)"
@@ -993,7 +1111,7 @@ function pad2(n: number): string {
                             <button
                                 type="button"
                                 class="text-[32px] leading-none transition disabled:opacity-25"
-                                :style="{ color: accentColor }"
+                                :style="{ color: preCalloutColors.accent }"
                                 :disabled="
                                     preCalloutIndex >=
                                     preCalloutGalleryCount - 1
@@ -1013,12 +1131,13 @@ function pad2(n: number): string {
                 v-if="caseStudy.calloutTitle"
                 data-section="callout"
                 data-pill-section="callout"
+                :style="{ backgroundColor: calloutColors.background }"
                 class="px-[33px] pt-[80px] pb-[40px] lg:px-[59px] lg:pt-[120px] lg:pb-[80px]"
             >
                 <h2
                     class="text-center font-avenir text-[clamp(56px,17vw,120px)] leading-[0.95] tracking-[-0.03em] whitespace-pre-line lg:text-left lg:text-[200px] lg:leading-[190px] lg:tracking-[-6px]"
                     :style="{
-                        color: accentColor,
+                        color: calloutColors.accent,
                         fontWeight: '900',
                         fontStyle: 'oblique',
                     }"
@@ -1035,6 +1154,12 @@ function pad2(n: number): string {
                 "
                 data-section="secondary-story"
                 data-pill-section="secondary-story"
+                :style="{ backgroundColor: secondaryStoryColors.background }"
+                :class="
+                    secondaryStoryColors.background
+                        ? 'pt-[80px] lg:pt-[120px]'
+                        : ''
+                "
                 class="px-[33px] pb-[80px] lg:pr-[10%] lg:pb-[120px] lg:pl-[59px]"
             >
                 <div
@@ -1067,7 +1192,7 @@ function pad2(n: number): string {
                             v-if="caseStudy.secondaryStoryBody"
                             class="text-center font-avenir text-[18px] leading-[28px] tracking-[-0.54px] whitespace-pre-line lg:text-left"
                             :style="{
-                                color: palette.pageText,
+                                color: secondaryStoryColors.text,
                             }"
                         >
                             {{ caseStudy.secondaryStoryBody }}
@@ -1118,11 +1243,14 @@ function pad2(n: number): string {
                 data-section="results"
                 data-pill-section="results"
                 class="border-b"
-                :style="{ borderColor: palette.divider }"
+                :style="{
+                    borderColor: resultsColors.divider,
+                    backgroundColor: resultsColors.background,
+                }"
             >
                 <div
                     class="border-b px-[33px] py-6 lg:py-[32px] lg:pr-[5%] lg:pl-[7.3vw]"
-                    :style="{ borderColor: palette.divider }"
+                    :style="{ borderColor: resultsColors.divider }"
                 >
                     <div class="flex items-center gap-3 lg:gap-[22px]">
                         <svg
@@ -1131,7 +1259,7 @@ function pad2(n: number): string {
                             viewBox="0 0 24 24"
                             fill="none"
                             class="shrink-0 lg:h-[46px] lg:w-[46px]"
-                            :style="{ color: accentColor }"
+                            :style="{ color: resultsColors.accent }"
                             aria-hidden="true"
                         >
                             <path
@@ -1145,7 +1273,7 @@ function pad2(n: number): string {
                         <h2
                             class="font-avenir text-[max(26px,6.67vw)] leading-[1.1] tracking-[-0.03em] lg:text-[50px] lg:leading-[60px] lg:tracking-[-1.5px]"
                             :style="{
-                                color: accentColor,
+                                color: resultsColors.accent,
                             }"
                         >
                             {{ caseStudy.resultsHeading }}
@@ -1155,7 +1283,11 @@ function pad2(n: number): string {
 
                 <div
                     class="flex flex-col divide-y lg:grid lg:grid-cols-3 lg:divide-x lg:divide-y-0"
-                    :class="isDarkTheme ? 'divide-white/10' : 'divide-black/10'"
+                    :class="
+                        resultsColors.isDark
+                            ? 'divide-white/10'
+                            : 'divide-black/10'
+                    "
                 >
                     <div
                         v-for="(stat, index) in caseStudy.resultsStats"
@@ -1167,7 +1299,7 @@ function pad2(n: number): string {
                                 v-if="stat.prefix"
                                 class="mt-8 -mr-2 font-avenir text-[32px] leading-[32px] tracking-[-0.96px] lg:mt-12 lg:-mr-3 lg:text-[40px] lg:leading-[40px] lg:tracking-[-1.2px]"
                                 :style="{
-                                    color: accentColor,
+                                    color: resultsColors.accent,
                                     fontWeight: '900',
                                     fontStyle: 'oblique',
                                 }"
@@ -1177,7 +1309,7 @@ function pad2(n: number): string {
                             <p
                                 class="font-avenir text-[22.2vw] leading-[1.167] tracking-[-0.03em] lg:text-[160px] lg:leading-[180px] lg:tracking-[-4.8px]"
                                 :style="{
-                                    color: accentColor,
+                                    color: resultsColors.accent,
                                     fontWeight: '900',
                                     fontStyle: 'oblique',
                                 }"
@@ -1189,7 +1321,7 @@ function pad2(n: number): string {
                                 v-if="stat.suffix"
                                 class="font-avenir text-[6.94vw] leading-[1.167] tracking-[-0.03em] lg:text-[50px] lg:leading-[180px] lg:tracking-[-1.5px]"
                                 :style="{
-                                    color: accentColor,
+                                    color: resultsColors.accent,
                                     fontWeight: '900',
                                     fontStyle: 'oblique',
                                 }"
@@ -1200,7 +1332,7 @@ function pad2(n: number): string {
                         <p
                             class="mt-2 font-avenir text-[max(17px,4.44vw)] leading-[1.3] tracking-[-0.03em] lg:mt-0 lg:text-[24px] lg:leading-[60px]"
                             :style="{
-                                color: accentColor,
+                                color: resultsColors.accent,
                             }"
                         >
                             {{ stat.label }}
@@ -1218,6 +1350,7 @@ function pad2(n: number): string {
                 "
                 data-section="optional-panel"
                 data-pill-section="optional-panel"
+                :style="{ backgroundColor: optionalPanelColors.background }"
                 class="px-[33px] pt-[40px] pb-[80px] lg:px-[59px] lg:pb-[120px]"
             >
                 <div class="mx-auto max-w-[765px] text-center">
@@ -1225,7 +1358,7 @@ function pad2(n: number): string {
                         v-if="caseStudy.optionalPanelTitle"
                         class="font-avenir text-[36px] leading-[44px] tracking-[-1.08px] lg:text-[50px] lg:leading-[60px] lg:tracking-[-1.5px]"
                         :style="{
-                            color: accentColor,
+                            color: optionalPanelColors.accent,
                         }"
                     >
                         {{ caseStudy.optionalPanelTitle }}
@@ -1234,7 +1367,7 @@ function pad2(n: number): string {
                         v-if="caseStudy.optionalPanelBody"
                         class="mt-6 font-avenir text-[18px] leading-[28px] tracking-[-0.54px] lg:text-[22px] lg:leading-[32px] lg:tracking-[-0.66px]"
                         :style="{
-                            color: palette.pageText,
+                            color: optionalPanelColors.text,
                         }"
                     >
                         {{ caseStudy.optionalPanelBody }}
@@ -1247,8 +1380,8 @@ function pad2(n: number): string {
                             href="#contact"
                             class="rounded-[30px] border px-8 py-3 font-avenir text-[18px] tracking-[-0.54px] lg:text-[20px] lg:tracking-[-0.6px]"
                             :style="{
-                                borderColor: accentColor,
-                                color: accentColor,
+                                borderColor: optionalPanelColors.accent,
+                                color: optionalPanelColors.accent,
                             }"
                         >
                             {{ caseStudy.optionalPanelButtonText }}
