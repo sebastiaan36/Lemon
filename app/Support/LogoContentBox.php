@@ -72,7 +72,14 @@ class LogoContentBox
     {
         try {
             $contents = Storage::disk($media->disk)->get($media->path);
-            $image = $contents ? @imagecreatefromstring($contents) : false;
+            $size = $contents ? @getimagesizefromstring($contents) : false;
+
+            // GD runs out of memory on very large files, which cannot be caught.
+            if ($size === false || ! self::fitsInMemory((int) $size[0], (int) $size[1])) {
+                return null;
+            }
+
+            $image = @imagecreatefromstring($contents);
         } catch (\Throwable) {
             return null;
         }
@@ -117,6 +124,34 @@ class LogoContentBox
             'w' => round(($maxX - $minX) / $width, 4),
             'h' => round(($maxY - $minY) / $height, 4),
         ];
+    }
+
+    /**
+     * Whether a decoded image of this size (about 5 bytes per pixel in GD)
+     * fits in the memory PHP has left.
+     */
+    private static function fitsInMemory(int $width, int $height): bool
+    {
+        $limit = self::bytes((string) ini_get('memory_limit'));
+
+        if ($limit <= 0) {
+            return true;
+        }
+
+        return $width * $height * 5 < ($limit - memory_get_usage(true)) * 0.8;
+    }
+
+    private static function bytes(string $value): int
+    {
+        $value = trim($value);
+        $number = (int) $value;
+
+        return match (strtolower(substr($value, -1))) {
+            'g' => $number * 1024 ** 3,
+            'm' => $number * 1024 ** 2,
+            'k' => $number * 1024,
+            default => $number,
+        };
     }
 
     /**
