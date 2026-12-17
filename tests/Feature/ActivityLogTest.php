@@ -3,6 +3,7 @@
 use App\Filament\Resources\ActivityLogs\Pages\ListActivityLogs;
 use App\Models\ActivityLog;
 use App\Models\Blog;
+use App\Models\Media;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
@@ -29,9 +30,27 @@ it('logs the admin, action and timestamp when a record is created', function () 
         ->and($log->user_id)->toBe($this->admin->id)
         ->and($log->user_name)->toBe('Test Beheerder')
         ->and($log->action)->toBe('created')
-        ->and($log->subject_id)->toBe($blog->id)
+        ->and($log->subject_id)->toBe((string) $blog->id)
         ->and($log->subject_label)->toBe('Nieuw blogartikel')
         ->and($log->created_at)->not->toBeNull();
+});
+
+it('stores the full uuid of a media subject', function () {
+    $media = Media::create([
+        'disk' => 'public',
+        'directory' => 'media',
+        'visibility' => 'public',
+        'name' => 'logo',
+        'path' => 'media/logo.png',
+        'type' => 'image/png',
+        'ext' => 'png',
+        'size' => 100,
+        'title' => 'Logo',
+    ]);
+
+    $log = ActivityLog::query()->where('subject_type', Media::class)->latest('id')->first();
+
+    expect($log->subject_id)->toBe($media->getKey());
 });
 
 it('logs old and new values when a record is updated', function () {
