@@ -89,7 +89,13 @@ function toggle(key: (typeof categories)[number]['key']): void {
                     class="mt-3 text-[15px] leading-[1.45] tracking-[-0.01em] text-white/80"
                 >
                     We use cookies to keep this site running smoothly and, with
-                    your permission, to see how it's used and improve it.
+                    your permission, to see how it's used and improve it. Read
+                    more in our
+                    <a
+                        href="/privacy-statement"
+                        class="text-white underline underline-offset-2 hover:text-[#ffc700]"
+                        >privacy statement</a
+                    >.
                 </p>
 
                 <ul v-if="showPreferences" class="mt-5 space-y-3">

@@ -8,6 +8,7 @@ use App\Http\Controllers\Site\CxbyExController;
 use App\Http\Controllers\Site\HomeController;
 use App\Http\Controllers\Site\IndustryController;
 use App\Http\Controllers\Site\JobController;
+use App\Http\Controllers\Site\LegalPageController;
 use App\Http\Controllers\Webhooks\BunnyStreamWebhookController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,6 +24,9 @@ Route::post('/jobs/{job:slug}/view', [JobController::class, 'view'])->middleware
 Route::get('/industries', IndustryController::class)->name('industries');
 Route::get('/industries/{industry:slug}/approach', [IndustryController::class, 'approach'])->name('industries.approach');
 Route::permanentRedirect('/careers', '/jobs');
+
+Route::get('/privacy-statement', [LegalPageController::class, 'privacy'])->name('privacy');
+Route::get('/terms-and-conditions', [LegalPageController::class, 'terms'])->name('terms');
 
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{blog:slug}', [BlogController::class, 'show'])->name('blog.show');

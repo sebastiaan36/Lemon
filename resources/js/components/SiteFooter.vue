@@ -113,7 +113,12 @@ const FOOTER_LOGO_URL =
                     class="flex flex-wrap gap-x-6 gap-y-1 pb-2 font-avenir text-[12px] font-light tracking-[-0.01em] text-black md:text-[14px]"
                 >
                     <span>All rights reserved - 2026 Lemon Scented Tea</span>
-                    <span>Privacy statement</span>
+                    <a href="/privacy-statement" class="hover:opacity-60"
+                        >Privacy statement</a
+                    >
+                    <a href="/terms-and-conditions" class="hover:opacity-60"
+                        >Terms and conditions</a
+                    >
                     <button
                         type="button"
                         class="hover:opacity-60"
