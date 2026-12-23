@@ -338,13 +338,13 @@ onUnmounted(() => {
         >
             <p
                 v-if="bodyCol1"
-                class="font-avenir text-[18px] leading-[28px] tracking-[-0.02em] text-black md:text-[20px] md:leading-[32px] lg:text-[24px]"
+                class="font-avenir text-[18px] leading-[28px] tracking-[-0.02em] whitespace-pre-line text-black md:text-[20px] md:leading-[32px] lg:text-[24px]"
             >
                 {{ bodyCol1 }}
             </p>
             <p
                 v-if="bodyCol2"
-                class="font-avenir text-[18px] leading-[28px] tracking-[-0.02em] text-black md:text-[20px] md:leading-[32px] lg:text-[24px]"
+                class="font-avenir text-[18px] leading-[28px] tracking-[-0.02em] whitespace-pre-line text-black md:text-[20px] md:leading-[32px] lg:text-[24px]"
             >
                 {{ bodyCol2 }}
             </p>
@@ -432,8 +432,8 @@ onUnmounted(() => {
                 <p
                     class="mt-8 max-w-[425px] font-avenir text-[18px] leading-[28px] tracking-[-0.02em] text-black md:mt-[35px] md:text-[20px] md:leading-[32px] lg:text-[24px]"
                 >
-                    We partner with leadership teams to transform brand ambition
-                    into lived behavior turning culture into a competitive
+                    We work with leadership teams to turn brand ambitions into
+                    everyday behaviors, turning their culture into a competitive
                     advantage.
                 </p>
             </div>

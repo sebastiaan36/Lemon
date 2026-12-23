@@ -1,7 +1,9 @@
 <?php
 
 use App\Filament\Resources\AboutPageContents\Pages\ManageAboutPageContents;
+use App\Filament\Resources\ContactPageContents\Pages\ManageContactPageContents;
 use App\Models\AboutPageContent;
+use App\Models\ContactPageContent;
 use App\Models\Media;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -132,4 +134,33 @@ it('passes the formula graph as an image block when one is uploaded', function (
             ->where('dimensionsImage.width', 1200)
             ->where('dimensionsImage.url', fn (string $url) => str_contains($url, 'lemon-method'))
             ->where('dimensionsImageAlt', 'De Lemon Method'));
+});
+
+it('saves the About page when an optional title is cleared', function () {
+    $this->actingAs(User::factory()->create());
+
+    Livewire::test(ManageAboutPageContents::class)
+        ->fillForm(['growth_title_line1' => '', 'growth_title_line2' => '', 'join_team_text' => ''])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    $content = AboutPageContent::getSingleton()->fresh();
+
+    expect($content->growth_title_line1)->toBeNull()
+        ->and($content->join_team_text)->toBeNull();
+
+    $this->get('/about')->assertOk();
+});
+
+it('saves the Contact page when an optional text is cleared', function () {
+    $this->actingAs(User::factory()->create());
+
+    Livewire::test(ManageContactPageContents::class)
+        ->fillForm(['join_intro_text' => '', 'client_logos_label' => ''])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect(ContactPageContent::getSingleton()->fresh()->join_intro_text)->toBeNull();
+
+    $this->get('/contact')->assertOk();
 });

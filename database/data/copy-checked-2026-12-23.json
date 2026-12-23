@@ -1,0 +1,544 @@
+{
+  "_bron": "Copy-doc, tab 'Gecheckt - Copy' (Klaas en Jan), ingeladen 23 dec 2026",
+  "pages": [
+    {
+      "table": "homepage_contents",
+      "column": "services",
+      "path": "1.description",
+      "set": "Create memorable, connected brand experiences that build engagement and loyalty with both customers and employees."
+    },
+    {
+      "table": "homepage_contents",
+      "column": "team_description",
+      "set": "Our reception desk is a tea bar, and occasionally just a bar. We host workshops and always have bar stools reserved for our clients and the talented, inspiring people who make up the Lemon agency community."
+    },
+    {
+      "table": "about_page_contents",
+      "column": "services",
+      "path": "1.description",
+      "set": "Create memorable, connected brand experiences that build engagement and loyalty with both customers and employees."
+    },
+    {
+      "table": "about_page_contents",
+      "column": "approach_body",
+      "find": "From the first campfire tale to the timeless Star Wars saga,",
+      "replace": "From the first campfire tale to Star Wars,"
+    },
+    {
+      "table": "about_page_contents",
+      "column": "international_body",
+      "set": "Lemon Scented Tea is served hot in every time zone. You can find the Lemons in Amsterdam, New York, Atlanta, London, and Munich. And just as the power of storytelling is universal, so are we.\n\nWe work as one team, bringing together talented, like-minded people from around the world. All united by a single purpose: to create Credible Creativity."
+    },
+    {
+      "table": "cxbyex_page_contents",
+      "column": "narrative_text",
+      "find": "Your Brand Narrative can be told with confidence because it reflects your core essence. It helps employees live the brand story not only because they can, but because they want to.",
+      "replace": "Your Brand Narrative reflects who you really are as a brand. It gives employees a story they can believe in and live by. Not only because they have to, but because they want to."
+    },
+    {
+      "table": "cxbyex_page_contents",
+      "column": "body_col1",
+      "set": "Real, lasting growth happens when your employees live your brand every day, at every touchpoint. When employee experience (EX) fuels customer experience (CX)."
+    },
+    {
+      "table": "cxbyex_page_contents",
+      "column": "body_col2",
+      "set": "That’s when customers keep coming back, employees stay and your reputation grows.\n\nWe help service-driven brands in aviation, hospitality, finance, healthcare, and retail grow their business from the inside out."
+    },
+    {
+      "table": "cxbyex_page_contents",
+      "column": "steps",
+      "path": "1.body",
+      "set": "We turn abstract values into clear, everyday actions your teams can understand, embrace, and deliver."
+    },
+    {
+      "table": "cxbyex_page_contents",
+      "column": "steps",
+      "path": "2.body",
+      "set": "Creative internal campaigns, rituals, and storytelling that get your people behind the brand."
+    },
+    {
+      "table": "cxbyex_page_contents",
+      "column": "steps",
+      "path": "3.body",
+      "set": "We identify and improve the high-impact moments where human interaction makes the biggest difference."
+    },
+    {
+      "table": "contact_page_contents",
+      "column": "intro_text",
+      "set": "We work with leadership teams to turn brand ambitions into everyday behaviors, turning their culture into a competitive advantage."
+    },
+    {
+      "table": "industries",
+      "where": {
+        "slug": "aviation"
+      },
+      "column": "approach_items",
+      "path": "0.body",
+      "find": "We craft brand narratives",
+      "replace": "We build brand narratives"
+    },
+    {
+      "table": "industries",
+      "where": {
+        "slug": "financial-services"
+      },
+      "column": "belief_body",
+      "set": "Technology may streamline finance. But it’s people who build relationships and earn trust. In the way a team member listens to a customer. In the confidence they give someone to make the right decision."
+    },
+    {
+      "table": "industries",
+      "where": {
+        "slug": "financial-services"
+      },
+      "column": "cta_text",
+      "find": "We turn stories into behavior,",
+      "replace": "We turn stories into behaviors,"
+    },
+    {
+      "table": "industries",
+      "where": {
+        "slug": "hospitality"
+      },
+      "column": "why_lead",
+      "set": "It’s the human moments that make hospitality memorable."
+    },
+    {
+      "table": "industries",
+      "where": {
+        "slug": "lifestyle"
+      },
+      "column": "why_lead",
+      "set": "What people wear, use, and surround themselves with says something about who they are."
+    },
+    {
+      "table": "industries",
+      "where": {
+        "slug": "lifestyle"
+      },
+      "column": "why_body",
+      "find": "It’s not just about if people wear, use, or see your brand. It’s about how your brand makes them feel. Lemon Scented Tea helps",
+      "replace": "The strongest lifestyle brands understand that it’s not just about if people wear, use, or see your brand. It’s about how your brand makes them feel.\n\nLemon Scented Tea helps"
+    },
+    {
+      "table": "industries",
+      "where": {
+        "slug": "lifestyle"
+      },
+      "column": "belief_body",
+      "find": "they’re not just wearing or using it, they’re declaring who they are and championing who you are.",
+      "replace": "they’re not just buying a product. They’re choosing something that reflects who they are and what they stand for."
+    }
+  ],
+  "cases": {
+    "C01": {
+      "slug": "cortina-original-as-you",
+      "overview": {
+        "title": "Can't get more original than you",
+        "body": "Cortina doesn’t follow the crowd. In a world where bikes blend in more and more, Cortina bikes stand out in color, character and personality. A bike brand for people who do things their own way. And look good doing it, too."
+      },
+      "aanpak": {
+        "title": "Celebrate those who ride different",
+        "body": "Most people wouldn't want to dress exactly like everyone else. So why ride a bike that looks like everyone else's? We found our enemy in the sea of sameness. As bikes started looking more and more alike, Cortina had something worth holding on to: its originality. We brought it to life in three simple words: Original as You."
+      },
+      "campagne": {
+        "title": "Not everyone is built for the bike lane",
+        "body": "Through a series of films, we celebrated individuals in their uniqueness. From surfers to double-denim enthusiasts to unconventional dancers. Different people, same sentiment: life gets a lot more interesting when you follow your own path."
+      },
+      "verhaal": {
+        "title": "Big growth in Cortina love",
+        "body": "Refuse to follow the crowd and you attract one of your own. Original as You helped bring Cortina's brand preference to its highest point in ten years. And it wasn't just more love for the brand. Awareness and market share grew too."
+      },
+      "old_titles": {
+        "overview": "Can't get more original than you.",
+        "aanpak": "Celebrate those who choose their own path.",
+        "campagne": "Not everyone is built for the bike lane.",
+        "verhaal": "Big growth in Cortina love."
+      }
+    },
+    "C02": {
+      "slug": "sunny-cars",
+      "overview": {
+        "title": "Holidays that actually feel like holidays",
+        "body": "With Sunny Cars, holiday car rental is taken care of upfront. From insurance to coverage and support. That’s the type of worry free guarantee that keeps you from drowning in paperwork, and gives you all the time to enjoy your holiday."
+      },
+      "aanpak": {
+        "title": "Small heroes with big holiday worries",
+        "body": "Meet Sunny & Car. We created a lovable and talkative duo with a front-row seat to holiday trouble. Together, they show just how much easier vacations can get when you've booked with Sunny Cars."
+      },
+      "campagne": {
+        "title": "Shifting into holiday mode",
+        "body": "Renting a car doesn’t have to be the stressful start of your holiday. When there's no fine print to worry about, no unexpected costs and no insurance dilemmas, there's only one thing left to do: casually shift into holiday mode. The central idea behind our second campaign with Sunny & Car."
+      },
+      "verhaal": {
+        "title": "Uno. Dos. No stress.",
+        "body": "Even when something goes wrong on holiday, it's no excuse to stop enjoying your time. In our next campaign, Sunny & Car showed how a quick call to Sunny Cars can get you back on the road in no time. We took the carefree mindset across Europe through online video, radio, out-of-home, podcasts, display and branded content."
+      },
+      "old_titles": {
+        "overview": "Holidays that actually feel like holidays.",
+        "aanpak": "Two dashboard heroes tell the story.",
+        "campagne": "Shifting into holiday mode.",
+        "verhaal": "Uno. Dos. No stress."
+      }
+    },
+    "C03": {
+      "slug": "lynx-real-traders-know",
+      "overview": {
+        "title": "The world of trading never stops changing",
+        "body": "LYNX is the online broker for investors who know having all the information is no longer an edge. Knowing what to do with it is. LYNX is for traders who know that trading takes discipline, patience and the ability to see beyond what's immediately in front of them."
+      },
+      "aanpak": {
+        "title": "Not your average e-broker for the not so average trader",
+        "body": "News, charts, headlines, volatility. Where most people see noise, experienced traders see opportunity. We built a brand positioning around this difference, celebrating the expertise of real traders and the tools LYNX gives them to turn their understanding into better results."
+      },
+      "campagne": {
+        "title": "Eye to eye with traders",
+        "body": "We launched the campaign in the places traders turn to for their daily insights, including FD, IEX, Quote and BNR Radio. Alongside CTV, cinema, out-of-home, social and YouTube, we reached both experienced traders and emerging investors."
+      },
+      "verhaal": {
+        "title": "Real traders know",
+        "body": "In a category that keeps telling people how easy trading is, LYNX does the opposite.\nReal Traders Know makes expertise something to aspire to, creating a brand traders want to be associated with. The campaign had a fantastic impact on the brand while share of voice was relatively small compared to competitors."
+      },
+      "old_titles": {
+        "overview": "The world of trading never stops changing.",
+        "aanpak": "Not your average e-broker for the not so average trader.",
+        "campagne": "LYNX goes where traders go.",
+        "verhaal": null
+      }
+    },
+    "C04": {
+      "slug": "the-dalmore-masterpieces",
+      "overview": {
+        "title": "An analog photo series developed with The Dalmore Luminary No.3 Whisky",
+        "body": "The Dalmore Luminary No.3 is a limited-edition single malt defined by craftsmanship and creativity. To mark its launch, we set out to create something that reflected those qualities. Not just a campaign about craftsmanship, but a piece of craftsmanship in its own right."
+      },
+      "aanpak": {
+        "title": "Made with love by humans",
+        "body": "In a world surrounded by AI visuals, it becomes harder and harder to distinguish real from fake. And so the desire for genuine human craftsmanship grows. We chose to celebrate the craft behind The Dalmore Luminary No.3 by working completely analog in our photography. From start to finish."
+      },
+      "campagne": {
+        "title": "The Echoes of Flow",
+        "body": "Inspired by the Scottish landscape and architecture behind Luminary No.3, we explored the concept of flow. Together with photographer Maarten Groen, we captured moments in Scotland and the Netherlands that echoed each other in shape, movement and composition. We then submerged the film rolls in Luminary No.3 itself. The chemical reaction left a different signature on every photograph, creating a series of images that could never be replicated exactly."
+      },
+      "verhaal": {
+        "title": "Developed taste",
+        "body": "The resulting photo series was exhibited at the sold-out launch event of Luminary No.3. Giving guests the opportunity to experience The Dalmore through more than just its taste. Every photograph carried a unique visual imprint of the whisky."
+      },
+      "old_titles": {
+        "overview": "An analog photo series developed with The Dalmore Luminary No.3 Whisky.",
+        "aanpak": "Made by humans. Not machines.",
+        "campagne": "The Echoes of Flow.",
+        "verhaal": "A single malt with a signature effect."
+      }
+    },
+    "C05": {
+      "slug": "delta-air-lines",
+      "overview": {
+        "title": "40,000 new faces of Delta",
+        "body": "As travel took off again after the pandemic, Delta Air Lines welcomed 40,000 new employees in just three years. With the ambition of becoming one of the world's leading premium airlines, the challenge was to turn every single employee into a brand ambassador capable of setting a new standard for customer experience."
+      },
+      "aanpak": {
+        "title": "Giving brand beliefs wings",
+        "body": "A premium experience is as much about the people delivering it as the service itself. Starting with Delta's brand mission, \"No one better connects the world,\" we worked with its CXD team to bring three core Brand Beliefs to life: Welcoming, Elevated and Caring. We translated these beliefs into clear brand behaviors throughout the customer journey. Giving employees something to act on, rather than just something to remember."
+      },
+      "campagne": {
+        "title": "More than a Red Coat",
+        "body": "As Delta set its sights on becoming one of the world's leading premium airlines post covid, its iconic Red Coats needed to become more than problem solvers. Under the mantra We've got you, we developed a new role and engagement program, turning obligatory training modules into the respected Star Academy. A three-year learning program where Red Coats could earn their stars."
+      },
+      "verhaal": {
+        "title": "Getting everyone on board",
+        "body": "As employee engagement among the Red Coats grew, we extended our approach across Delta's divisions. From airport customer service to inflight service and reservations. We also developed the North Star, strategy, and experience concept for the multi-billion-dollar transformation of Delta's biggest hub in Atlanta."
+      },
+      "old_titles": {
+        "overview": "40,000 new faces of Delta.",
+        "aanpak": "Company wide change",
+        "campagne": "More than a redcoat",
+        "verhaal": null
+      }
+    },
+    "C06": {
+      "slug": "qurrent",
+      "overview": {
+        "title": "Dynamic energy shouldn’t have to be a hobby",
+        "body": "Everyone likes the idea of saving money on energy. Not everyone likes the idea of planning their life around it. Greenchoice is bringing Qurrent back as a standalone energy brand for people who want to enjoy the financial benefits of dynamic energy without the hassle of managing it themselves."
+      },
+      "aanpak": {
+        "title": "Who has the energy for that?",
+        "body": "Most dynamic energy brands cater to energy obsessives. People who genuinely enjoy keeping track of electricity prices and planning their energy usage accordingly. But there's a much larger audience that wants the same financial benefits without putting in the hours. We positioned Qurrent as the brand for people who have better things to do and built a brand platform around this choice: Dynamisch hoeft geen ding te zijn."
+      },
+      "campagne": {
+        "title": "I’ve got a guy for that",
+        "body": "From running a leaf blower at night to checking electricity prices around the clock, three campaign films show the ridiculous lengths people go to save on energy. The Qurrent customers' response? \"I've got a guy for that.\" Introducing Quin, the digital assistant in the Qurrent app who helps you make the most of dynamic energy. The films ran across online video, social and CTV."
+      },
+      "verhaal": {
+        "title": "Rebuilding a brand to current times",
+        "body": "The first campaign puts Qurrent back on the radar and shows people you don’t have to manage dynamic energy all by yourself. As curiosity grows, we show people how Quin helps them get the most out of changing prices. Finally, we give people practical reasons to make the switch, with a closer look at what Qurrent offers and costs."
+      },
+      "old_titles": {
+        "overview": "Dynamic energy is not a hobby.",
+        "aanpak": "No more hassle.",
+        "campagne": "I’ve got a guy for that.",
+        "verhaal": "Rebuilding a brand"
+      }
+    },
+    "C07": {
+      "slug": "hcob-clarity-is-capital",
+      "overview": {
+        "title": "Back to business. But not as usual.",
+        "body": "Following its acquisition by private equity in 2019 and four years of transformation, Hamburg Commercial Bank was ready to turn its attention to growth. We were tasked with refreshing its brand identity, sharpening its propositions and customer experience, and creating a growth campaign to attract new clients and talent."
+      },
+      "aanpak": {
+        "title": "Clarity is capital",
+        "body": "Hamburg is a city that values straight talk and getting things done. So is its bank. Where traditional banking often comes with lengthy processes, complex language, and vague promises, HCOB has a refreshingly straightforward mentality. No more smoke and mirrors in banking. We made that distinctly Hamburg mindset the foundation of HCOB's new positioning. Making clarity not just a way of communicating, but a reason to do business with the bank: Clarity is capital."
+      },
+      "campagne": {
+        "title": "Moments of clarity",
+        "body": "We refreshed HCOB's brand identity to reflect its commitment to bringing clarity to clients. Through its colors, photography and typography, we deliberately gave HCOB the confidence of an established bank. We brought that same promise to life in a growth campaign capturing banking professionals in their moment of clarity. The campaign launched across three European financial centers: London, Frankfurt and Hamburg."
+      },
+      "verhaal": {
+        "title": "Bringing the bank on board",
+        "body": "Clarity couldn't just be something the bank promised. It had to be experienced by people working at, and doing business with HCOB. An internal engagement program and a redesign of the Hamburg headquarters brought employees on board with the bank's new direction."
+      },
+      "old_titles": {
+        "overview": "Re-entering the market",
+        "aanpak": "Clarity is capital.",
+        "campagne": "Moments of clarity.",
+        "verhaal": "Bringing the bank on board"
+      }
+    },
+    "C08": {
+      "slug": "visit-twente",
+      "overview": {
+        "title": "Promoting the outdoors when everyone was stuck inside",
+        "body": "Visit Twente promotes one of the Netherlands' most beautiful outdoor destinations. But when lockdown forced everyone indoors, visiting was suddenly off the table. The challenge was to keep Twente top of mind as a holiday destination, even when people couldn't leave their own homes."
+      },
+      "aanpak": {
+        "title": "Introducing Liesje22",
+        "body": "While everyone was stuck inside, the cows in Twente were heading out to pasture for the first time that spring. That contrast sparked an idea. If people couldn't come to Twente, we'd bring Twente to them. And who better to promote the great outdoors than someone who's happiest in a field? We created Liesje22, the world's first cowfluencer, to become the face of Twente."
+      },
+      "campagne": {
+        "title": "Follow the cow. Find Twente",
+        "body": "For four weeks, we handed Visit Twente's Instagram account over to Liesje22. She took her followers along as she explored the region, showing off its most beautiful spots from a rather unconventional perspective. With a cheeky tone of voice and quick-witted replies, we turned a tourism campaign into an ongoing conversation between a cow and an increasingly large community of fans."
+      },
+      "verhaal": {
+        "title": "From the social feed to national fame",
+        "body": "Liesje quickly became the talk of the town and far beyond. She attracted a growing following, generated national publicity and even became an award-winning cow. But most importantly, when people could finally go on holiday again, Twente was almost fully booked."
+      },
+      "old_titles": {
+        "overview": "Promoting the outdoors when everyone was stuck inside",
+        "aanpak": "Introducing Liesje22",
+        "campagne": "Twente from a cow’s perspective",
+        "verhaal": "From the feed to national fame"
+      }
+    },
+    "C10": {
+      "slug": "ouwehands-dierenpark",
+      "overview": {
+        "title": "Nature is calling",
+        "body": "Ouwehands Dierenpark is among the most well known zoos in The Netherlands. With that fame comes the responsibility to educate about the importance of the natural world. Ouwehand inspires and educates people while contributing to the conservation of endangered species worldwide. Our challenge was to build a brand that reflects both sides of Ouwehands Dierenpark."
+      },
+      "aanpak": {
+        "title": "Shaking it up from A to Zoo",
+        "body": "We found our adversary in the outdated perception of a zoo as simply a place to look at animals. Ouwehands Dierenpark has a bigger role to play.\n\nWe developed a brand positioning that brings the excitement of discovering nature and the responsibility of protecting it together. Nature is calling works both ways. It's the irresistible call of the animal kingdom and Mother Earth's call to do something about its future."
+      },
+      "campagne": {
+        "title": "Answer the call",
+        "body": "What do you do when Mother nature calls? We invited people to answer the call and rediscover their amazement with the animal kingdom. As not to disturb any animals in the process, we doubled down on Ouwehand’s role as conservation specialist and created the campaign by 3D modeling every animal. Nature is calling positioned Ouwehands Dierenpark as the place to reconnect with adventure. By celebrating everything that makes nature so extraordinary, we remind people why it's worth protecting in the first place."
+      },
+      "verhaal": {
+        "title": "Changing the definition of a zoo",
+        "body": "Since the repositioning four years ago, Ouwehands Dierenpark has seen three record-breaking summers in a row. The brand's renewed sense of purpose has gone hand in hand with growing brand awareness and visitor numbers. Showing that a more purposeful zoo can also be a more popular one."
+      },
+      "results_heading": "Nature called. Everyone answered.",
+      "old_titles": {
+        "overview": "With great animals comes great responsibility.",
+        "aanpak": "Nature has to shout to be heard.",
+        "campagne": "See yourself in a chimpanzee.",
+        "verhaal": "Three record-breaking summers"
+      }
+    },
+    "C15": {
+      "slug": "nuon-vattenfall-ome-jan",
+      "overview": {
+        "title": "Big player. Personal service",
+        "body": "As more people started switching energy providers, Nuon/Vattenfall shifted its focus from winning new customers to keeping the ones they already have. Our challenge was to turn one of the largest energy providers in the Netherlands into a brand that makes its millions of customers feel valued."
+      },
+      "aanpak": {
+        "title": "More than a customer",
+        "body": "Nobody wants to feel like a number. We found our adversary in the impersonal way energy providers deal with their customers. We developed Listening Gives Energy. And proved it by introducing three new services based on what customers actually wanted: an energy scan, flexible payment dates, and Nuon Blijven Loont, an increasing discount of up to 25% for customers who stayed. Rather than simply offering a discount, we made it a way of saying thank you."
+      },
+      "campagne": {
+        "title": "The energy behind the game",
+        "body": "In the fifth campaign within the brand positioning ‘Listening Gives Energy’, we further built on the theme of appreciation. To show people the value of appreciation, we followed the story of Ome Jan.\n\nAs a volunteer at his soccer club, Ome Jan does an incredible amount of work for an incredible amount of time. That’s why we put him in the spotlight. Ome Jan symbolises the deep sentiment of being seen and being valued. A short and small snippet that carried a big impact."
+      },
+      "verhaal": {
+        "title": "A little appreciation goes a long way",
+        "body": "While other energy providers were busy winning new customers, Nuon gave its existing ones more reasons to stay. And it paid off. Nuon achieved its largest market share in years, became a more attractive choice, and saw fewer customers leave than any of its competitors."
+      },
+      "results_heading": "Good energy is contagious",
+      "old_titles": {
+        "overview": "Listening gives energy.",
+        "aanpak": "No customer wants to feel like a number.",
+        "campagne": "Who do you truly value? And how often do you show it?",
+        "verhaal": "One of the most effective campaigns in energy land"
+      }
+    },
+    "C28": {
+      "slug": "nuon-vattenfall-sweden-journey",
+      "overview": {
+        "title": "New name. Same good energy",
+        "body": "In 2015 Nuon was a familiar face in the energy market. When Swedish energy giant Vattenfall acquired it, few Dutch consumers knew the name. But four years later, Nuon was set to disappear and make way for Vattenfall. So how do you say goodbye to a brand without its customers saying goodbye to you?"
+      },
+      "aanpak": {
+        "title": "Change the name, but keep the relationship",
+        "body": "After years of putting customers first, Nuon was a brand people felt comfortable with. Suddenly, its customers were being asked to put their trust in an unknown multinational. We found our adversary in the fear of the unfamiliar. Rather than starting from scratch, our strategy was to bring the best of both brands together. Pairing Nuon's personal approach with Vattenfall's expertise in energy generation and its ambitions for a more sustainable future."
+      },
+      "campagne": {
+        "title": "Taking the scenic route to Sweden",
+        "body": "Getting to know someone new is a little easier when you're introduced by someone you already know. So rather than introducing Vattenfall through a cold corporate announcement, we took people on a road trip. In our campaign film, a mother and daughter set off on a journey to Sweden. The warmth of their story was unmistakably Nuon. But the destination was unmistakably Vattenfall."
+      },
+      "verhaal": {
+        "title": "A change of tune",
+        "body": "Over the course of a year, we took Dutch audiences on that same journey several times. And within six months, Vattenfall had become a much more familiar name. But there was something else people couldn't get out of their heads: the soundtrack, which became a hit in its own right."
+      },
+      "results_heading": "Pretty good for a Swede",
+      "old_titles": {
+        "overview": "A full brand transfer, without losing a customer.",
+        "aanpak": "Nuon warmth, Vattenfall strength.",
+        "campagne": "A road trip to Sweden",
+        "verhaal": "A hit, on screen and off"
+      }
+    },
+    "C27": {
+      "slug": "cortina-bro",
+      "overview": {
+        "title": "Loved, but not yet bought",
+        "body": "The summer before starting high school is a big one. New school, new friends, new bike. And for many Dutch kids, the bike to get is a Cortina U4. Since they'll ride the same ride for most of their school years, we needed to make sure Cortina was the bike they thought of when their parents took them shopping for the new year."
+      },
+      "aanpak": {
+        "title": "Just say bro",
+        "body": "Starting secondary school means becoming more independent and making your own choices. There's just one little problem: bikes are expensive, and parents usually get a say.\n\nWe found our adversary in all the bike advertising that speaks to parents rather than the people actually riding the bikes. Without the budgets of a big bike brand, we chose to speak directly to teenagers. And we did so in their own language, even if their parents didn't get it. Bruh…"
+      },
+      "campagne": {
+        "title": "BRO…",
+        "body": "No clever slogans or complicated sales messages. Just three giant letters built out of Cortina bike crates. We placed unmissable BRO sculptures on school grounds and near bike stores, giving teenagers something unexpected to spot.\n\nOn TikTok, we created organic content from the teenagers' perspective rather than the brand's. We also partnered with creators from a popular TV series among our audience, giving BRO a familiar face, and baiting engagement from fans."
+      },
+      "old_titles": {
+        "overview": "Back to school with the U4.",
+        "aanpak": "An incentive that hits the right chord.",
+        "campagne": null,
+        "verhaal": null
+      }
+    },
+    "C13": {
+      "slug": "veloretti-an-amsterdam-bicycle-story",
+      "overview": {
+        "title": "An Amsterdam bicycle story",
+        "body": "When Veloretti came to us, they had just made a name for themselves in Amsterdam. Our challenge was to introduce Veloretti to the rest of the Netherlands and major European cities, while building on its Amsterdam roots and proving there was more to these bikes than good looks."
+      },
+      "aanpak": {
+        "title": "Two birds. One bike",
+        "body": "In many cities, cycling isn't the obvious choice. But for the Dutch, it's hard to imagine getting around without a bike. We found our adversary in people's old transport habits. Why sit in traffic or be squeezed against a tram window when getting around by bike feels so much better? To make city cycling more appealing abroad and prove Veloretti's sturdiness at home, we turned to the only city that could do both: Amsterdam."
+      },
+      "campagne": {
+        "title": "An Amsterdam bicycle story",
+        "body": "We made Amsterdam the ultimate testing ground for Veloretti, with perhaps the toughest test riders you could ask for: Amsterdammers. Our campaign film became an ode to the city's cycling culture, celebrating everything from riding in the pouring rain to cycling late at night and battling other forms of transport.\n\nOne story, one voice-over, and a collection of beautiful Amsterdam cycling moments that formed the basis of our online and social campaigns."
+      },
+      "verhaal": {
+        "title": "No city tough enough",
+        "body": "The campaign was part of a bigger transformation for Veloretti, including a new brand positioning, visual identity, and store redesign. What started with celebrating Amsterdam's love for cycling helped Veloretti grow across Europe, picking up three Lovie Awards, a Cannes Lions shortlist, and a Webby Awards nomination along the way."
+      },
+      "results_heading": "Going Dutch all across Europe",
+      "old_titles": {
+        "overview": "Known in Amsterdam, unknown in Europe.",
+        "aanpak": "Trivia for Dutchies: not everyone uses a bicycle everywhere.",
+        "campagne": "The ultimate testing ground",
+        "verhaal": "Taking the market by storm"
+      }
+    },
+    "C09": {
+      "slug": "goat-global-warming-socks",
+      "overview": {
+        "title": "Using fashion as a power to do good",
+        "body": "GOAT Organic Apparel is a sustainable streetwear brand on a mission to change the fashion industry for the better. But making a big statement as a small fashion brand isn't easy. Our challenge was to build awareness for GOAT and its mission without the media budgets of its competitors."
+      },
+      "aanpak": {
+        "title": "The good choice is the GOAT",
+        "body": "The environmental impact of the fashion industry is no secret. But whenever we need something new, convenience often wins over conscience. It’s too easy to make a bad choice. We developed a series of product innovations designed to challenge those choices and generate their own publicity. Starting by making the consequences of global warming feel a little more uncomfortable."
+      },
+      "campagne": {
+        "title": "Global Warming Sucks. Uh, Socks",
+        "body": "Introducing Global Warming Socks. A pair of socks that came soaking wet, packaged in a jar of seawater. A little preview of what we might wear in 2050 if we keep buying poorly produced clothing and the sea levels keep rising. Together with our friends at Freshmen, we created a campaign film depicting the wet sock apocalypse, shot on analog film. The socks themselves were sold through GOAT's webshop and in stores."
+      },
+      "verhaal": {
+        "title": "Wet socks making waves",
+        "body": "Rather than buying our way into people's feeds, we gave fashion and lifestyle editors a story worth covering. A global PR campaign got the Global Warming Socks featured across leading fashion and lifestyle publications. And for a product designed to make people think twice about their consumption, it sold surprisingly well."
+      },
+      "old_titles": {
+        "overview": "Using fashion as a power to do good.",
+        "aanpak": "The right piece of clothing can feel uncomfortable.",
+        "campagne": "Global Warming Sucks. Uh, Socks.",
+        "verhaal": "Socks going global"
+      }
+    }
+  },
+  "jobs": [
+    {
+      "slug": "strateeg",
+      "title": "Strategist",
+      "job_title": "Lemon is growing. And we’re looking for a strategist",
+      "short_description": "We are Lemon. And we believe in Credible Creativity. We help brands discover who they really are and turn that into a credible, creative, and consistent brand story that resonates with people.\n\nBrands that say what they do and do what they say make an impact, from customer to employee. We bring their stories to life through brand strategy, PR, brand campaigns, social, and everything in between. We do this for brands like Qurrent, LYNX, Sunny Cars, Cortina, Insify, Ouwehands Dierenpark, and Delta Airlines. We’re a close-knit group of people with big ambitions. Care to grow with us?",
+      "tags": [
+        "Full-time",
+        "Amsterdam"
+      ],
+      "body": "<p><strong>We’re looking for you</strong></p><p>A strategist with a passion for making complicated boring things simple and compelling. Someone who loves to build brands, and make people experience them.</p><p>Someone who rolls up their sleeves. At Lemon, you’ll work where data meets intuition and strategy meets creativity. You love digging deeper. Into brands, markets, and people. And you come back with an insight sharp enough to spark a debate and get the creatives going. Let’s go Credible Creativity.</p><p><strong>Sounds like you?</strong></p><ul><li><p>4 to 6 years of experience at an advertising agency.</p></li><li><p>A strong analytical mind and an eye for good creativity.</p></li><li><p>A love for advertising.</p></li><li><p>Fluency in Dutch and English.</p></li><li><p>No nine-to-five mentality.</p></li></ul><p><strong>What we offer</strong></p><p>At Lemon, good ideas and new initiatives are always welcome. You’ll be part of an open, energetic team, working with forward-thinking brands, taking initiative, and seeing the results of your work firsthand. All from our office on the Korte Prinsengracht, in the heart of Amsterdam.</p><p>We invest in your growth through the Lemon Growth Program, with coaching from experienced strategists. We also make time for well-being and fun, with regular workouts, team outings, and drinks at the Lemon bar.</p><p>Sound like a match? Drop us a line at <a href=\"mailto:info@lemonscentedtea.com\">info@lemonscentedtea.com</a>.</p>"
+    },
+    {
+      "slug": "account-manager",
+      "title": "Account Manager",
+      "job_title": "Lemon is growing. And we’re looking for an account manager",
+      "short_description": "We are Lemon. And we believe in Credible Creativity. We help brands discover who they really are and turn that into a credible, creative, and consistent brand story that resonates with people.\n\nBrands that say what they do and do what they say make an impact, from customer to employee. We bring their stories to life through brand strategy, PR, brand campaigns, social, and everything in between. We do this for brands like Qurrent, LYNX, Sunny Cars, Cortina, Insify, Ouwehands Dierenpark, and Delta Airlines. We’re a close-knit group of people with big ambitions. Care to grow with us?",
+      "tags": [
+        "Full-time",
+        "Amsterdam"
+      ],
+      "body": "<p><strong>We are looking for you</strong></p><p>An experienced account manager that gets things done. Do you work best in a fast-moving environment, enjoy working on all kinds of projects for forward-thinking brands, and have no problem doing all that in English? We'd love to meet you.</p><p>You’ll be the number one contact for Lemon’s existing clients. Together with the team, you'll be a trusted partner who understands what clients need, asks the right questions, and communicates their ambitions clearly to our strategy and creative teams. Always with an eye on making the work better, and helping their brand grow.</p><p><strong>Sounds like you?</strong></p><ul><li><p>At least 3–4 years of agency-side account management experience (required).</p></li><li><p>A passion for brands, advertising, and creativity.</p></li><li><p>A desire to make a difference with the work you do.</p></li><li><p>A hands-on mentality to get things done.</p></li><li><p>A curious, commercially minded, and positive outlook.</p></li></ul><p><strong>What we offer</strong></p><p>At Lemon, good ideas and new initiatives are always welcome. You’ll be part of an open, energetic team, working with forward-thinking brands, taking initiative, and seeing the results of your work firsthand. All from our office on the Korte Prinsengracht, in the heart of Amsterdam.</p><p>We invest in your growth through the Lemon Growth Program, with training and coaching. We also make time for well-being and fun, with regular workouts, team outings, and drinks at the Lemon bar.</p><p>Ready to grow? Send your résumé and cover letter to <a href=\"mailto:info@lemonscentedtea.com\">info@lemonscentedtea.com</a>.</p>"
+    },
+    {
+      "slug": "account-stagaire",
+      "title": "Account Intern",
+      "job_title": "Lemon is growing. And we’re looking for an account intern",
+      "short_description": "Are you social, organized, and someone people love working with? As an Account Intern, you’ll support our account team in everything from building client relationships to making sure our clients have the best possible experience. You’ll help keep projects on track, get involved in research, put together presentations, and join client meetings. You’ll also get the chance to work closely with every department at Lemon, helping out with productions, new business, and Lemon events.",
+      "tags": [
+        "Full-time",
+        "Amsterdam",
+        "€300–€500"
+      ],
+      "body": "<p><strong>About Lemon:</strong></p><p>We’re a creative agency based on the Korte Prinsengracht in the heart of Amsterdam. A team of driven, enthusiastic, and creative Lemons. We’re open-minded, determined, and always up for celebrating a success. At Lemon, you’re part of the team from day one. You’ll take responsibility for your own projects and work on real campaigns for real clients.</p><p><strong>Sounds like you?</strong></p><ul><li><p>You're a third- or fourth-year university or HBO student in media and/or communications.</p></li><li><p>You’re fluent in both Dutch and English.</p></li><li><p>You communicate well, think strategically, enjoy working with people, and love learning new things.</p></li><li><p>You enjoy organizing projects, coordinating people, and keeping track of everything.</p></li><li><p>You’re actively interested in brands and advertising.</p></li><li><p>You’re available for at least 4 months from September (earlier or later by agreement).</p></li><li><p>You’re available for a full-time, hands-on internship of 40 hours (5 days a week). By agreement, the internship can be combined with a graduation project.</p></li></ul><p><strong>What we offer</strong></p><ul><li><p>An open culture with a real ‘Let's Go’ mentality.</p></li><li><p>A creative workplace in a modern, inspiring office on the Korte Prinsengracht.</p></li><li><p>An office drinks bar that gets put to good use.</p></li><li><p>Lemon Fit: a weekly workout on company time.</p></li><li><p>Start date: February (at least 4 months, 5 days a week, flexible by agreement).</p></li></ul><p><strong>We love our team</strong></p><ul><li><p>After-work drinks, healthy shots, summer boat trips through the canals, and Lemoffs (office closed, Lemons out finding inspiration). It’s all part of the deal.</p></li><li><p>We don’t do big egos or unnecessarily complicated processes.</p></li><li><p>We love people who take initiative, make their own work and the work of others better, keep a cool head, and have a healthy sense of humor.</p></li></ul><p>Sounds good? Send your résumé and a short cover letter to <a href=\"mailto:info@lemonscentedtea.com\">info@lemonscentedtea.com</a> and grow with us.</p><p>*To make sure your internship is a success, we ask that you only apply if you meet the requirements.</p>"
+    },
+    {
+      "slug": "social-new-business-events-stagiaire",
+      "title": "Social, New Business & Events Intern",
+      "job_title": "Lemon is growing. And we’re looking for a Social, New Business & Events Intern",
+      "short_description": "Looking for an internship where you get to make things happen instead of watching from the sidelines? At Lemon, you’ll dive straight into the world of brands, stories, people, and creativity.",
+      "tags": [
+        "Full-time",
+        "Amsterdam",
+        "€300–€500"
+      ],
+      "body": "<p><strong>About Lemon:</strong></p><p>We’re a creative agency based on the Korte Prinsengracht in the heart of Amsterdam. A team of driven, enthusiastic, and creative Lemons. We’re open-minded, determined, and always up for celebrating a success. At Lemon, you’re part of the team from day one. You’ll take responsibility for your own projects and work on real campaigns for real clients.</p><p><strong>What you’ll do</strong></p><p>You’ll work across new business, social, and events, where creativity, commerce, and communication come together.</p><p><strong>Social</strong></p><ul><li><p>Develop social media strategies alongside the Lemon social team.</p></li><li><p>Help write press releases, social posts, and blogs.</p></li><li><p>Come up with and create social content for our clients.</p></li><li><p>Help build Lemon’s visibility and reputation.</p></li></ul><p><strong>New Business</strong></p><ul><li><p>Research brands and markets.</p></li><li><p>Help out with pitches and client presentations.</p></li><li><p>Contribute ideas for online campaigns and social activations.</p></li></ul><p><strong>Event</strong></p><ul><li><p>Organize events and get-togethers, from guest lists to guest speakers.</p></li><li><p>Create social content around these events.</p></li></ul><p><strong>Sounds like you?</strong></p><ul><li><p>You're a university or HBO student in business, communications, or marketing.</p></li><li><p>You get excited about people, brands, and stories.</p></li><li><p>You’re fluent in both Dutch and English.</p></li><li><p>You’re organized, proactive, and like getting things done.</p></li><li><p>You’re curious and not afraid to dive into the deep end.</p></li></ul><p><strong>What we offer</strong></p><ul><li><p>An open culture with a real ‘Let's Go’ mentality.</p></li><li><p>A creative workplace in a modern, inspiring office on the Korte Prinsengracht.</p></li><li><p>An office drinks bar that gets put to good use.</p></li><li><p>Lemon Fit: a weekly workout on company time.</p></li><li><p>Start date: February (at least 4 months, 5 days a week, flexible by agreement).</p></li></ul><p><strong>We love our team</strong></p><ul><li><p>After-work drinks, healthy shots, summer boat trips through the canals, and Lemoffs (office closed, Lemons out finding inspiration). It’s all part of the deal.</p></li><li><p>We don’t do big egos or unnecessarily complicated processes.</p></li><li><p>We love people who take initiative, make their own work and the work of others better, keep a cool head, and have a healthy sense of humor.</p></li></ul><p>Sounds good? Send your résumé and a short cover letter to <a href=\"mailto:info@lemonscentedtea.com\">info@lemonscentedtea.com</a> and grow with us.</p><p>*To make sure your internship is a success, we ask that you only apply if you meet the requirements.</p>"
+    },
+    {
+      "slug": "creatief-team",
+      "title": "Creative Team",
+      "job_title": "Lemon is growing. And we’re looking for a Creative Team.",
+      "short_description": "",
+      "tags": [
+        "Full-time",
+        "Amsterdam"
+      ],
+      "body": "<p><strong>About Lemon</strong></p><p>We are Lemon. And we believe in Credible Creativity. We help brands discover who they really are and turn that into a credible, creative, and consistent brand story that resonates with people.</p><p>Brands that say what they do and do what they say make an impact, from customer to employee. We bring their stories to life through brand strategy, PR, brand campaigns, social, and everything in between. We do this for brands like Qurrent, LYNX, Sunny Cars, Cortina, Insify, Ouwehands Dierenpark, and Delta Airlines. We’re a close-knit group of people with big ambitions. Care to grow with us?</p><p><strong>We're looking for a creative team. Sounds like you?</strong></p><ul><li><p>At least 5 years of agency experience.</p></li><li><p>Combination of Art Director and Copywriter.</p></li><li><p>A passion for brands, advertising, and creativity.</p></li><li><p>A hands-on, get-it-done mentality.</p></li><li><p>A curious and positive team.</p></li></ul><p><strong>What we offer</strong></p><p>The opportunity to create work for exciting and forward thinking brands, with a proactive agency culture where good ideas don’t just collect dust in decks.</p><p>We invest in your growth through the Lemon Growth Program, with training and coaching. We also make time for well-being and fun, with regular workouts, team outings, and drinks at the Lemon bar.</p><p>All from our office on the Korte Prinsengracht, in the heart of Amsterdam.</p><p>Ready to grow? Sound like a match? Drop us a line at <a href=\"mailto:jan@lemonscentedtea.com\">jan@lemonscentedtea.com</a>.</p>"
+    }
+  ]
+}

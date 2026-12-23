@@ -711,7 +711,7 @@ function pad2(n: number): string {
                         {{ caseStudy.overviewTitle }}
                     </h2>
                     <p
-                        class="max-w-[407px] font-avenir text-[18px] leading-[28px] tracking-[-0.54px] lg:mt-[265px] lg:max-w-[638px] lg:text-[28px] lg:leading-[38px] lg:tracking-[-0.84px]"
+                        class="max-w-[407px] font-avenir text-[18px] leading-[28px] tracking-[-0.54px] whitespace-pre-line lg:mt-[265px] lg:max-w-[638px] lg:text-[28px] lg:leading-[38px] lg:tracking-[-0.84px]"
                     >
                         {{ caseStudy.overviewBody }}
                     </p>
@@ -869,7 +869,7 @@ function pad2(n: number): string {
                         {{ caseStudy.highlightTitle }}
                     </h2>
                     <p
-                        class="mx-auto mt-8 max-w-[83vw] text-center font-avenir text-[max(16px,4.07vw)] leading-[1.45] tracking-[-0.03em] lg:mt-10 lg:max-w-[765px] lg:text-[22px] lg:leading-[32px] lg:tracking-[-0.66px]"
+                        class="mx-auto mt-8 max-w-[83vw] text-center font-avenir text-[max(16px,4.07vw)] leading-[1.45] tracking-[-0.03em] whitespace-pre-line lg:mt-10 lg:max-w-[765px] lg:text-[22px] lg:leading-[32px] lg:tracking-[-0.66px]"
                         :style="{
                             color: highlightColors.text,
                         }"
@@ -947,7 +947,7 @@ function pad2(n: number): string {
                             {{ caseStudy.campaignTitle }}
                         </h3>
                         <p
-                            class="mt-4 font-avenir text-[16px] leading-[24px] tracking-[-0.48px] lg:mt-6 lg:text-[18px] lg:leading-[28px] lg:tracking-[-0.54px]"
+                            class="mt-4 font-avenir text-[16px] leading-[24px] tracking-[-0.48px] whitespace-pre-line lg:mt-6 lg:text-[18px] lg:leading-[28px] lg:tracking-[-0.54px]"
                         >
                             {{ caseStudy.campaignBody }}
                         </p>
@@ -1020,7 +1020,7 @@ function pad2(n: number): string {
                         </h2>
                         <p
                             v-if="caseStudy.storyBody"
-                            class="mt-4 font-avenir text-[max(15px,3.33vw)] leading-[1.56] tracking-[-0.03em] lg:mt-6 lg:text-[18px] lg:leading-[28px] lg:tracking-[-0.54px]"
+                            class="mt-4 font-avenir text-[max(15px,3.33vw)] leading-[1.56] tracking-[-0.03em] whitespace-pre-line lg:mt-6 lg:text-[18px] lg:leading-[28px] lg:tracking-[-0.54px]"
                         >
                             {{ caseStudy.storyBody }}
                         </p>

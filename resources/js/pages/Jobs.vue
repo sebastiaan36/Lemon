@@ -321,7 +321,7 @@ function scrollToContent() {
                     <!-- Short description -->
                     <p
                         v-if="job.shortDescription"
-                        class="mt-6 font-avenir text-[18px] leading-[1.5] tracking-[-0.02em] text-white md:text-[22px]"
+                        class="mt-6 font-avenir text-[18px] leading-[1.5] tracking-[-0.02em] whitespace-pre-line text-white md:text-[22px]"
                     >
                         {{ job.shortDescription }}
                     </p>
