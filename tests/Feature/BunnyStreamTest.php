@@ -8,6 +8,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 
 uses(RefreshDatabase::class);
@@ -158,4 +159,28 @@ it('uploads existing videos and refreshes their status with the artisan command'
         ->assertSuccessful();
 
     expect(VideoStream::isReady($media->refresh()))->toBeTrue();
+});
+
+it('logs why a scheduled sync failed, so the reason is not lost', function () {
+    config(['services.bunny.stream.library_id' => null]);
+    $media = makeVideo();
+    config(['services.bunny.stream.library_id' => '123']);
+
+    Http::fake(['video.bunnycdn.com/*' => Http::response(['message' => 'Unauthorized'], 401)]);
+    Log::spy();
+
+    $this->artisan('media:bunny-stream')->assertFailed();
+
+    Log::shouldHaveReceived('error')->withArgs(fn (string $message, array $context = []): bool => $message === 'media:bunny-stream: upload mislukt'
+        && $context['media'] === $media->id
+        && str_contains($context['error'], '401'));
+});
+
+it('logs a missing configuration', function () {
+    config(['services.bunny.stream.api_key' => null]);
+    Log::spy();
+
+    $this->artisan('media:bunny-stream')->assertFailed();
+
+    Log::shouldHaveReceived('error')->withArgs(fn (string $message): bool => str_contains($message, 'niet geconfigureerd'));
 });

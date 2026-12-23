@@ -8,6 +8,7 @@ use App\Support\VideoStream;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Log;
 
 #[Signature('media:bunny-stream {--force : Ook video\'s die al op Bunny staan opnieuw uploaden}')]
 #[Description('Zet video\'s uit de media-bibliotheek over naar Bunny Stream en werkt de encoding-status bij')]
@@ -16,7 +17,9 @@ class SyncBunnyStream extends Command
     public function handle(BunnyStream $stream): int
     {
         if (! $stream->isConfigured()) {
-            $this->error('Bunny Stream is niet geconfigureerd: vul BUNNY_STREAM_API_KEY, BUNNY_STREAM_LIBRARY_ID en BUNNY_STREAM_CDN_HOSTNAME in .env.');
+            $message = 'Bunny Stream is niet geconfigureerd: vul BUNNY_STREAM_API_KEY, BUNNY_STREAM_LIBRARY_ID en BUNNY_STREAM_CDN_HOSTNAME in .env.';
+            $this->error($message);
+            Log::error("media:bunny-stream: {$message}");
 
             return self::FAILURE;
         }
@@ -36,6 +39,7 @@ class SyncBunnyStream extends Command
                     $failed++;
                     $this->newLine();
                     $this->warn("Upload mislukt: {$media->path} ({$e->getMessage()})");
+                    Log::error('media:bunny-stream: upload mislukt', ['media' => $media->id, 'path' => $media->path, 'error' => $e->getMessage()]);
                 }
             });
             $this->newLine(2);
@@ -47,6 +51,7 @@ class SyncBunnyStream extends Command
             } catch (\Throwable $e) {
                 $failed++;
                 $this->warn("Status ophalen mislukt: {$media->path} ({$e->getMessage()})");
+                Log::error('media:bunny-stream: status ophalen mislukt', ['media' => $media->id, 'path' => $media->path, 'error' => $e->getMessage()]);
             }
         }
 

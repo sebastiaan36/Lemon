@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Livewire\CuratorPanel;
 use App\Models\User;
 use App\Services\BunnyStream;
+use App\Support\FriendlyAdminErrors;
 use App\Support\MediaResolver;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
 use Awcodes\Curator\Facades\Curator;
@@ -30,6 +31,7 @@ class AppServiceProvider extends ServiceProvider
         $this->configureDefaults();
         $this->configureMediaUploads();
         $this->configureAuthorization();
+        FriendlyAdminErrors::register();
     }
 
     /**
