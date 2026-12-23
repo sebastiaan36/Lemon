@@ -1365,7 +1365,7 @@ function pad2(n: number): string {
                             <!-- Figma: kleine eenheid (bv. "k") rechts van de waarde, verticaal gecentreerd -->
                             <p
                                 v-if="stat.suffix"
-                                class="font-avenir text-[6.94vw] leading-[1.167] tracking-[-0.03em]"
+                                class="ml-[0.35em] font-avenir text-[6.94vw] leading-[1.167] tracking-[-0.03em]"
                                 :class="
                                     hasFourResults
                                         ? 'lg:text-[clamp(32px,2.8vw,44px)] lg:leading-[calc(clamp(88px,7.8vw,140px)*1.125)]'
