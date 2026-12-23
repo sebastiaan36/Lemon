@@ -207,6 +207,9 @@ const preCalloutColors = blockColors('preCallout');
 const calloutColors = blockColors('callout');
 const secondaryStoryColors = blockColors('secondaryStory');
 const resultsColors = blockColors('results');
+const hasFourResults = computed(
+    () => (props.caseStudy.resultsStats || []).length >= 4,
+);
 const optionalPanelColors = blockColors('optionalPanel');
 
 // Highlight: standaard de accentkleur als achtergrond met de highlight-tekstkleur.
@@ -1268,7 +1271,7 @@ function pad2(n: number): string {
                 </div>
             </section>
 
-            <!-- ============ RESULTS (titel met pijl-icoon links boven, stats in 3 cellen met verticale dividers) ============ -->
+            <!-- ============ RESULTS (titel met pijl-icoon links boven, stats in 3 of 4 cellen met verticale dividers) ============ -->
             <section
                 v-if="(caseStudy.resultsStats || []).length"
                 data-section="results"
@@ -1313,22 +1316,29 @@ function pad2(n: number): string {
                 </div>
 
                 <div
-                    class="flex flex-col divide-y lg:grid lg:grid-cols-3 lg:divide-x lg:divide-y-0"
-                    :class="
+                    class="flex flex-col divide-y lg:grid lg:divide-x lg:divide-y-0"
+                    :class="[
                         resultsColors.isDark
                             ? 'divide-white/10'
-                            : 'divide-black/10'
-                    "
+                            : 'divide-black/10',
+                        hasFourResults ? 'lg:grid-cols-4' : 'lg:grid-cols-3',
+                    ]"
                 >
                     <div
                         v-for="(stat, index) in caseStudy.resultsStats"
                         :key="index"
                         class="flex flex-col items-center px-8 py-[7vw] text-center lg:pt-[50px] lg:pb-[85px]"
+                        :class="{ 'lg:px-5': hasFourResults }"
                     >
                         <div class="flex items-start">
                             <p
                                 v-if="stat.prefix"
-                                class="mt-8 -mr-2 font-avenir text-[32px] leading-[32px] tracking-[-0.96px] lg:mt-12 lg:-mr-3 lg:text-[40px] lg:leading-[40px] lg:tracking-[-1.2px]"
+                                class="mt-8 -mr-2 font-avenir text-[32px] leading-[32px] tracking-[-0.96px]"
+                                :class="
+                                    hasFourResults
+                                        ? 'lg:mt-[1.6vw] lg:mr-0.5 lg:text-[clamp(24px,2vw,32px)] lg:leading-none'
+                                        : 'lg:mt-12 lg:-mr-3 lg:text-[40px] lg:leading-[40px] lg:tracking-[-1.2px]'
+                                "
                                 :style="{
                                     color: resultsColors.accent,
                                     fontWeight: '900',
@@ -1338,7 +1348,12 @@ function pad2(n: number): string {
                                 {{ stat.prefix }}
                             </p>
                             <p
-                                class="font-avenir text-[22.2vw] leading-[1.167] tracking-[-0.03em] lg:text-[160px] lg:leading-[180px] lg:tracking-[-4.8px]"
+                                class="font-avenir text-[22.2vw] leading-[1.167] tracking-[-0.03em]"
+                                :class="
+                                    hasFourResults
+                                        ? 'lg:text-[clamp(88px,7.8vw,140px)] lg:leading-[1.125]'
+                                        : 'lg:text-[160px] lg:leading-[180px] lg:tracking-[-4.8px]'
+                                "
                                 :style="{
                                     color: resultsColors.accent,
                                     fontWeight: '900',
@@ -1350,7 +1365,12 @@ function pad2(n: number): string {
                             <!-- Figma: kleine eenheid (bv. "k") rechts van de waarde, verticaal gecentreerd -->
                             <p
                                 v-if="stat.suffix"
-                                class="font-avenir text-[6.94vw] leading-[1.167] tracking-[-0.03em] lg:text-[50px] lg:leading-[180px] lg:tracking-[-1.5px]"
+                                class="font-avenir text-[6.94vw] leading-[1.167] tracking-[-0.03em]"
+                                :class="
+                                    hasFourResults
+                                        ? 'lg:text-[clamp(32px,2.8vw,44px)] lg:leading-[calc(clamp(88px,7.8vw,140px)*1.125)]'
+                                        : 'lg:text-[50px] lg:leading-[180px] lg:tracking-[-1.5px]'
+                                "
                                 :style="{
                                     color: resultsColors.accent,
                                     fontWeight: '900',
@@ -1361,7 +1381,12 @@ function pad2(n: number): string {
                             </p>
                         </div>
                         <p
-                            class="mt-2 font-avenir text-[max(17px,4.44vw)] leading-[1.3] tracking-[-0.03em] lg:mt-0 lg:text-[24px] lg:leading-[60px]"
+                            class="mt-2 font-avenir text-[max(17px,4.44vw)] leading-[1.3] tracking-[-0.03em] lg:mt-0 lg:text-[24px]"
+                            :class="
+                                hasFourResults
+                                    ? 'lg:mt-3 lg:text-[clamp(19px,1.5vw,24px)]'
+                                    : 'lg:leading-[60px]'
+                            "
                             :style="{
                                 color: resultsColors.accent,
                             }"

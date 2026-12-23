@@ -59,3 +59,22 @@ it('saves block settings from the case form', function () {
         ->and((int) $settings['story']['overlay'])->toBe(50)
         ->and($settings['highlight']['background'])->toBe('black');
 });
+
+it('allows four result stats on a case and shows all of them', function () {
+    $this->actingAs(User::factory()->create());
+    $case = CaseStudy::factory()->published()->create(['results_stats' => []]);
+    $stat = fn (string $value, string $label): array => ['prefix' => null, 'value' => $value, 'suffix' => null, 'label' => $label];
+
+    Livewire::test(EditCaseStudy::class, ['record' => $case->getRouteKey()])
+        ->fillForm(['results_stats' => [
+            $stat('23%', 'Brand awareness'),
+            $stat('300%', 'Higher web traffic'),
+            $stat('20', 'Roles filled'),
+            $stat('5%', 'New business score'),
+        ]])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    $this->get("/cases/{$case->slug}")
+        ->assertInertia(fn ($page) => $page->has('caseStudy.resultsStats', 4)->where('caseStudy.resultsStats.2.label', 'Roles filled'));
+});

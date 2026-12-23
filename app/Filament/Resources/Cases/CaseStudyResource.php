@@ -299,8 +299,9 @@ class CaseStudyResource extends Resource
                                 ->label('Bijschrift')
                                 ->required(),
                         ])
+                        ->helperText('Maximaal 4. Bij 4 cijfers worden ze op desktop iets kleiner, zodat ze naast elkaar passen.')
                         ->defaultItems(0)
-                        ->maxItems(3)
+                        ->maxItems(4)
                         ->addActionLabel('Stat toevoegen')
                         ->collapsible(),
                     self::backgroundField('results'),

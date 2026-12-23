@@ -466,6 +466,12 @@
                         "label": "Higher web traffic"
                     },
                     {
+                        "prefix": null,
+                        "value": "20",
+                        "suffix": null,
+                        "label": "Roles filled"
+                    },
+                    {
                         "prefix": "+",
                         "value": "5%",
                         "suffix": null,
@@ -527,6 +533,12 @@
                         "value": "56%",
                         "suffix": null,
                         "label": "Instagram followers"
+                    },
+                    {
+                        "prefix": null,
+                        "value": "300",
+                        "suffix": "k",
+                        "label": "Free publicity"
                     },
                     {
                         "prefix": null,
