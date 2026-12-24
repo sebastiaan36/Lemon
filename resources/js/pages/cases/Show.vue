@@ -66,6 +66,8 @@ const props = defineProps<{
         heroTitleLines?: string[];
         heroSubtitle?: string | null;
         heroMedia?: string | null;
+        /** Width ÷ height of the hero video, for its mobile frame. */
+        heroMediaRatio?: number | null;
         heroDuration?: string | null;
         introLogo?: string | null;
         introLogoColor?: LogoColor;
@@ -549,7 +551,12 @@ function pad2(n: number): string {
                             loop
                             playsinline
                             :controls="heroPlaying"
-                            class="aspect-[483/550] w-full object-cover lg:aspect-[1529/901]"
+                            class="aspect-(--hero-ratio) w-full object-cover lg:aspect-[1529/901]"
+                            :style="{
+                                '--hero-ratio': String(
+                                    caseStudy.heroMediaRatio || 16 / 9,
+                                ),
+                            }"
                         />
                         <button
                             v-if="!heroPlaying"
@@ -612,7 +619,9 @@ function pad2(n: number): string {
                         :color="caseStudy.introLogoColor ?? 'original'"
                         :ratio="caseStudy.introLogoShape?.ratio"
                         :crop="caseStudy.introLogoShape?.crop"
-                        :height="34"
+                        :area="48"
+                        :max-width="130"
+                        :max-height="30"
                         sizes="240px"
                     />
                     <div class="flex flex-1 flex-col gap-4">
@@ -657,7 +666,9 @@ function pad2(n: number): string {
                             :color="caseStudy.introLogoColor ?? 'original'"
                             :ratio="caseStudy.introLogoShape?.ratio"
                             :crop="caseStudy.introLogoShape?.crop"
-                            :height="44"
+                            :area="62"
+                            :max-width="170"
+                            :max-height="40"
                             sizes="240px"
                         />
                         <div class="min-w-0">

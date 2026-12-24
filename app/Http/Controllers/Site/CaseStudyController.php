@@ -79,6 +79,10 @@ class CaseStudyController extends Controller
         );
 
         $heroMedia = mediaUrl($caseStudy->hero_media);
+        $heroMediaItem = mediaItem($caseStudy->hero_media);
+        $heroMediaRatio = $heroMediaItem && $heroMediaItem['width'] && $heroMediaItem['height']
+            ? round($heroMediaItem['width'] / $heroMediaItem['height'], 4)
+            : null;
 
         $storyImages = collect($caseStudy->story_images ?? [])
             ->map(fn (mixed $id): array => ['image' => mediaUrl((string) $id)])
@@ -117,6 +121,7 @@ class CaseStudyController extends Controller
                     ->all(),
                 'heroSubtitle' => $caseStudy->hero_subtitle ?: $caseStudy->client_name ?: $caseStudy->name,
                 'heroMedia' => $heroMedia,
+                'heroMediaRatio' => $heroMediaRatio,
                 'heroDuration' => $caseStudy->hero_duration,
                 'introLogo' => mediaUrl($caseStudy->intro_logo),
                 'introLogoColor' => $caseStudy->intro_logo_color->value,

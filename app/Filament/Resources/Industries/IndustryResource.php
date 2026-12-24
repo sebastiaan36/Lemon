@@ -230,7 +230,8 @@ class IndustryResource extends Resource
                         ->itemLabel(fn (array $state): string => trim(($state['value'] ?? '').' '.($state['label'] ?? '')) ?: 'Cijfer'),
                 ]),
 
-            Section::make('Insights')
+            Section::make('Insights (blogs bij deze industrie)')
+                ->description('Kies hier welke blogs onder deze industrie staan.')
                 ->schema([
                     TextInput::make('insights_title')
                         ->label('Titel')
@@ -238,12 +239,12 @@ class IndustryResource extends Resource
                         ->maxLength(80),
 
                     Select::make('insights_blogs')
-                        ->label('Blogs')
+                        ->label('Blogs die hier getoond worden')
                         ->multiple()
                         ->searchable()
                         ->maxItems(3)
                         ->options(fn (): array => Blog::query()->latest('published_at')->pluck('title', 'id')->all())
-                        ->helperText('Maximaal 3. Leeg laten = de 3 nieuwste blogs.'),
+                        ->helperText('Maximaal 3, in de volgorde waarin je ze kiest. Leeg laten = automatisch de 3 nieuwste blogs.'),
                 ]),
 
             Section::make('Klantlogo\'s')

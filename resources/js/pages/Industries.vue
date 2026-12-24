@@ -584,10 +584,10 @@ onBeforeUnmount(() => {
                                 :color="industry.proofLogosColor"
                                 :ratio="logo.ratio"
                                 :crop="logo.crop"
-                                :area="92"
-                                :max-width="230"
+                                :area="72"
+                                :max-width="180"
                                 :max-height="64"
-                                sizes="(min-width: 768px) 460px, 345px"
+                                sizes="(min-width: 768px) 360px, 270px"
                             />
                         </li>
                     </ul>

@@ -2,6 +2,7 @@
 
 use App\Filament\Resources\Cases\Pages\EditCaseStudy;
 use App\Models\CaseStudy;
+use App\Models\Media;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
@@ -77,4 +78,26 @@ it('allows four result stats on a case and shows all of them', function () {
 
     $this->get("/cases/{$case->slug}")
         ->assertInertia(fn ($page) => $page->has('caseStudy.resultsStats', 4)->where('caseStudy.resultsStats.2.label', 'Roles filled'));
+});
+
+it('passes the proportions of the hero video so mobile shows it uncropped', function () {
+    $video = Media::create([
+        'disk' => 'public',
+        'directory' => 'media',
+        'visibility' => 'public',
+        'name' => 'hero',
+        'path' => 'media/hero.mp4',
+        'type' => 'video/mp4',
+        'ext' => 'mp4',
+        'size' => 100,
+        'width' => 1920,
+        'height' => 960,
+        'title' => 'Hero',
+    ]);
+
+    $case = CaseStudy::factory()->published()->create(['hero_media' => $video->getKey()]);
+    $withoutHero = CaseStudy::factory()->published()->create(['hero_media' => null]);
+
+    expect($this->get(route('cases.show', $case))->viewData('page')['props']['caseStudy']['heroMediaRatio'])->toBe(2.0)
+        ->and($this->get(route('cases.show', $withoutHero))->viewData('page')['props']['caseStudy']['heroMediaRatio'])->toBeNull();
 });
