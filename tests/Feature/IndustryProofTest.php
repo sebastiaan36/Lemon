@@ -1,9 +1,12 @@
 <?php
 
 use App\Enums\CaseStatus;
+use App\Filament\Resources\Industries\Pages\EditIndustry;
 use App\Models\Blog;
 use App\Models\Industry;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
 
 uses(RefreshDatabase::class);
 
@@ -31,14 +34,16 @@ it('gives Lifestyle its own client logos, topped up to four with placeholders', 
         ->toBe(['Cortina', 'Loods 5', 'Delta', 'Vattenfall']);
 });
 
-it('passes impact stats and the latest published blogs as insights', function () {
+it('shows no insights and no View insights button when no blogs are chosen', function () {
     Blog::query()->delete();
 
-    makeBlog('Oud', '2026-01-01');
     makeBlog('Nieuw', '2026-11-01');
-    makeBlog('Middel', '2026-06-01');
-    makeBlog('Nog ouder', '2025-01-01');
-    makeBlog('Geheim', '2026-11-20', CaseStatus::Concept->value);
+
+    Industry::query()->where('slug', 'financial-services')->update([
+        'insights_blogs' => json_encode([]),
+        'cta_secondary_text' => 'View insights',
+        'cta_secondary_href' => '/blog',
+    ]);
 
     $this->get('/industries')
         ->assertOk()
@@ -46,7 +51,22 @@ it('passes impact stats and the latest published blogs as insights', function ()
             ->where('industries.1.slug', 'financial-services')
             ->has('industries.1.impactStats', 4)
             ->where('industries.1.impactStats.1', ['value' => '+400%', 'label' => 'Web traffic'])
-            ->where('industries.1.insights', fn ($insights) => collect($insights)->pluck('title')->all() === ['Nieuw', 'Middel', 'Oud']));
+            ->where('industries.1.insights', [])
+            ->where('industries.1.ctaSecondaryText', null)
+            ->where('industries.1.ctaSecondaryHref', null));
+});
+
+it('only offers published blogs in the insights picker', function () {
+    Blog::query()->delete();
+
+    makeBlog('Live blog', '2026-01-01');
+    makeBlog('Concept blog', '2026-02-01', CaseStatus::Concept->value);
+
+    $this->actingAs(User::factory()->create());
+
+    Livewire::test(EditIndustry::class, [
+        'record' => Industry::query()->where('slug', 'aviation')->sole()->getRouteKey(),
+    ])->assertFormFieldExists('insights_blogs', fn ($field): bool => array_values($field->getOptions()) === ['Live blog']);
 });
 
 it('uses the chosen blogs in selection order when an industry picks them', function () {
@@ -65,5 +85,6 @@ it('uses the chosen blogs in selection order when an industry picks them', funct
         ->assertInertia(fn ($page) => $page
             ->where('industries.0.slug', 'aviation')
             ->where('industries.0.insights', fn ($insights) => collect($insights)->pluck('title')->all() === ['Tweede keuze', 'Eerste keuze'])
-            ->has('industries.0.impactStats', 4));
+            ->has('industries.0.impactStats', 4)
+            ->where('industries.0.ctaSecondaryText', fn ($text) => $text !== null));
 });

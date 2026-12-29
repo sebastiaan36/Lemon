@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
+import { onClickOutside, onKeyStroke } from '@vueuse/core';
 import { computed, ref } from 'vue';
 import CmsImage from '@/components/CmsImage.vue';
 import HlsVideo from '@/components/HlsVideo.vue';
@@ -51,6 +52,53 @@ const FALLBACK_EMAIL = 'info@lemonscentedtea.com';
 function memberPhone(member: TeamMember): string {
     return member.phone || props.heroPhone || FALLBACK_PHONE;
 }
+
+/**
+ * Desktop (feedback 28-12): het telefoonicoon toont het nummer in een kleine
+ * popup met kopieerknop in plaats van meteen te bellen. Op touch-apparaten
+ * (mobiel) belt het icoon gewoon direct.
+ */
+const openPhoneFor = ref<string | null>(null);
+const copiedPhoneFor = ref<string | null>(null);
+const phonePopoverEl = ref<HTMLElement | null>(null);
+
+function showsPhonePopover(): boolean {
+    return window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+}
+
+function onPhoneClick(event: MouseEvent, member: TeamMember): void {
+    if (!showsPhonePopover()) {
+        return;
+    }
+
+    event.preventDefault();
+    copiedPhoneFor.value = null;
+    openPhoneFor.value =
+        openPhoneFor.value === member.name ? null : member.name;
+}
+
+async function copyPhone(member: TeamMember): Promise<void> {
+    try {
+        await navigator.clipboard.writeText(memberPhone(member));
+        copiedPhoneFor.value = member.name;
+    } catch {
+        copiedPhoneFor.value = null;
+    }
+}
+
+/** Functie-ref: binnen v-for zou een gewone ref een lijst worden. */
+function setPhonePopoverEl(element: unknown): void {
+    phonePopoverEl.value = element instanceof HTMLElement ? element : null;
+}
+
+function closePhonePopover(): void {
+    openPhoneFor.value = null;
+}
+
+onClickOutside(phonePopoverEl, closePhonePopover, {
+    ignore: ['[data-phone-toggle]'],
+});
+onKeyStroke('Escape', closePhonePopover);
 
 function memberEmail(member: TeamMember): string {
     return member.email || props.heroEmail || FALLBACK_EMAIL;
@@ -402,10 +450,38 @@ function isVideo(url: string | null | undefined) {
                         <div
                             class="absolute right-0 bottom-0 flex gap-1 p-4 md:gap-2 md:p-6"
                         >
+                            <div
+                                v-if="openPhoneFor === member.name"
+                                :ref="setPhonePopoverEl"
+                                role="dialog"
+                                :aria-label="`Telefoonnummer ${member.name}`"
+                                class="absolute right-4 bottom-[calc(100%-4px)] z-20 flex items-center gap-3 rounded-[30px] bg-black/85 py-2 pr-2 pl-5 font-avenir text-[16px] tracking-[-0.03em] whitespace-nowrap text-white backdrop-blur-[6px] md:right-6"
+                            >
+                                <a
+                                    :href="telHref(memberPhone(member))"
+                                    class="transition-colors hover:text-[#ffc700]"
+                                >
+                                    {{ memberPhone(member) }}
+                                </a>
+                                <button
+                                    type="button"
+                                    class="h-[34px] rounded-[20px] bg-[#ffc700] px-4 text-[14px] text-black transition-opacity hover:opacity-85"
+                                    @click="copyPhone(member)"
+                                >
+                                    {{
+                                        copiedPhoneFor === member.name
+                                            ? 'Copied'
+                                            : 'Copy'
+                                    }}
+                                </button>
+                            </div>
                             <a
                                 :href="telHref(memberPhone(member))"
                                 :aria-label="`Bel ${member.name}`"
+                                :aria-expanded="openPhoneFor === member.name"
+                                data-phone-toggle
                                 class="size-10 md:size-[50px]"
+                                @click="onPhoneClick($event, member)"
                             >
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"

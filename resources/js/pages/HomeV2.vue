@@ -11,6 +11,7 @@ import HomeHeroBackdrop from '@/components/home/HomeHeroBackdrop.vue';
 import HomeServicesStory from '@/components/home/HomeServicesStory.vue';
 import HomeTeam from '@/components/home/HomeTeam.vue';
 import HomeTestimonial from '@/components/home/HomeTestimonial.vue';
+import type { LogoColor } from '@/components/LogoMark.vue';
 import PagePills from '@/components/PagePills.vue';
 import SiteFooter from '@/components/SiteFooter.vue';
 import SiteHeader from '@/components/SiteHeader.vue';
@@ -40,6 +41,7 @@ const props = withDefaults(
         testimonialAuthorAvatar?: string | null;
         testimonialLogo?: string | null;
         clientLogos?: string[];
+        clientLogosColor?: LogoColor;
         teamDescription?: string;
         teamButtonText?: string;
         teamButtonHref?: string;
@@ -110,10 +112,8 @@ const props = withDefaults(
     },
 );
 
-// Fallback-assets voor het testimonial-blok: tonen het Figma-ontwerp zolang het CMS leeg is.
-const FALLBACK_TESTIMONIAL_LOGO = '/figma-assets/delta-logo.png';
-const FALLBACK_TESTIMONIAL_AVATAR =
-    '/figma-assets/8a2fda0a-bf49-4b4c-b9a8-e66c433eed09.png';
+// Fallback-logo's zolang het CMS geen klantlogo's heeft. Het quoteblok heeft
+// bewust geen fallback: leeg in het CMS = geen quoteblok op de site.
 const FALLBACK_CLIENT_LOGOS = [
     '/figma-assets/72b82c06-224e-447c-a6e3-63cf81af6fbf.png',
     '/figma-assets/e6fdd583-cf9b-4016-89eb-8a00b937a435.png',
@@ -207,12 +207,6 @@ const heroBackdropHidden = computed(() => {
 });
 
 // ─── Overige blokken ──────────────────────────────────────────────────────────
-const resolvedTestimonialLogo = computed(
-    () => props.testimonialLogo || FALLBACK_TESTIMONIAL_LOGO,
-);
-const resolvedTestimonialAvatar = computed(
-    () => props.testimonialAuthorAvatar || FALLBACK_TESTIMONIAL_AVATAR,
-);
 const resolvedClientLogos = computed(() =>
     props.clientLogos && props.clientLogos.length > 0
         ? props.clientLogos
@@ -324,14 +318,15 @@ const teamPassProgress = computed(() => {
     <section
         ref="testimonialRef"
         data-pill-section="testimonial"
-        class="relative z-[9] -mt-[30px] min-h-[50vh] rounded-t-[24px] bg-[#0c0c0c] md:rounded-t-[30px]"
+        class="relative z-[9] -mt-[30px] rounded-t-[24px] bg-[#0c0c0c] md:rounded-t-[30px]"
     >
         <HomeTestimonial
             :quote="testimonialQuote"
             :author="testimonialAuthor"
-            :author-avatar="resolvedTestimonialAvatar"
-            :logo="resolvedTestimonialLogo"
+            :author-avatar="testimonialAuthorAvatar"
+            :logo="testimonialLogo"
             :client-logos="resolvedClientLogos"
+            :client-logos-color="clientLogosColor"
             :viewport-width="viewportWidth"
         />
     </section>

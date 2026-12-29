@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
 use App\Models\AboutPageContent;
+use App\Support\LinkedCase;
 use Inertia\Response;
 
 class AboutController extends Controller
@@ -36,7 +37,7 @@ class AboutController extends Controller
             'growthBody' => $content->growth_body,
             'growthImage' => mediaItem($content->growth_image),
             'growthClientName' => $content->growth_client_name,
-            'growthTags' => $content->growth_tags ?? [],
+            'growthTags' => LinkedCase::find($content->growth_case_id)->labels($content->growth_tags),
             'dimensionsTitle' => $content->dimensions_title,
             'dimensionsBody' => $content->dimensions_body,
             'dimensionsImage' => mediaItem($content->dimensions_image),
@@ -59,7 +60,7 @@ class AboutController extends Controller
             'narrativeButtonHref' => $content->narrative_button_href,
             'narrativeImage' => mediaItem($content->narrative_image),
             'narrativeClientName' => $content->narrative_client_name,
-            'narrativeTags' => $content->narrative_tags ?? [],
+            'narrativeTags' => LinkedCase::find($content->narrative_case_id)->labels($content->narrative_tags),
             'internationalTitleLine1' => $content->international_title_line1,
             'internationalTitleLine2' => $content->international_title_line2,
             'internationalBody' => $content->international_body,

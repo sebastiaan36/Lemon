@@ -7,6 +7,7 @@ use App\Models\CasesPageContent;
 use App\Models\CaseStudy;
 use App\Support\CaseBlockSettings;
 use App\Support\PageViews;
+use App\Support\ServiceCategories;
 use Inertia\Response;
 
 class CaseStudyController extends Controller
@@ -31,6 +32,7 @@ class CaseStudyController extends Controller
             'video' => mediaUrl($case->homepage_video_id),
             'autoplayVideo' => (bool) $case->autoplay_video,
             'touchpoints' => $case->touchpoints ?? [],
+            'categories' => ServiceCategories::for($case->touchpoints),
         ])->all();
 
         return $this->page('cases/Index', [
@@ -43,9 +45,9 @@ class CaseStudyController extends Controller
                 'contactButtonUrl' => $pageContent->contact_button_url ?: '/contact',
                 'contactAvatar' => mediaUrl($pageContent->contact_avatar),
             ],
-            'allTouchpoints' => collect($mappedCases)
-                ->flatMap(fn (array $case): array => $case['touchpoints'])
-                ->unique()
+            'filterCategories' => collect(array_keys(ServiceCategories::CATEGORIES))
+                ->filter(fn (string $category): bool => collect($mappedCases)
+                    ->contains(fn (array $case): bool => in_array($category, $case['categories'], true)))
                 ->values()
                 ->all(),
         ], 'Cases — Lemon Scented Tea');

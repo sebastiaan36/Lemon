@@ -243,8 +243,8 @@ class IndustryResource extends Resource
                         ->multiple()
                         ->searchable()
                         ->maxItems(3)
-                        ->options(fn (): array => Blog::query()->latest('published_at')->pluck('title', 'id')->all())
-                        ->helperText('Maximaal 3, in de volgorde waarin je ze kiest. Leeg laten = automatisch de 3 nieuwste blogs.'),
+                        ->options(fn (): array => Blog::query()->published()->latest('published_at')->pluck('title', 'id')->all())
+                        ->helperText('Maximaal 3, in de volgorde waarin je ze kiest. Alleen gepubliceerde blogs. Leeg laten = geen Insights-blok en geen knop "View insights".'),
                 ]),
 
             Section::make('Klantlogo\'s')

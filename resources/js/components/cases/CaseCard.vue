@@ -19,6 +19,8 @@ const props = defineProps<{
     widthClass: string;
     /** Verhouding van de kaart; Figma gebruikt bredere kaarten dan 4:3. */
     aspectClass?: string;
+    /** Toont de services van de case als witte pills rechtsonder (zoals op CXbyEX). */
+    showTags?: boolean;
 }>();
 
 const videoRef = ref<InstanceType<typeof HlsVideo> | null>(null);
@@ -88,6 +90,22 @@ function onMouseLeave(): void {
             >
                 {{ caseItem.name }}
             </p>
+            <div
+                v-if="showTags && caseItem.touchpoints?.length"
+                class="pointer-events-none absolute inset-x-0 bottom-0 flex justify-end bg-gradient-to-t from-black/45 to-transparent px-4 pt-16 pb-4 md:px-6 md:pb-6"
+            >
+                <ul
+                    class="flex max-w-[85%] flex-wrap justify-end gap-1.5 md:gap-2"
+                >
+                    <li
+                        v-for="tag in caseItem.touchpoints"
+                        :key="tag"
+                        class="flex h-[28px] items-center rounded-full border border-white px-3 font-avenir text-[12px] tracking-[-0.12px] whitespace-nowrap text-white md:h-[36px] md:px-4 md:text-[14px] md:tracking-[-0.14px]"
+                    >
+                        {{ tag }}
+                    </li>
+                </ul>
+            </div>
         </Link>
     </div>
 </template>

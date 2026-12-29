@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 import { computed, ref, onMounted, onUnmounted } from 'vue';
 import CmsImage from '@/components/CmsImage.vue';
 import HlsVideo from '@/components/HlsVideo.vue';
@@ -31,6 +31,8 @@ const props = defineProps<{
     caseBodyText?: string | null;
     caseClientName?: string | null;
     caseTags?: string[];
+    /** Link naar de gekoppelde case; de hele kaart is dan klikbaar. */
+    caseUrl?: string | null;
     bodyCol1?: string | null;
     bodyCol2?: string | null;
     quoteBgImage?: string | null;
@@ -270,8 +272,15 @@ onUnmounted(() => {
             data-pill-section="case"
             class="mx-5 overflow-hidden rounded-[24px] md:mx-[59px] md:rounded-[30px] lg:mx-[95px]"
         >
-            <div
-                class="relative flex min-h-[560px] flex-col justify-between gap-10 bg-black px-6 py-12 md:min-h-[700px] md:gap-[60px] md:px-[60px] md:py-[80px] lg:min-h-[1048px] lg:px-[80px]"
+            <component
+                :is="caseUrl ? Link : 'div'"
+                :href="caseUrl ?? undefined"
+                class="group relative flex min-h-[560px] flex-col justify-between gap-10 bg-black px-6 py-12 md:min-h-[700px] md:gap-[60px] md:px-[60px] md:py-[80px] lg:min-h-[1048px] lg:px-[80px]"
+                :aria-label="
+                    caseUrl && caseClientName
+                        ? `View case ${caseClientName}`
+                        : undefined
+                "
             >
                 <HlsVideo
                     v-if="isVideo(caseBgImage)"
@@ -288,7 +297,9 @@ onUnmounted(() => {
                     alt=""
                     class="absolute inset-0 h-full w-full object-cover"
                 />
-                <div class="absolute inset-0 bg-black/30" />
+                <div
+                    class="absolute inset-0 bg-black/30 transition-colors duration-300 group-hover:bg-black/15"
+                />
 
                 <!-- Bodytekst: links, rond het verticale midden van de kaart (zoals Figma) -->
                 <p
@@ -327,7 +338,7 @@ onUnmounted(() => {
                         </span>
                     </div>
                 </div>
-            </div>
+            </component>
         </section>
 
         <!-- ============ TWO COLUMN BODY TEXT ============ -->
@@ -372,7 +383,9 @@ onUnmounted(() => {
                     alt=""
                     class="absolute inset-0 h-full w-full object-cover"
                 />
-                <div class="absolute inset-0 bg-black/30" />
+                <div
+                    class="absolute inset-0 bg-black/30 transition-colors duration-300 group-hover:bg-black/15"
+                />
             </div>
 
             <div
@@ -510,7 +523,7 @@ onUnmounted(() => {
 
             <a
                 href="/contact"
-                class="inline-flex h-[65px] items-center justify-center rounded-full border border-white px-10 font-avenir text-[22px] tracking-[-0.69px] text-white transition-colors hover:bg-white hover:text-black"
+                class="inline-flex h-[50px] min-w-[138px] items-center justify-center rounded-full border border-white px-7 font-avenir text-[16px] tracking-[-0.48px] text-white transition-colors hover:bg-white hover:text-black md:h-[65px] md:px-10 md:text-[22px] md:tracking-[-0.69px]"
             >
                 Get in touch
             </a>

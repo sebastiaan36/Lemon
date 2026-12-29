@@ -71,7 +71,7 @@ const props = defineProps<{
     industries: Industry[];
 }>();
 
-const DEFAULT_CTA_AVATAR = '/figma-assets/kirsten-avatar.png';
+const DEFAULT_CTA_AVATAR = '/figma-assets/gijs-avatar.png';
 
 // Menu-icoon en "Get in touch": wit op de videohero en de zwarte branches.
 const navOnLightBackground = useLightBackgroundBehindHeader(false);
@@ -408,6 +408,7 @@ onBeforeUnmount(() => {
                             rotation="0deg"
                             width-class="w-full"
                             aspect-class="aspect-[805/449]"
+                            show-tags
                         />
                         <div
                             v-else-if="

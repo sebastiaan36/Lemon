@@ -395,13 +395,15 @@ onBeforeUnmount(() => {
                     class="absolute inset-0 h-full w-full object-cover"
                 />
 
-                <!-- Gradient mask bottom -->
+                <!-- Leesbaarheid (feedback 28-12): 30% zwart over het hele beeld,
+                     plus het verloop onderaan voor de pills -->
+                <div class="absolute inset-0 bg-black/30" />
                 <div
                     class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
                 />
 
-                <!-- Case name top-left -->
-                <div class="absolute top-5 left-5 z-10">
+                <!-- Case name top-left, met marge rechts -->
+                <div class="absolute top-5 right-5 left-5 z-10">
                     <span
                         class="font-avenir"
                         style="

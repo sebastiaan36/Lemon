@@ -4,6 +4,7 @@ use App\Enums\BlogType;
 use App\Enums\CaseStatus;
 use App\Filament\Resources\Blogs\Pages\CreateBlog;
 use App\Models\Blog;
+use App\Models\Industry;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
@@ -58,6 +59,10 @@ it('redirects the page of an external insight to its source', function () {
 });
 
 it('links industry insights straight to the external source', function () {
+    $event = Blog::query()->where('external_url', 'https://marketingreport.nl/lemon-scented-tea-and-credible-creativity-evenement')->sole();
+
+    Industry::query()->where('slug', 'aviation')->update(['insights_blogs' => json_encode([(string) $event->id])]);
+
     $this->get('/industries')
         ->assertInertia(fn ($page) => $page
             ->where('industries.0.insights.0.external', true)

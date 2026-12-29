@@ -32,6 +32,44 @@ const SHOW_LINE = 0.6;
 /** Pill verdwijnt als de onderkant van de eindsectie boven deze lijn komt. */
 const HIDE_LINE = 0.4;
 
+/**
+ * Mobiel (feedback 28-12): in Figma staat de pill niet op About, het
+ * cases-overzicht en Jobs; daar dus geen pill. Op de andere pagina's verbergt
+ * hij zich tijdens het scrollen, zodat hij geen tekst blijft bedekken.
+ */
+const MOBILE_HIDDEN_PAGES = ['about', 'cases-index', 'jobs'];
+const MOBILE_QUERY = '(max-width: 767px)';
+const SCROLL_IDLE_MS = 450;
+
+const isMobile = ref(false);
+const isScrolling = ref(false);
+let scrollIdleTimer: ReturnType<typeof setTimeout> | undefined;
+let mediaQuery: MediaQueryList | null = null;
+
+const hiddenOnMobile = computed(
+    () =>
+        isMobile.value &&
+        (MOBILE_HIDDEN_PAGES.includes(props.page) || isScrolling.value),
+);
+
+function onMediaChange(): void {
+    isMobile.value = !!mediaQuery?.matches;
+}
+
+function onScroll(): void {
+    scheduleUpdate();
+
+    if (!isMobile.value) {
+        return;
+    }
+
+    isScrolling.value = true;
+    clearTimeout(scrollIdleTimer);
+    scrollIdleTimer = setTimeout(() => {
+        isScrolling.value = false;
+    }, SCROLL_IDLE_MS);
+}
+
 const activeIndex = ref(-1);
 let frame = 0;
 
@@ -91,13 +129,18 @@ function scheduleUpdate(): void {
 }
 
 onMounted(() => {
+    mediaQuery = window.matchMedia(MOBILE_QUERY);
+    onMediaChange();
+    mediaQuery.addEventListener('change', onMediaChange);
     update();
-    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', scheduleUpdate, { passive: true });
 });
 
 onBeforeUnmount(() => {
-    window.removeEventListener('scroll', scheduleUpdate);
+    window.removeEventListener('scroll', onScroll);
+    mediaQuery?.removeEventListener('change', onMediaChange);
+    clearTimeout(scrollIdleTimer);
     window.removeEventListener('resize', scheduleUpdate);
 
     if (frame) {
@@ -115,7 +158,7 @@ onBeforeUnmount(() => {
             :href="pill.href"
             :avatars="pill.avatars"
             :desktop-bottom="pill.desktopBottom"
-            :visibility="activeIndex === index ? 1 : 0"
+            :visibility="activeIndex === index && !hiddenOnMobile ? 1 : 0"
             animated
         />
     </div>

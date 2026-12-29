@@ -82,7 +82,7 @@ it('passes the category and a short Dutch publish date to the blog index', funct
         ->assertInertia(fn ($page) => $page
             ->component('blog/Index')
             ->where('blogs.0.category', 'Branding')
-            ->where('blogs.0.publishedAt', '1 okt 2026'));
+            ->where('blogs.0.publishedAt', '1 Oct 2026'));
 });
 
 it('falls back to the creation date when a blog has no publish date', function () {
@@ -96,7 +96,7 @@ it('falls back to the creation date when a blog has no publish date', function (
 
     $this->get('/blog')
         ->assertOk()
-        ->assertInertia(fn ($page) => $page->where('blogs.0.publishedAt', '3 jun 2026'));
+        ->assertInertia(fn ($page) => $page->where('blogs.0.publishedAt', '3 Jun 2026'));
 });
 
 it('passes intro, labels, author and more articles to the blog page', function () {

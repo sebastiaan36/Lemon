@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
 use App\Models\CxbyExPageContent;
+use App\Support\LinkedCase;
 use Inertia\Response;
 
 class CxbyExController extends Controller
@@ -21,6 +22,7 @@ class CxbyExController extends Controller
         );
 
         $heroBgImage = mediaUrl($content->hero_bg_image);
+        $linkedCase = LinkedCase::find($content->case_id);
 
         return $this->page('CxbyEx', [
             'seoTitle' => $content->seo_title,
@@ -31,7 +33,8 @@ class CxbyExController extends Controller
             'caseBgImage' => mediaUrl($content->case_bg_image),
             'caseBodyText' => $content->case_body_text,
             'caseClientName' => $content->case_client_name,
-            'caseTags' => $content->case_tags ?? [],
+            'caseTags' => $linkedCase->labels($content->case_tags),
+            'caseUrl' => $linkedCase->url(),
             'bodyCol1' => $content->body_col1,
             'bodyCol2' => $content->body_col2,
             'quoteBgImage' => mediaUrl($content->quote_bg_image),

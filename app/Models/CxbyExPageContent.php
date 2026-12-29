@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Model;
     'case_bg_image',
     'case_body_text',
     'case_client_name',
+    'case_id',
     'case_tags',
     'body_col1',
     'body_col2',

@@ -44,13 +44,6 @@ class IndustryController extends Controller
             ->get()
             ->keyBy(fn (Blog $blog): string => (string) $blog->getKey());
 
-        $latestBlogs = Blog::query()
-            ->published()
-            ->latest('published_at')
-            ->latest('id')
-            ->limit(self::INSIGHTS_LIMIT)
-            ->get();
-
         primeMedia(
             $content->hero_bg_image,
             $content->cta_avatar,
@@ -70,7 +63,7 @@ class IndustryController extends Controller
             'ctaAvatar' => mediaUrl($content->cta_avatar),
             'seoTitle' => $content->seo_title,
             'industries' => $industries
-                ->map(fn (Industry $industry): array => $this->industry($industry, $cases, $blogs, $latestBlogs))
+                ->map(fn (Industry $industry): array => $this->industry($industry, $cases, $blogs))
                 ->all(),
         ], $content->seo_title ?: 'Industries — Lemon Scented Tea', $content->meta_description, $heroBgImage['url'] ?? null, shareImage: mediaUrl($content->seo_image));
     }
@@ -116,11 +109,14 @@ class IndustryController extends Controller
     /**
      * @param  Collection<string, CaseStudy>  $cases
      * @param  Collection<string, Blog>  $blogs
-     * @param  Collection<int, Blog>  $latestBlogs
      * @return array<string, mixed>
      */
-    private function industry(Industry $industry, Collection $cases, Collection $blogs, Collection $latestBlogs): array
+    private function industry(Industry $industry, Collection $cases, Collection $blogs): array
     {
+        $insights = $this->insights($industry, $blogs);
+        $secondaryLinksToInsights = $this->linksToInsights($industry->cta_secondary_text, $industry->cta_secondary_href);
+        $showSecondary = $insights !== [] || ! $secondaryLinksToInsights;
+
         return [
             'name' => $industry->name,
             'slug' => $industry->slug,
@@ -138,8 +134,8 @@ class IndustryController extends Controller
             'ctaText' => $industry->cta_text,
             'ctaPrimaryText' => $industry->cta_primary_text,
             'ctaPrimaryHref' => $industry->cta_primary_href,
-            'ctaSecondaryText' => $industry->cta_secondary_text,
-            'ctaSecondaryHref' => $industry->cta_secondary_href,
+            'ctaSecondaryText' => $showSecondary ? $industry->cta_secondary_text : null,
+            'ctaSecondaryHref' => $showSecondary ? $industry->cta_secondary_href : null,
             'proofTitle' => $industry->proof_title,
             'proofLogosColor' => $industry->proof_logos_color->value,
             'proofLogos' => collect($industry->proof_logos ?? [])
@@ -163,7 +159,7 @@ class IndustryController extends Controller
                 ->values()
                 ->all(),
             'insightsTitle' => $industry->insights_title,
-            'insights' => $this->insights($industry, $blogs, $latestBlogs),
+            'insights' => $insights,
         ];
     }
 
@@ -208,19 +204,17 @@ class IndustryController extends Controller
     }
 
     /**
-     * Gekozen blogs in selectievolgorde; zonder keuze de nieuwste.
+     * Precies de in de backend gekozen (gepubliceerde) blogs, in selectievolgorde.
+     * Niets gekozen = geen Insights-blok.
      *
      * @param  Collection<string, Blog>  $blogs
-     * @param  Collection<int, Blog>  $latestBlogs
      * @return list<array{title: string, slug: string, url: string, external: bool, category: string|null}>
      */
-    private function insights(Industry $industry, Collection $blogs, Collection $latestBlogs): array
+    private function insights(Industry $industry, Collection $blogs): array
     {
-        $chosen = collect($industry->insights_blogs ?? [])
+        return collect($industry->insights_blogs ?? [])
             ->map(fn (mixed $id): ?Blog => $blogs->get((string) $id))
-            ->filter();
-
-        return ($chosen->isNotEmpty() ? $chosen : $latestBlogs)
+            ->filter()
             ->take(self::INSIGHTS_LIMIT)
             ->map(fn (Blog $blog): array => [
                 'title' => $blog->title,
@@ -231,5 +225,18 @@ class IndustryController extends Controller
             ])
             ->values()
             ->all();
+    }
+
+    /**
+     * Is de knop een "View insights"-knop (naar het blog of het Insights-blok)?
+     * Die verdwijnt als er bij de branche geen insights staan.
+     */
+    private function linksToInsights(?string $text, ?string $href): bool
+    {
+        $href = (string) $href;
+
+        return str_contains(strtolower((string) $text), 'insight')
+            || str_starts_with($href, '/blog')
+            || str_contains($href, '#insights');
     }
 }

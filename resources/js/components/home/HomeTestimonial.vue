@@ -7,10 +7,10 @@ import { useAnimationLoop } from '@/composables/useAnimationLoop';
 import { wrap } from '@/lib/scrollAnimation';
 
 const props = defineProps<{
-    quote: string;
-    author: string;
-    authorAvatar: string;
-    logo: string;
+    quote?: string | null;
+    author?: string | null;
+    authorAvatar?: string | null;
+    logo?: string | null;
     clientLogos: string[];
     clientLogosColor?: LogoColor;
     viewportWidth: number;
@@ -23,6 +23,9 @@ const isCompact = computed(() => props.viewportWidth < 768);
 const TESTIMONIAL_LOGO_GAP = computed(() => (isCompact.value ? 40 : 80));
 const TESTIMONIAL_LOGO_WIDTH = computed(() => (isCompact.value ? 120 : 200));
 const TESTIMONIAL_LOGO_HEIGHT = computed(() => (isCompact.value ? 64 : 100));
+
+/** Zonder quote verdwijnt het hele quoteblok (ook de ruimte); de klantlogo's blijven. */
+const hasQuote = computed(() => !!props.quote?.trim());
 
 const rootRef = ref<HTMLElement | null>(null);
 const logoTrackRef = ref<HTMLElement | null>(null);
@@ -85,48 +88,56 @@ function shiftLogos(direction: 'prev' | 'next'): void {
 <template>
     <div
         ref="rootRef"
-        class="relative flex min-h-[50vh] flex-col items-center bg-[#0c0c0c] px-6 pt-[96px] pb-[110px] md:px-8 md:pt-[120px] md:pb-[170px]"
+        class="relative flex flex-col items-center bg-[#0c0c0c] px-6 md:px-8"
+        :class="
+            hasQuote
+                ? 'min-h-[50vh] pt-[96px] pb-[110px] md:pt-[120px] md:pb-[170px]'
+                : 'pt-[72px] pb-[72px] md:pt-[96px] md:pb-[96px]'
+        "
     >
         <!-- Quote + attributie -->
         <div
             class="z-10 flex w-full flex-col items-center"
             style="opacity: 1; transform: translateY(0)"
         >
-            <blockquote
-                class="mb-8 max-w-[477px] text-center font-avenir text-[19px] leading-[30px] font-normal tracking-[-0.01em] text-white md:mb-10 md:text-[24px] md:leading-[38px]"
-            >
-                {{ quote }}
-            </blockquote>
-
-            <!-- Attributie: logo + avatar + naam -->
-            <div class="flex items-center gap-4">
-                <!-- Geen organisatienaam beschikbaar in de props: logo blijft decoratief naast de auteursnaam.
-                     Figma: logo ~105px breed, even hoog als de naam ernaast. -->
-                <CmsImage
-                    sizes="140px"
-                    v-if="logo"
-                    :src="logo"
-                    alt=""
-                    class="h-[16px] w-auto max-w-[140px] object-contain brightness-0 invert md:h-[18px]"
-                />
-                <CmsImage
-                    sizes="38px"
-                    v-if="authorAvatar"
-                    :src="authorAvatar"
-                    :alt="author ? `Foto van ${author}` : ''"
-                    class="size-[38px] rounded-full object-cover"
-                />
-                <span
-                    v-if="author"
-                    class="font-avenir text-white"
-                    style="font-size: 18px; letter-spacing: -0.18px"
+            <template v-if="hasQuote">
+                <blockquote
+                    class="mb-8 max-w-[477px] text-center font-avenir text-[19px] leading-[30px] font-normal tracking-[-0.01em] text-white md:mb-10 md:text-[24px] md:leading-[38px]"
                 >
-                    {{ author }}
-                </span>
-            </div>
+                    {{ quote }}
+                </blockquote>
+
+                <!-- Attributie: logo + avatar + naam -->
+                <div class="flex items-center gap-4">
+                    <!-- Geen organisatienaam beschikbaar in de props: logo blijft decoratief naast de auteursnaam.
+                     Figma: logo ~105px breed, even hoog als de naam ernaast. -->
+                    <CmsImage
+                        sizes="140px"
+                        v-if="logo"
+                        :src="logo"
+                        alt=""
+                        class="h-[16px] w-auto max-w-[140px] object-contain brightness-0 invert md:h-[18px]"
+                    />
+                    <CmsImage
+                        sizes="38px"
+                        v-if="authorAvatar"
+                        :src="authorAvatar"
+                        :alt="author ? `Foto van ${author}` : ''"
+                        class="size-[38px] rounded-full object-cover"
+                    />
+                    <span
+                        v-if="author"
+                        class="font-avenir text-white"
+                        style="font-size: 18px; letter-spacing: -0.18px"
+                    >
+                        {{ author }}
+                    </span>
+                </div>
+            </template>
 
             <div
-                class="mt-[104px] w-full overflow-hidden md:mt-[170px]"
+                class="w-full overflow-hidden"
+                :class="hasQuote ? 'mt-[104px] md:mt-[170px]' : ''"
                 :style="{ height: `${TESTIMONIAL_LOGO_HEIGHT + 12}px` }"
             >
                 <div

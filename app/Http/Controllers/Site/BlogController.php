@@ -67,7 +67,7 @@ class BlogController extends Controller
                     'photo' => $authorPhoto,
                 ] : null,
                 'content' => $this->withQuoteAuthor(RichContent::toSafeHtml($blog->content), $blog->author_name, $authorPhoto),
-                'publishedAt' => $this->shortDutchDate($blog),
+                'publishedAt' => $this->shortDate($blog),
                 'seoTitle' => $blog->seo_title,
                 'metaDescription' => $blog->meta_description,
             ],
@@ -89,7 +89,7 @@ class BlogController extends Controller
             'source' => $blog->source,
             'category' => $blog->category,
             'headerPhoto' => mediaUrl($blog->header_photo),
-            'publishedAt' => $this->shortDutchDate($blog),
+            'publishedAt' => $this->shortDate($blog),
         ];
     }
 
@@ -130,14 +130,14 @@ class BlogController extends Controller
     }
 
     /**
-     * Korte Nederlandse datum zoals in het ontwerp ("1 okt 2026"). Valt terug op
-     * de aanmaakdatum wanneer er geen publicatiedatum is ingevuld.
+     * Korte Engelse datum, want de site is Engels ("1 Oct 2026", "21 May 2024").
+     * Valt terug op de aanmaakdatum wanneer er geen publicatiedatum is ingevuld.
      */
-    private function shortDutchDate(Blog $blog): ?string
+    private function shortDate(Blog $blog): ?string
     {
         // Externe insights zonder publicatiedatum: geen (misleidende) aanmaakdatum tonen.
         $date = $blog->published_at ?? ($blog->isExternal() ? null : $blog->created_at);
 
-        return $date ? str_replace('.', '', $date->locale('nl')->translatedFormat('j M Y')) : null;
+        return $date ? $date->locale('en')->translatedFormat('j M Y') : null;
     }
 }

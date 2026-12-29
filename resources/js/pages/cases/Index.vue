@@ -8,7 +8,7 @@ import PagePills from '@/components/PagePills.vue';
 import SiteFooter from '@/components/SiteFooter.vue';
 import SiteHeader from '@/components/SiteHeader.vue';
 
-type CaseItem = CaseCardItem;
+type CaseItem = CaseCardItem & { categories?: string[] };
 
 type RowItem = { type: 'case'; data: CaseItem } | { type: 'editorial' };
 
@@ -23,7 +23,8 @@ type Editorial = {
 
 const props = defineProps<{
     cases: CaseItem[];
-    allTouchpoints: string[];
+    /** Brand / Experience / Employee: alleen categorieën met cases. */
+    filterCategories: string[];
     editorial: Editorial;
 }>();
 
@@ -50,7 +51,9 @@ onUnmounted(() => document.removeEventListener('mousedown', onClickOutside));
 
 const filteredCases = computed(() =>
     activeFilter.value
-        ? props.cases.filter((c) => c.touchpoints.includes(activeFilter.value!))
+        ? props.cases.filter((c) =>
+              (c.categories ?? []).includes(activeFilter.value!),
+          )
         : props.cases,
 );
 
@@ -232,7 +235,7 @@ function rightAspect(rowIndex: number): string {
                                 Show all
                             </button>
                             <button
-                                v-for="tag in allTouchpoints"
+                                v-for="tag in filterCategories"
                                 :key="tag"
                                 class="flex w-full items-center px-5 py-3 text-left font-avenir text-[15px] tracking-[-0.45px] transition-colors hover:bg-white/5"
                                 :class="

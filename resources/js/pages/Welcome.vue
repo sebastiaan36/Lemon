@@ -108,10 +108,8 @@ const props = withDefaults(
     },
 );
 
-// Fallback-assets voor het testimonial-blok: tonen het Figma-ontwerp zolang het CMS leeg is.
-const FALLBACK_TESTIMONIAL_LOGO = '/figma-assets/delta-logo.png';
-const FALLBACK_TESTIMONIAL_AVATAR =
-    '/figma-assets/8a2fda0a-bf49-4b4c-b9a8-e66c433eed09.png';
+// Fallback-logo's zolang het CMS geen klantlogo's heeft. Het quoteblok heeft
+// bewust geen fallback: leeg in het CMS = geen quoteblok op de site.
 const FALLBACK_CLIENT_LOGOS = [
     '/figma-assets/72b82c06-224e-447c-a6e3-63cf81af6fbf.png',
     '/figma-assets/e6fdd583-cf9b-4016-89eb-8a00b937a435.png',
@@ -168,14 +166,24 @@ const heroProgress = computed(() => {
 });
 const servicesProgress = sectionProgress('services');
 
+const isDesktop = computed(() => viewportWidth.value >= 768);
+
 function sy(value: number): string {
     return scaleY(value, viewportHeight.value);
 }
 
 // ─── Nav kleur ────────────────────────────────────────────────────────────────
 const HEADER_PROBE_OFFSET = 40;
+/**
+ * Services-voortgang waarop de video (bijna) schermvullend achter de header
+ * staat (zie HomeServicesLayers); daarvoor is het nog een kaart op geel.
+ */
+const SERVICES_FULLSCREEN_PROGRESS = 0.06;
 const navOnYellow = computed(() => {
-    if (servicesProgress.value > 0.02 && servicesProgress.value < 0.99) {
+    if (
+        servicesProgress.value > SERVICES_FULLSCREEN_PROGRESS &&
+        servicesProgress.value < 0.99
+    ) {
         return false;
     }
 
@@ -262,13 +270,6 @@ const heroBackdropHidden = computed(
     () => servicesProgress.value >= 1 && casesStarted.value,
 );
 
-// Val terug op de Figma-assets zolang het CMS nog geen content heeft.
-const resolvedTestimonialLogo = computed(
-    () => props.testimonialLogo || FALLBACK_TESTIMONIAL_LOGO,
-);
-const resolvedTestimonialAvatar = computed(
-    () => props.testimonialAuthorAvatar || FALLBACK_TESTIMONIAL_AVATAR,
-);
 // Voortgang (0–1) van de team-sectie van binnenkomen tot verlaten van de viewport.
 const teamPassProgress = computed(() => {
     const box = boxes.value.team;
@@ -358,14 +359,19 @@ const resolvedClientLogos = computed(() =>
         :style="{
             position: 'relative',
             zIndex: 5,
-            minHeight: sy(601),
+            // Desktop: extra hoogte zodat de titel langer staat. Mobiel: het gele
+            // vlak eindigt vlak onder de titel, de foto volgt ~90px eronder (Figma).
+            minHeight: isDesktop ? `max(${sy(601)}, 150vh)` : undefined,
             paddingTop: `max(${sy(194)}, 110px)`,
+            paddingBottom: isDesktop ? undefined : '70px',
         }"
     >
-        <!-- Slot van het manifest ("That's what we call ...") op een eigen regel -->
+        <!-- Slot van het manifest ("That's what we call ...") op een eigen regel.
+             Desktop: de titel blijft even staan (sticky) voordat de services-kaart komt. -->
         <h2
             ref="aboutTextRef"
-            class="mx-auto px-6 text-center font-avenir text-[clamp(52px,9vw,150px)] leading-[0.92] tracking-[-0.04em] text-balance text-[#101010]"
+            :style="isDesktop ? { top: `max(${sy(194)}, 110px)` } : undefined"
+            class="mx-auto px-6 text-center font-avenir text-[clamp(52px,9vw,150px)] leading-[0.92] tracking-[-0.04em] text-balance text-[#101010] md:sticky"
             style="font-weight: 900; font-style: oblique"
         >
             {{ introStatement }}
@@ -407,18 +413,13 @@ const resolvedClientLogos = computed(() =>
     <section
         ref="testimonialRef"
         data-pill-section="testimonial"
-        style="
-            min-height: 50vh;
-            position: relative;
-            z-index: 9;
-            background: #0c0c0c;
-        "
+        style="position: relative; z-index: 9; background: #0c0c0c"
     >
         <HomeTestimonial
             :quote="testimonialQuote"
             :author="testimonialAuthor"
-            :author-avatar="resolvedTestimonialAvatar"
-            :logo="resolvedTestimonialLogo"
+            :author-avatar="testimonialAuthorAvatar"
+            :logo="testimonialLogo"
             :client-logos="resolvedClientLogos"
             :client-logos-color="clientLogosColor"
             :viewport-width="viewportWidth"

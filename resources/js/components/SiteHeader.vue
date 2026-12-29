@@ -504,7 +504,7 @@ function closeMenu() {
             <a
                 ref="ctaRef"
                 :href="contactHref"
-                class="hidden h-[50px] w-[138px] items-center justify-center rounded-[30px] font-avenir text-[16px] transition-colors duration-500 md:flex"
+                class="flex h-[38px] items-center justify-center rounded-[30px] px-4 font-avenir text-[14px] whitespace-nowrap transition-colors duration-500 md:h-[50px] md:w-[138px] md:px-0 md:text-[16px]"
                 :class="{ 'backdrop-blur-[10px]': useGlassCta }"
                 :style="
                     useGlassCta

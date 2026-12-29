@@ -4,9 +4,11 @@ namespace App\Filament\Resources\AboutPageContents;
 
 use App\Filament\Resources\AboutPageContents\Pages\ManageAboutPageContents;
 use App\Models\AboutPageContent;
+use App\Models\CaseStudy;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
 use BackedEnum;
 use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -91,8 +93,14 @@ class AboutPageContentResource extends Resource
                     TextInput::make('growth_client_name')
                         ->label('Klantnaam op de afbeelding (bijv. Veloretti)'),
 
+                    Select::make('growth_case_id')
+                        ->label('Case (voor de labels)')
+                        ->searchable()
+                        ->options(fn (): array => CaseStudy::query()->orderBy('name')->pluck('name', 'id')->all())
+                        ->helperText('De labels komen automatisch van deze case (de services van de case). Geen case gekozen = de tags hieronder.'),
+
                     TagsInput::make('growth_tags')
-                        ->label('Tags rechtsonder op de afbeelding (max. 3)')
+                        ->label('Eigen tags (alleen zonder gekozen case)')
                         ->placeholder('Voeg tag toe...')
                         ->helperText('Worden als witte pills rechtsonder in de afbeelding weergegeven.'),
                 ]),
@@ -235,8 +243,14 @@ class AboutPageContentResource extends Resource
                     TextInput::make('narrative_client_name')
                         ->label('Klantnaam op de afbeelding'),
 
+                    Select::make('narrative_case_id')
+                        ->label('Case (voor de labels)')
+                        ->searchable()
+                        ->options(fn (): array => CaseStudy::query()->orderBy('name')->pluck('name', 'id')->all())
+                        ->helperText('De labels komen automatisch van deze case (de services van de case). Geen case gekozen = de tags hieronder.'),
+
                     TagsInput::make('narrative_tags')
-                        ->label('Tags rechtsonder op de afbeelding (max. 3)')
+                        ->label('Eigen tags (alleen zonder gekozen case)')
                         ->placeholder('Voeg tag toe...'),
                 ]),
 

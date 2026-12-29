@@ -307,6 +307,20 @@ const heroTitleLines = computed(() => {
         ? lines
         : [props.caseStudy.heroTitle || props.caseStudy.name];
 });
+/**
+ * Mobiel (feedback 28-12): elke ingestelde titelregel blijft heel. De letter
+ * krimpt zodat de langste regel binnen de zijmarges (2 × 33px) past, met als
+ * maximum de oude maat (15,74vw). Avenir Black oblique: ~0,5em per teken.
+ */
+const HERO_TITLE_CHAR_WIDTH_EM = 0.52;
+const heroTitleMobileSize = computed(() => {
+    const longest = Math.max(
+        ...heroTitleLines.value.map((line) => line.trim().length),
+        1,
+    );
+
+    return `min(15.74vw, calc((100vw - 66px) / ${(longest * HERO_TITLE_CHAR_WIDTH_EM).toFixed(2)}))`;
+});
 const preCalloutIndex = ref(0);
 const preCalloutGalleryItems = computed(
     () => props.caseStudy.preCalloutGalleryItems || [],
@@ -516,7 +530,7 @@ function pad2(n: number): string {
                     {{ caseStudy.heroSubtitle || caseStudy.clientName }}
                 </p>
                 <h1
-                    class="mx-auto mb-[13.7vw] max-w-[63vw] text-center font-avenir text-[15.74vw] leading-[0.882] tracking-[-0.03em] lg:mb-[86px] lg:text-[137px] lg:leading-[0.9] lg:tracking-[-4.11px]"
+                    class="mx-auto mb-[13.7vw] text-center font-avenir text-(length:--hero-title-size) leading-[0.95] tracking-[-0.03em] lg:mb-[86px] lg:text-[137px] lg:leading-[0.9] lg:tracking-[-4.11px]"
                     :class="
                         heroTitleLines.length > 1
                             ? 'lg:max-w-[1041px]'
@@ -526,12 +540,13 @@ function pad2(n: number): string {
                         color: accentColor,
                         fontWeight: '900',
                         fontStyle: 'oblique',
+                        '--hero-title-size': heroTitleMobileSize,
                     }"
                 >
                     <span
                         v-for="line in heroTitleLines"
                         :key="line"
-                        class="block"
+                        class="block max-lg:whitespace-nowrap"
                     >
                         {{ line }}
                     </span>
@@ -643,7 +658,7 @@ function pad2(n: number): string {
                                 class="font-avenir text-[11px] leading-[18px]"
                                 style="font-weight: 300"
                             >
-                                Touchpoints
+                                Services
                             </p>
                             <p
                                 class="font-avenir text-[15px] leading-[20px] tracking-[-0.01em]"
@@ -691,7 +706,7 @@ function pad2(n: number): string {
                             class="font-avenir text-[12px] leading-[22px]"
                             style="font-weight: 300"
                         >
-                            Touchpoints
+                            Services
                         </p>
                         <p
                             class="font-avenir text-[18px] leading-[22px] tracking-[-0.54px]"

@@ -170,8 +170,9 @@ class CaseStudyResource extends Resource
                         ->maxSize(10 * 1024),
                     LogoColorSelect::make('intro_logo_color', LogoColor::Original),
                     TagsInput::make('touchpoints')
-                        ->label('Touchpoints')
-                        ->placeholder('Voeg touchpoint toe'),
+                        ->label('Services')
+                        ->placeholder('Voeg service toe')
+                        ->helperText('Staan op de case als "Services" en worden ook gebruikt voor het filter op de cases-pagina en voor de labels op About, CXbyEX en Industries.'),
                     TextInput::make('overview_title')
                         ->label('Linker titelblok')
                         ->helperText('Bijvoorbeeld: With great animals comes great responsibility.'),

@@ -5,10 +5,12 @@ namespace App\Filament\Resources\CxbyExPageContents;
 use App\Enums\LogoColor;
 use App\Filament\Forms\LogoColorSelect;
 use App\Filament\Resources\CxbyExPageContents\Pages\ManageCxbyExPageContents;
+use App\Models\CaseStudy;
 use App\Models\CxbyExPageContent;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
 use BackedEnum;
 use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -83,8 +85,14 @@ class CxbyExPageContentResource extends Resource
                         ->label('Klantnaam (geel)')
                         ->maxLength(100),
 
+                    Select::make('case_id')
+                        ->label('Case (link + labels)')
+                        ->searchable()
+                        ->options(fn (): array => CaseStudy::query()->orderBy('name')->pluck('name', 'id')->all())
+                        ->helperText('De hele kaart linkt naar deze case en de labels komen automatisch van de case. Geen case = geen link en de tags hiernaast.'),
+
                     TagsInput::make('case_tags')
-                        ->label('Tags (pills)')
+                        ->label('Eigen tags (alleen zonder gekozen case)')
                         ->placeholder('Voeg tag toe'),
                 ])->columns(2),
 

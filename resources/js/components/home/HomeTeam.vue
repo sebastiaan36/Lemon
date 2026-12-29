@@ -44,7 +44,7 @@ const DESKTOP_LAYOUT: TeamLayout = {
     frameWidth: 1640,
     frameHeight: 1092,
     title: { centerX: 789.5, top: 222, fontSize: 339.39 },
-    description: { top: 777, width: 390, fontSize: 18 },
+    description: { top: 740, width: 560, fontSize: 22 },
     button: { top: 927, width: 155, height: 65, fontSize: 23 },
     photos: [
         { x: 200, y: 180, width: 196, height: 261, rotate: 2.66, front: false },
@@ -67,7 +67,7 @@ const MOBILE_LAYOUT: TeamLayout = {
     frameWidth: 540,
     frameHeight: 980,
     title: { centerX: 271.8, top: 342, fontSize: 131 },
-    description: { top: 539, width: 390, fontSize: 18 },
+    description: { top: 539, width: 440, fontSize: 16 },
     button: { top: 689, width: 155, height: 65, fontSize: 23 },
     photos: [
         { x: -18, y: 281, width: 128, height: 170, rotate: 2.66, front: false },
@@ -132,14 +132,26 @@ const titleStyle = computed<CSSProperties>(() => {
     };
 });
 
+/**
+ * Tekst en knop staan samen in één kolom, zodat de knop meeschuift als de tekst
+ * langer wordt. Tekstgrootte vast (22px desktop, 16px mobiel), gelijk aan Services.
+ */
+const isDesktop = computed(() => props.viewportWidth >= 768);
+
+const copyStyle = computed<CSSProperties>(() => ({
+    top: unit(layout.value.description.top),
+    gap: isDesktop.value ? '40px' : '28px',
+}));
+
 const descriptionStyle = computed<CSSProperties>(() => {
     const { description } = layout.value;
 
     return {
-        top: unit(description.top),
-        width: `max(${unit(description.width)}, min(320px, calc(100vw - 48px)))`,
-        fontSize: `max(13px, ${unit(description.fontSize)})`,
-        lineHeight: 1.33,
+        width: isDesktop.value
+            ? `min(${description.width}px, calc(100vw - 96px))`
+            : `min(${description.width}px, calc(100vw - 48px))`,
+        fontSize: `${description.fontSize}px`,
+        lineHeight: isDesktop.value ? '32px' : '24px',
         letterSpacing: '-0.01em',
     };
 });
@@ -147,11 +159,10 @@ const descriptionStyle = computed<CSSProperties>(() => {
 const buttonStyle = computed<CSSProperties>(() => {
     const { button } = layout.value;
 
-    // Op desktop een vaste maat (Figma: 155×65, 23px); alleen de positie schaalt mee.
-    const fixedSize = props.viewportWidth >= 768;
+    // Op desktop een vaste maat (Figma: 155×65, 23px); op mobiel schaalt hij mee.
+    const fixedSize = isDesktop.value;
 
     return {
-        top: unit(button.top),
         width: fixedSize ? `${button.width}px` : unit(button.width),
         height: fixedSize ? `${button.height}px` : unit(button.height),
         fontSize: fixedSize ? `${button.fontSize}px` : unit(button.fontSize),
@@ -388,18 +399,23 @@ function photoStyle(index: number, visible = true): CSSProperties {
         </div>
 
         <!-- Beschrijving + knop -->
-        <p
-            class="absolute left-1/2 z-10 -translate-x-1/2 text-center font-avenir text-black"
-            :style="descriptionStyle"
+        <div
+            class="absolute left-1/2 z-10 flex -translate-x-1/2 flex-col items-center"
+            :style="copyStyle"
         >
-            {{ description }}
-        </p>
-        <a
-            :href="buttonHref || '#about'"
-            class="absolute left-1/2 z-10 flex min-h-[44px] min-w-[112px] -translate-x-1/2 items-center justify-center rounded-[34px] border border-black font-avenir text-black transition-colors hover:bg-black hover:text-[#ffc700]"
-            :style="buttonStyle"
-        >
-            {{ buttonText || 'About us' }}
-        </a>
+            <p
+                class="text-center font-avenir text-black"
+                :style="descriptionStyle"
+            >
+                {{ description }}
+            </p>
+            <a
+                :href="buttonHref || '#about'"
+                class="flex min-h-[44px] min-w-[112px] items-center justify-center rounded-[34px] border border-black font-avenir text-black transition-colors hover:bg-black hover:text-[#ffc700]"
+                :style="buttonStyle"
+            >
+                {{ buttonText || 'About us' }}
+            </a>
+        </div>
     </div>
 </template>

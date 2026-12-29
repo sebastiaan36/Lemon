@@ -173,7 +173,7 @@ function scrollToContent() {
                 </h1>
                 <p
                     v-if="heroSubtitle"
-                    class="mt-6 font-avenir text-[22px] tracking-[-0.66px] text-white"
+                    class="mx-auto mt-6 max-w-[52vw] font-avenir text-[22px] leading-[1.3] tracking-[-0.66px] text-balance text-white md:max-w-none"
                 >
                     {{ heroSubtitle }}
                 </p>
@@ -234,7 +234,7 @@ function scrollToContent() {
                         <button
                             v-for="job in jobs"
                             :key="job.slug"
-                            class="flex items-center text-left font-avenir text-[22px] leading-[1.8] tracking-[-0.66px] transition-opacity"
+                            class="flex items-start py-[7px] text-left font-avenir text-[22px] leading-[1.2] tracking-[-0.66px] transition-opacity"
                             :class="
                                 activeSlug === job.slug
                                     ? 'text-white opacity-100'
@@ -243,7 +243,11 @@ function scrollToContent() {
                             style="font-weight: 900; font-style: oblique"
                             @click="scrollToJob(job.slug)"
                         >
-                            <span class="flex w-[34px] shrink-0 items-center">
+                            <!-- Regels binnen één vacature staan dichter op elkaar dan de
+                                 ruimte tussen vacatures (feedback 28-12) -->
+                            <span
+                                class="flex h-[1.2em] w-[34px] shrink-0 items-center"
+                            >
                                 <svg
                                     v-if="activeSlug === job.slug"
                                     xmlns="http://www.w3.org/2000/svg"
@@ -251,7 +255,7 @@ function scrollToContent() {
                                     height="22"
                                     viewBox="0 0 23 23"
                                     fill="none"
-                                    class="-translate-y-[5px]"
+                                    class="-translate-y-[3px]"
                                 >
                                     <path
                                         d="M8.18557 21.7141L21.7143 21.7141L21.7143 7.5796"

@@ -26,6 +26,8 @@ const props = defineProps<{
 // Video: position:fixed (zoals hero), clip-path clipt van gecentreerde kaart → fullscreen
 // Fase 0.00–0.12: expansie; daarna krijgt elke dienst een even groot deel van de scroll.
 const SERVICES_STORY_START = 0.12;
+/** Mobiel: de kaart volgt de titel omhoog, maar blijft onder de header. */
+const MOBILE_CARD_MIN_TOP = 110;
 const SERVICES_EMPLOYEE_EXIT_START = 0.985;
 const SERVICES_EMPLOYEE_EXIT_END = 1;
 
@@ -55,8 +57,9 @@ const videoStyle = computed<CSSProperties>(() => {
     const leadOpacity = ease(rangeProgress(lp, 0.05, 0.28));
     const fullscreenT = ease(rangeProgress(sp, 0.03, 0.065));
     const textBottomViewport = props.aboutTextBottom ?? 194 + 297;
-    const targetTop = textBottomViewport + 110;
     const compact = props.viewportWidth < 768;
+    // Mobiel (Figma): kaart ~90px onder de titel; desktop houdt 110px aan.
+    const targetTop = textBottomViewport + (compact ? 90 : 110);
     const startWidth = compact
         ? props.viewportWidth - 48
         : props.viewportWidth * 0.8;
@@ -69,10 +72,11 @@ const videoStyle = computed<CSSProperties>(() => {
               props.viewportHeight * 0.58,
           );
     const startTop = props.viewportHeight + 32;
-    const settledTop = Math.max(
-        targetTop,
-        props.viewportHeight - startHeight - 24,
-    );
+    // Desktop: niet hoger dan de onderkant van het scherm toelaat. Mobiel: direct
+    // onder de titel (feedback 28-12: geen leeg geel vlak tussen titel en foto).
+    const settledTop = compact
+        ? Math.max(targetTop, MOBILE_CARD_MIN_TOP)
+        : Math.max(targetTop, props.viewportHeight - startHeight - 24);
     const enterTop = lerp(startTop, settledTop, leadInT);
 
     const top = lerp(enterTop, 0, fullscreenT);
