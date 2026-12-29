@@ -49,8 +49,18 @@ const props = defineProps<{
 const FALLBACK_PHONE = '+31 (0) 20 606 3580';
 const FALLBACK_EMAIL = 'info@lemonscentedtea.com';
 
+/**
+ * Internationaal nummer altijd met +: "31655123673" en "0031655123673" worden
+ * "+31655123673". Nummers met + of één voorloopnul blijven zoals ingevuld.
+ */
+function withCountryPlus(phone: string): string {
+    const trimmed = phone.trim().replace(/^00/, '+');
+
+    return /^[1-9]/.test(trimmed) ? `+${trimmed}` : trimmed;
+}
+
 function memberPhone(member: TeamMember): string {
-    return member.phone || props.heroPhone || FALLBACK_PHONE;
+    return withCountryPlus(member.phone || props.heroPhone || FALLBACK_PHONE);
 }
 
 /**
@@ -731,16 +741,21 @@ section div::-webkit-scrollbar {
     display: none;
 }
 
+/* Eigen compositing-laag (translate3d + will-change): anders pauzeert de
+   browser (vooral Safari, met de gemaskerde logo's) de animatie tijdens het
+   scrollen omdat hij dan op de main thread draait. */
 @keyframes marquee {
     from {
-        transform: translateX(0);
+        transform: translate3d(0, 0, 0);
     }
     to {
-        transform: translateX(-25%);
+        transform: translate3d(-25%, 0, 0);
     }
 }
 
 .animate-marquee {
     animation: marquee 20s linear infinite;
+    will-change: transform;
+    backface-visibility: hidden;
 }
 </style>
