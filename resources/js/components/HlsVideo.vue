@@ -273,8 +273,79 @@ watch(
     },
 );
 
+type AudioTrackListLike = EventTarget &
+    ArrayLike<{ enabled: boolean }> & { length: number };
+
+/** `audioTracks` bestaat alleen in Safari en ontbreekt in de DOM-types. */
+function audioTracksOf(el: HTMLVideoElement): AudioTrackListLike | undefined {
+    return (el as unknown as { audioTracks?: AudioTrackListLike }).audioTracks;
+}
+
+/**
+ * Bunny levert het geluid als aparte Engelse track die niet als standaard is
+ * gemarkeerd (DEFAULT=NO). De eigen speler van Safari/iOS kan die overslaan
+ * als het apparaat op een andere taal staat; zet dan zelf de eerste track aan.
+ */
+function enableAudioTrack(el: HTMLVideoElement): void {
+    const tracks = audioTracksOf(el);
+
+    if (!tracks || tracks.length === 0) {
+        return;
+    }
+
+    if (!Array.from(tracks).some((track) => track.enabled)) {
+        tracks[0].enabled = true;
+    }
+}
+
+let soundListeners: AbortController | null = null;
+
+/** Speelt af met geluid; aanroepen vanuit een klik van de bezoeker. */
+function playWithSound(): void {
+    const el = videoRef.value;
+
+    if (!el) {
+        return;
+    }
+
+    el.muted = false;
+    el.volume = 1;
+    enableAudioTrack(el);
+
+    // Tracks kunnen pas na het laden bekend zijn.
+    soundListeners?.abort();
+    soundListeners = new AbortController();
+    const { signal } = soundListeners;
+    const enable = (): void => enableAudioTrack(el);
+
+    el.addEventListener('loadedmetadata', enable, { signal });
+    el.addEventListener('playing', enable, { signal });
+    audioTracksOf(el)?.addEventListener('addtrack', enable, { signal });
+
+    el.play().catch((error: unknown) => {
+        // Geklikt voordat de stream gekoppeld was: het laden breekt play() af.
+        if (error instanceof DOMException && error.name === 'AbortError') {
+            el.addEventListener(
+                'canplay',
+                () => {
+                    const { top, bottom } = el.getBoundingClientRect();
+
+                    // Niet alsnog starten als de bezoeker al is doorgescrold.
+                    if (bottom > 0 && top < window.innerHeight) {
+                        void el.play().catch(() => undefined);
+                    }
+                },
+                { once: true, signal },
+            );
+        }
+    });
+}
+
+onUnmounted(() => soundListeners?.abort());
+
 // Expose the raw video element so parent components can call play/pause
 defineExpose({
+    playWithSound,
     get videoEl(): HTMLVideoElement | null {
         return videoRef.value;
     },

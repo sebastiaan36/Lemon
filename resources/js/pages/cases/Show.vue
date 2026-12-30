@@ -256,13 +256,11 @@ const heroVideoRef = ref<InstanceType<typeof HlsVideo> | null>(null);
 const heroPlaying = ref(false);
 
 function playHeroVideo(): void {
-    const el = heroVideoRef.value?.videoEl;
-
-    if (!el) {
+    if (!heroVideoRef.value?.videoEl) {
         return;
     }
 
-    void el.play();
+    heroVideoRef.value.playWithSound();
     heroPlaying.value = true;
 }
 

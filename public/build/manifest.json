@@ -1,126 +1,122 @@
 {
-  "_AppLayout-C1DURrEk.js": {
-    "file": "assets/AppLayout-C1DURrEk.js",
+  "_AppLayout-BtGchiMh.js": {
+    "file": "assets/AppLayout-BtGchiMh.js",
     "name": "AppLayout",
     "imports": [
       "resources/js/app.ts",
-      "_core-swLRNm4N.js",
-      "_routes-BaA44hdu.js",
-      "_RovingFocusGroup-D2Mm68da.js",
-      "_useForwardExpose-CmHJce0b.js",
-      "_useForwardPropsEmits-CaHCyPlm.js",
-      "_createLucideIcon-C0C0Og_7.js"
+      "_core-BYChlCAF.js",
+      "_routes-CxgUC4pL.js",
+      "_RovingFocusGroup-DcN4cyKf.js",
+      "_useForwardExpose-dPS-8eIz.js",
+      "_useForwardPropsEmits-CFO8Q_zq.js",
+      "_createLucideIcon-CZRYp_13.js"
     ]
   },
-  "_AuthLayout-DL2EDdGD.js": {
-    "file": "assets/AuthLayout-DL2EDdGD.js",
+  "_AuthLayout-BTBmo0Wj.js": {
+    "file": "assets/AuthLayout-BTBmo0Wj.js",
     "name": "AuthLayout",
     "imports": [
       "resources/js/app.ts",
-      "_routes-BaA44hdu.js"
+      "_routes-CxgUC4pL.js"
     ]
   },
-  "_BlogCard-CMUm-jde.js": {
-    "file": "assets/BlogCard-CMUm-jde.js",
+  "_BlogCard-CuynkOZK.js": {
+    "file": "assets/BlogCard-CuynkOZK.js",
     "name": "BlogCard",
     "imports": [
       "resources/js/app.ts",
-      "_SiteHeader-WBMOEY1e.js"
+      "_SiteHeader-C0B8BqD7.js"
     ]
   },
-  "_CaseCard-XNhZvakD.js": {
-    "file": "assets/CaseCard-XNhZvakD.js",
+  "_CaseCard-C1TC7v2r.js": {
+    "file": "assets/CaseCard-C1TC7v2r.js",
     "name": "CaseCard",
     "imports": [
       "resources/js/app.ts",
-      "_SiteHeader-WBMOEY1e.js"
+      "_SiteHeader-C0B8BqD7.js"
     ]
   },
-  "_DialogTitle-CuZK420h.js": {
-    "file": "assets/DialogTitle-CuZK420h.js",
+  "_DialogTitle-Tb79MHsX.js": {
+    "file": "assets/DialogTitle-Tb79MHsX.js",
     "name": "DialogTitle",
     "imports": [
       "resources/js/app.ts",
-      "_core-swLRNm4N.js",
-      "_routes-BaA44hdu.js",
-      "_AppLayout-C1DURrEk.js",
-      "_useForwardPropsEmits-CaHCyPlm.js"
+      "_core-BYChlCAF.js",
+      "_routes-CxgUC4pL.js",
+      "_AppLayout-BtGchiMh.js",
+      "_useForwardPropsEmits-CFO8Q_zq.js"
     ]
   },
-  "_InputError-C_OpeYev.js": {
-    "file": "assets/InputError-C_OpeYev.js",
+  "_InputError-DZ7Yad-G.js": {
+    "file": "assets/InputError-DZ7Yad-G.js",
     "name": "InputError",
     "imports": [
       "resources/js/app.ts",
-      "_core-swLRNm4N.js",
-      "_routes-BaA44hdu.js"
+      "_core-BYChlCAF.js",
+      "_routes-CxgUC4pL.js"
     ]
   },
-  "_Label-B27CViRp.js": {
-    "file": "assets/Label-B27CViRp.js",
+  "_Label-KSV1roll.js": {
+    "file": "assets/Label-KSV1roll.js",
     "name": "Label",
     "imports": [
       "resources/js/app.ts",
-      "_core-swLRNm4N.js",
-      "_useForwardExpose-CmHJce0b.js",
-      "_routes-BaA44hdu.js"
+      "_core-BYChlCAF.js",
+      "_useForwardExpose-dPS-8eIz.js",
+      "_routes-CxgUC4pL.js"
     ]
   },
-  "_Layout-CWFUsY1a.js": {
-    "file": "assets/Layout-CWFUsY1a.js",
+  "_Layout-BPhEFS71.js": {
+    "file": "assets/Layout-BPhEFS71.js",
     "name": "Layout",
     "imports": [
       "resources/js/app.ts",
-      "_routes-BaA44hdu.js",
-      "_core-swLRNm4N.js",
-      "_AppLayout-C1DURrEk.js"
+      "_routes-CxgUC4pL.js",
+      "_core-BYChlCAF.js",
+      "_AppLayout-BtGchiMh.js"
     ]
   },
-  "_LogoMark-DV7LGr9i.js": {
-    "file": "assets/LogoMark-DV7LGr9i.js",
+  "_LogoMark-DD1DoP_3.js": {
+    "file": "assets/LogoMark-DD1DoP_3.js",
     "name": "LogoMark",
     "imports": [
       "resources/js/app.ts",
-      "_SiteHeader-WBMOEY1e.js"
+      "_SiteHeader-C0B8BqD7.js"
     ]
   },
-  "_PagePills-BIY-bpPc.js": {
-    "file": "assets/PagePills-BIY-bpPc.js",
+  "_PagePills-CXi9XTjh.js": {
+    "file": "assets/PagePills-CXi9XTjh.js",
     "name": "PagePills",
     "imports": [
       "resources/js/app.ts",
-      "_SiteHeader-WBMOEY1e.js"
+      "_SiteHeader-C0B8BqD7.js"
     ]
   },
-  "_PasswordInput-V8aC3Mqc.js": {
-    "file": "assets/PasswordInput-V8aC3Mqc.js",
+  "_PasswordInput-DZixZsQk.js": {
+    "file": "assets/PasswordInput-DZixZsQk.js",
     "name": "PasswordInput",
     "imports": [
       "resources/js/app.ts",
-      "_createLucideIcon-C0C0Og_7.js",
-      "_InputError-C_OpeYev.js",
-      "_routes-BaA44hdu.js"
+      "_createLucideIcon-CZRYp_13.js",
+      "_InputError-DZ7Yad-G.js",
+      "_routes-CxgUC4pL.js"
     ]
   },
-  "_RovingFocusGroup-D2Mm68da.js": {
-    "file": "assets/RovingFocusGroup-D2Mm68da.js",
+  "_RovingFocusGroup-DcN4cyKf.js": {
+    "file": "assets/RovingFocusGroup-DcN4cyKf.js",
     "name": "RovingFocusGroup",
     "imports": [
       "resources/js/app.ts",
-      "_routes-BaA44hdu.js",
-      "_useForwardExpose-CmHJce0b.js"
+      "_routes-CxgUC4pL.js",
+      "_useForwardExpose-dPS-8eIz.js"
     ]
   },
-  "_SiteHeader-Cp6Xra-T.css": {
-    "file": "assets/SiteHeader-Cp6Xra-T.css",
-    "src": "_SiteHeader-Cp6Xra-T.css"
-  },
-  "_SiteHeader-WBMOEY1e.js": {
-    "file": "assets/SiteHeader-WBMOEY1e.js",
+  "_SiteHeader-C0B8BqD7.js": {
+    "file": "assets/SiteHeader-C0B8BqD7.js",
     "name": "SiteHeader",
     "imports": [
       "resources/js/app.ts",
-      "_core-swLRNm4N.js"
+      "_core-BYChlCAF.js"
     ],
     "dynamicImports": [
       "node_modules/hls.js/dist/hls.mjs"
@@ -129,122 +125,126 @@
       "assets/SiteHeader-Cp6Xra-T.css"
     ]
   },
-  "_Spinner-BW-ZJcOL.js": {
-    "file": "assets/Spinner-BW-ZJcOL.js",
+  "_SiteHeader-Cp6Xra-T.css": {
+    "file": "assets/SiteHeader-Cp6Xra-T.css",
+    "src": "_SiteHeader-Cp6Xra-T.css"
+  },
+  "_Spinner-B9zhkz9D.js": {
+    "file": "assets/Spinner-B9zhkz9D.js",
     "name": "Spinner",
     "imports": [
       "resources/js/app.ts",
-      "_createLucideIcon-C0C0Og_7.js",
-      "_routes-BaA44hdu.js"
+      "_createLucideIcon-CZRYp_13.js",
+      "_routes-CxgUC4pL.js"
     ]
   },
-  "_TextLink-B9isuphv.js": {
-    "file": "assets/TextLink-B9isuphv.js",
+  "_TextLink-BzfLYPu8.js": {
+    "file": "assets/TextLink-BzfLYPu8.js",
     "name": "TextLink",
     "imports": [
       "resources/js/app.ts"
     ]
   },
-  "_VideoHero-YzHSkjoE.js": {
-    "file": "assets/VideoHero-YzHSkjoE.js",
+  "_VideoHero-BkK0gx2m.js": {
+    "file": "assets/VideoHero-BkK0gx2m.js",
     "name": "VideoHero",
     "imports": [
       "resources/js/app.ts",
-      "_SiteHeader-WBMOEY1e.js",
-      "_PagePills-BIY-bpPc.js"
+      "_SiteHeader-C0B8BqD7.js",
+      "_PagePills-CXi9XTjh.js"
     ]
   },
-  "_check-Cx0loPqf.js": {
-    "file": "assets/check-Cx0loPqf.js",
+  "_check-CSqLlCGV.js": {
+    "file": "assets/check-CSqLlCGV.js",
     "name": "check",
     "imports": [
-      "_createLucideIcon-C0C0Og_7.js"
+      "_createLucideIcon-CZRYp_13.js"
     ]
   },
-  "_confirm-GVUfZ7re.js": {
-    "file": "assets/confirm-GVUfZ7re.js",
+  "_confirm-Dup-Wjkw.js": {
+    "file": "assets/confirm-Dup-Wjkw.js",
     "name": "confirm",
     "imports": [
-      "_routes-BaA44hdu.js"
+      "_routes-CxgUC4pL.js"
     ]
   },
-  "_core-swLRNm4N.js": {
-    "file": "assets/core-swLRNm4N.js",
+  "_core-BYChlCAF.js": {
+    "file": "assets/core-BYChlCAF.js",
     "name": "core",
     "imports": [
       "resources/js/app.ts"
     ]
   },
-  "_createLucideIcon-C0C0Og_7.js": {
-    "file": "assets/createLucideIcon-C0C0Og_7.js",
+  "_createLucideIcon-CZRYp_13.js": {
+    "file": "assets/createLucideIcon-CZRYp_13.js",
     "name": "createLucideIcon",
     "imports": [
       "resources/js/app.ts"
     ]
   },
-  "_login-CIbvpBrv.js": {
-    "file": "assets/login-CIbvpBrv.js",
+  "_login-DU12rIjA.js": {
+    "file": "assets/login-DU12rIjA.js",
     "name": "login",
     "imports": [
       "resources/js/app.ts",
-      "_core-swLRNm4N.js",
-      "_routes-BaA44hdu.js",
-      "_useForwardPropsEmits-CaHCyPlm.js"
+      "_core-BYChlCAF.js",
+      "_routes-CxgUC4pL.js",
+      "_useForwardPropsEmits-CFO8Q_zq.js"
     ]
   },
-  "_password-CZc8U5cf.js": {
-    "file": "assets/password-CZc8U5cf.js",
+  "_password-B6VXc_C1.js": {
+    "file": "assets/password-B6VXc_C1.js",
     "name": "password",
     "imports": [
-      "_routes-BaA44hdu.js",
-      "_confirm-GVUfZ7re.js"
+      "_routes-CxgUC4pL.js",
+      "_confirm-Dup-Wjkw.js"
     ]
   },
-  "_routes-BaA44hdu.js": {
-    "file": "assets/routes-BaA44hdu.js",
+  "_routes-CxgUC4pL.js": {
+    "file": "assets/routes-CxgUC4pL.js",
     "name": "routes",
     "imports": [
       "resources/js/app.ts"
     ]
   },
-  "_useAnimationLoop-C1WIKdNM.js": {
-    "file": "assets/useAnimationLoop-C1WIKdNM.js",
+  "_useAnimationLoop-Do2TcN_q.js": {
+    "file": "assets/useAnimationLoop-Do2TcN_q.js",
     "name": "useAnimationLoop",
     "imports": [
       "resources/js/app.ts"
     ]
   },
-  "_useForwardExpose-CmHJce0b.js": {
-    "file": "assets/useForwardExpose-CmHJce0b.js",
+  "_useForwardExpose-dPS-8eIz.js": {
+    "file": "assets/useForwardExpose-dPS-8eIz.js",
     "name": "useForwardExpose",
     "imports": [
       "resources/js/app.ts"
     ]
   },
-  "_useForwardPropsEmits-CaHCyPlm.js": {
-    "file": "assets/useForwardPropsEmits-CaHCyPlm.js",
+  "_useForwardPropsEmits-CFO8Q_zq.js": {
+    "file": "assets/useForwardPropsEmits-CFO8Q_zq.js",
     "name": "useForwardPropsEmits",
     "imports": [
       "resources/js/app.ts"
     ]
   },
-  "_useScrollLayout-DbYzpa6w.js": {
-    "file": "assets/useScrollLayout-DbYzpa6w.js",
+  "_useScrollLayout-I9jOUYB9.js": {
+    "file": "assets/useScrollLayout-I9jOUYB9.js",
     "name": "useScrollLayout",
     "imports": [
       "resources/js/app.ts",
-      "_SiteHeader-WBMOEY1e.js",
-      "_core-swLRNm4N.js",
-      "_PagePills-BIY-bpPc.js",
-      "_LogoMark-DV7LGr9i.js",
-      "_useAnimationLoop-C1WIKdNM.js"
+      "_SiteHeader-C0B8BqD7.js",
+      "_core-BYChlCAF.js",
+      "_PagePills-CXi9XTjh.js",
+      "_LogoMark-DD1DoP_3.js",
+      "_useAnimationLoop-Do2TcN_q.js"
     ]
   },
-  "_verification-bvAzF8FE.js": {
-    "file": "assets/verification-bvAzF8FE.js",
+  "_verification-Be8xBosa.js": {
+    "file": "assets/verification-Be8xBosa.js",
     "name": "verification",
     "imports": [
-      "_routes-BaA44hdu.js"
+      "_routes-CxgUC4pL.js"
     ]
   },
   "node_modules/hls.js/dist/hls.mjs": {
@@ -307,7 +307,7 @@
     "src": "resources/fonts/Avenir-Roman-12.woff2"
   },
   "resources/js/app.ts": {
-    "file": "assets/app-DwynqSvj.js",
+    "file": "assets/app-Cec6iawo.js",
     "name": "app",
     "src": "resources/js/app.ts",
     "isEntry": true,
@@ -354,340 +354,340 @@
     ]
   },
   "resources/js/pages/About.vue": {
-    "file": "assets/About-DUaBC-LV.js",
+    "file": "assets/About-DlPLErl6.js",
     "name": "About",
     "src": "resources/js/pages/About.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_SiteHeader-WBMOEY1e.js",
-      "_PagePills-BIY-bpPc.js",
-      "_VideoHero-YzHSkjoE.js"
+      "_SiteHeader-C0B8BqD7.js",
+      "_PagePills-CXi9XTjh.js",
+      "_VideoHero-BkK0gx2m.js"
     ]
   },
   "resources/js/pages/Contact.vue": {
-    "file": "assets/Contact-C6ivICoW.js",
+    "file": "assets/Contact-D7TlrSG4.js",
     "name": "Contact",
     "src": "resources/js/pages/Contact.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_core-swLRNm4N.js",
-      "_SiteHeader-WBMOEY1e.js",
-      "_LogoMark-DV7LGr9i.js",
-      "_PagePills-BIY-bpPc.js",
-      "_useAnimationLoop-C1WIKdNM.js"
+      "_core-BYChlCAF.js",
+      "_SiteHeader-C0B8BqD7.js",
+      "_LogoMark-DD1DoP_3.js",
+      "_PagePills-CXi9XTjh.js",
+      "_useAnimationLoop-Do2TcN_q.js"
     ],
     "css": [
       "assets/Contact-BqS8bPNP.css"
     ]
   },
   "resources/js/pages/CxbyEx.vue": {
-    "file": "assets/CxbyEx-DZEkHQrn.js",
+    "file": "assets/CxbyEx-P7nTihEj.js",
     "name": "CxbyEx",
     "src": "resources/js/pages/CxbyEx.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_SiteHeader-WBMOEY1e.js",
-      "_LogoMark-DV7LGr9i.js",
-      "_PagePills-BIY-bpPc.js"
+      "_SiteHeader-C0B8BqD7.js",
+      "_LogoMark-DD1DoP_3.js",
+      "_PagePills-CXi9XTjh.js"
     ]
   },
   "resources/js/pages/Dashboard.vue": {
-    "file": "assets/Dashboard-DPkTUscR.js",
+    "file": "assets/Dashboard-CtJbN40n.js",
     "name": "Dashboard",
     "src": "resources/js/pages/Dashboard.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_AppLayout-C1DURrEk.js",
-      "_routes-BaA44hdu.js"
+      "_AppLayout-BtGchiMh.js",
+      "_routes-CxgUC4pL.js"
     ]
   },
   "resources/js/pages/HomeV2.vue": {
-    "file": "assets/HomeV2-r1SvtT0R.js",
+    "file": "assets/HomeV2--eq93TKU.js",
     "name": "HomeV2",
     "src": "resources/js/pages/HomeV2.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_useScrollLayout-DbYzpa6w.js",
-      "_SiteHeader-WBMOEY1e.js",
-      "_PagePills-BIY-bpPc.js"
+      "_useScrollLayout-I9jOUYB9.js",
+      "_SiteHeader-C0B8BqD7.js",
+      "_PagePills-CXi9XTjh.js"
     ],
     "css": [
       "assets/Welcome-D1BvHnp2.css"
     ]
   },
   "resources/js/pages/Industries.vue": {
-    "file": "assets/Industries-DPrda6Ob.js",
+    "file": "assets/Industries-B4eyS-Qc.js",
     "name": "Industries",
     "src": "resources/js/pages/Industries.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_CaseCard-XNhZvakD.js",
-      "_SiteHeader-WBMOEY1e.js",
-      "_LogoMark-DV7LGr9i.js",
-      "_PagePills-BIY-bpPc.js",
-      "_VideoHero-YzHSkjoE.js"
+      "_CaseCard-C1TC7v2r.js",
+      "_SiteHeader-C0B8BqD7.js",
+      "_LogoMark-DD1DoP_3.js",
+      "_PagePills-CXi9XTjh.js",
+      "_VideoHero-BkK0gx2m.js"
     ]
   },
   "resources/js/pages/IndustryApproach.vue": {
-    "file": "assets/IndustryApproach-q0IVL1Ln.js",
+    "file": "assets/IndustryApproach-CFeiyVki.js",
     "name": "IndustryApproach",
     "src": "resources/js/pages/IndustryApproach.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_SiteHeader-WBMOEY1e.js"
+      "_SiteHeader-C0B8BqD7.js"
     ]
   },
   "resources/js/pages/Jobs.vue": {
-    "file": "assets/Jobs-DEwVb6bR.js",
+    "file": "assets/Jobs-1JSgO_Gf.js",
     "name": "Jobs",
     "src": "resources/js/pages/Jobs.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_SiteHeader-WBMOEY1e.js",
-      "_PagePills-BIY-bpPc.js"
+      "_SiteHeader-C0B8BqD7.js",
+      "_PagePills-CXi9XTjh.js"
     ],
     "css": [
       "assets/Jobs-C8qAmsN5.css"
     ]
   },
   "resources/js/pages/Legal.vue": {
-    "file": "assets/Legal-ler-MMZs.js",
+    "file": "assets/Legal-DbMACwEc.js",
     "name": "Legal",
     "src": "resources/js/pages/Legal.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_SiteHeader-WBMOEY1e.js"
+      "_SiteHeader-C0B8BqD7.js"
     ],
     "css": [
       "assets/Legal-DtC9xWBH.css"
     ]
   },
   "resources/js/pages/Welcome.vue": {
-    "file": "assets/Welcome-rA8zGrtn.js",
+    "file": "assets/Welcome-Bws0WTgd.js",
     "name": "Welcome",
     "src": "resources/js/pages/Welcome.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_useScrollLayout-DbYzpa6w.js",
-      "_SiteHeader-WBMOEY1e.js",
-      "_PagePills-BIY-bpPc.js"
+      "_useScrollLayout-I9jOUYB9.js",
+      "_SiteHeader-C0B8BqD7.js",
+      "_PagePills-CXi9XTjh.js"
     ],
     "css": [
       "assets/Welcome-D1BvHnp2.css"
     ]
   },
   "resources/js/pages/auth/ConfirmPassword.vue": {
-    "file": "assets/ConfirmPassword-C8GByDb4.js",
+    "file": "assets/ConfirmPassword-BYYj5rmn.js",
     "name": "ConfirmPassword",
     "src": "resources/js/pages/auth/ConfirmPassword.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_InputError-C_OpeYev.js",
-      "_PasswordInput-V8aC3Mqc.js",
-      "_routes-BaA44hdu.js",
-      "_Label-B27CViRp.js",
-      "_Spinner-BW-ZJcOL.js",
-      "_AuthLayout-DL2EDdGD.js",
-      "_confirm-GVUfZ7re.js"
+      "_InputError-DZ7Yad-G.js",
+      "_PasswordInput-DZixZsQk.js",
+      "_routes-CxgUC4pL.js",
+      "_Label-KSV1roll.js",
+      "_Spinner-B9zhkz9D.js",
+      "_AuthLayout-BTBmo0Wj.js",
+      "_confirm-Dup-Wjkw.js"
     ]
   },
   "resources/js/pages/auth/ForgotPassword.vue": {
-    "file": "assets/ForgotPassword-CKCBej9P.js",
+    "file": "assets/ForgotPassword-BD5FHbqP.js",
     "name": "ForgotPassword",
     "src": "resources/js/pages/auth/ForgotPassword.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_InputError-C_OpeYev.js",
-      "_TextLink-B9isuphv.js",
-      "_routes-BaA44hdu.js",
-      "_Label-B27CViRp.js",
-      "_Spinner-BW-ZJcOL.js",
-      "_AuthLayout-DL2EDdGD.js",
-      "_password-CZc8U5cf.js"
+      "_InputError-DZ7Yad-G.js",
+      "_TextLink-BzfLYPu8.js",
+      "_routes-CxgUC4pL.js",
+      "_Label-KSV1roll.js",
+      "_Spinner-B9zhkz9D.js",
+      "_AuthLayout-BTBmo0Wj.js",
+      "_password-B6VXc_C1.js"
     ]
   },
   "resources/js/pages/auth/Login.vue": {
-    "file": "assets/Login-tzl5rUy3.js",
+    "file": "assets/Login-DHy6Xe-T.js",
     "name": "Login",
     "src": "resources/js/pages/auth/Login.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_InputError-C_OpeYev.js",
-      "_PasswordInput-V8aC3Mqc.js",
-      "_TextLink-B9isuphv.js",
-      "_routes-BaA44hdu.js",
-      "_core-swLRNm4N.js",
-      "_check-Cx0loPqf.js",
-      "_useForwardExpose-CmHJce0b.js",
-      "_RovingFocusGroup-D2Mm68da.js",
-      "_useForwardPropsEmits-CaHCyPlm.js",
-      "_Label-B27CViRp.js",
-      "_Spinner-BW-ZJcOL.js",
-      "_AuthLayout-DL2EDdGD.js",
-      "_password-CZc8U5cf.js"
+      "_InputError-DZ7Yad-G.js",
+      "_PasswordInput-DZixZsQk.js",
+      "_TextLink-BzfLYPu8.js",
+      "_routes-CxgUC4pL.js",
+      "_core-BYChlCAF.js",
+      "_check-CSqLlCGV.js",
+      "_useForwardExpose-dPS-8eIz.js",
+      "_RovingFocusGroup-DcN4cyKf.js",
+      "_useForwardPropsEmits-CFO8Q_zq.js",
+      "_Label-KSV1roll.js",
+      "_Spinner-B9zhkz9D.js",
+      "_AuthLayout-BTBmo0Wj.js",
+      "_password-B6VXc_C1.js"
     ]
   },
   "resources/js/pages/auth/ResetPassword.vue": {
-    "file": "assets/ResetPassword-C91vvjvF.js",
+    "file": "assets/ResetPassword-CcOnk_ov.js",
     "name": "ResetPassword",
     "src": "resources/js/pages/auth/ResetPassword.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_InputError-C_OpeYev.js",
-      "_PasswordInput-V8aC3Mqc.js",
-      "_routes-BaA44hdu.js",
-      "_Label-B27CViRp.js",
-      "_Spinner-BW-ZJcOL.js",
-      "_AuthLayout-DL2EDdGD.js",
-      "_password-CZc8U5cf.js"
+      "_InputError-DZ7Yad-G.js",
+      "_PasswordInput-DZixZsQk.js",
+      "_routes-CxgUC4pL.js",
+      "_Label-KSV1roll.js",
+      "_Spinner-B9zhkz9D.js",
+      "_AuthLayout-BTBmo0Wj.js",
+      "_password-B6VXc_C1.js"
     ]
   },
   "resources/js/pages/auth/TwoFactorChallenge.vue": {
-    "file": "assets/TwoFactorChallenge-BTMmRQsY.js",
+    "file": "assets/TwoFactorChallenge-CrEdaU53.js",
     "name": "TwoFactorChallenge",
     "src": "resources/js/pages/auth/TwoFactorChallenge.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_InputError-C_OpeYev.js",
-      "_routes-BaA44hdu.js",
-      "_login-CIbvpBrv.js",
-      "_AuthLayout-DL2EDdGD.js"
+      "_InputError-DZ7Yad-G.js",
+      "_routes-CxgUC4pL.js",
+      "_login-DU12rIjA.js",
+      "_AuthLayout-BTBmo0Wj.js"
     ]
   },
   "resources/js/pages/auth/VerifyEmail.vue": {
-    "file": "assets/VerifyEmail-DXXiw3H4.js",
+    "file": "assets/VerifyEmail-CeyVc2m3.js",
     "name": "VerifyEmail",
     "src": "resources/js/pages/auth/VerifyEmail.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_TextLink-B9isuphv.js",
-      "_routes-BaA44hdu.js",
-      "_Spinner-BW-ZJcOL.js",
-      "_AuthLayout-DL2EDdGD.js",
-      "_verification-bvAzF8FE.js"
+      "_TextLink-BzfLYPu8.js",
+      "_routes-CxgUC4pL.js",
+      "_Spinner-B9zhkz9D.js",
+      "_AuthLayout-BTBmo0Wj.js",
+      "_verification-Be8xBosa.js"
     ]
   },
   "resources/js/pages/blog/Index.vue": {
-    "file": "assets/Index-BU2iM6Gu.js",
+    "file": "assets/Index-Cz99xaCM.js",
     "name": "Index",
     "src": "resources/js/pages/blog/Index.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_BlogCard-CMUm-jde.js",
-      "_PagePills-BIY-bpPc.js",
-      "_SiteHeader-WBMOEY1e.js"
+      "_BlogCard-CuynkOZK.js",
+      "_PagePills-CXi9XTjh.js",
+      "_SiteHeader-C0B8BqD7.js"
     ]
   },
   "resources/js/pages/blog/Show.vue": {
-    "file": "assets/Show-CcGbbhYR.js",
+    "file": "assets/Show-DnaXMSBm.js",
     "name": "Show",
     "src": "resources/js/pages/blog/Show.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_BlogCard-CMUm-jde.js",
-      "_SiteHeader-WBMOEY1e.js",
-      "_PagePills-BIY-bpPc.js"
+      "_BlogCard-CuynkOZK.js",
+      "_SiteHeader-C0B8BqD7.js",
+      "_PagePills-CXi9XTjh.js"
     ],
     "css": [
       "assets/Show-Bx1WGAgA.css"
     ]
   },
   "resources/js/pages/cases/Index.vue": {
-    "file": "assets/Index-CdJ6yIwT.js",
+    "file": "assets/Index-Ba0aJYIB.js",
     "name": "Index",
     "src": "resources/js/pages/cases/Index.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_CaseCard-XNhZvakD.js",
-      "_SiteHeader-WBMOEY1e.js",
-      "_PagePills-BIY-bpPc.js"
+      "_CaseCard-C1TC7v2r.js",
+      "_SiteHeader-C0B8BqD7.js",
+      "_PagePills-CXi9XTjh.js"
     ]
   },
   "resources/js/pages/cases/Show.vue": {
-    "file": "assets/Show-BnPE2Ww3.js",
+    "file": "assets/Show-CnwltnhT.js",
     "name": "Show",
     "src": "resources/js/pages/cases/Show.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_core-swLRNm4N.js",
-      "_SiteHeader-WBMOEY1e.js",
-      "_LogoMark-DV7LGr9i.js",
-      "_PagePills-BIY-bpPc.js"
+      "_core-BYChlCAF.js",
+      "_SiteHeader-C0B8BqD7.js",
+      "_LogoMark-DD1DoP_3.js",
+      "_PagePills-CXi9XTjh.js"
     ],
     "css": [
-      "assets/Show-fAJbfpqD.css"
+      "assets/Show-gf1NkPAQ.css"
     ]
   },
   "resources/js/pages/settings/Appearance.vue": {
-    "file": "assets/Appearance-CAllihGX.js",
+    "file": "assets/Appearance-MrbVJ5Ha.js",
     "name": "Appearance",
     "src": "resources/js/pages/settings/Appearance.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_createLucideIcon-C0C0Og_7.js",
-      "_Layout-CWFUsY1a.js",
-      "_AppLayout-C1DURrEk.js"
+      "_createLucideIcon-CZRYp_13.js",
+      "_Layout-BPhEFS71.js",
+      "_AppLayout-BtGchiMh.js"
     ]
   },
   "resources/js/pages/settings/Profile.vue": {
-    "file": "assets/Profile-B6SN128J.js",
+    "file": "assets/Profile-BIJN-xxz.js",
     "name": "Profile",
     "src": "resources/js/pages/settings/Profile.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_routes-BaA44hdu.js",
-      "_Layout-CWFUsY1a.js",
-      "_InputError-C_OpeYev.js",
-      "_PasswordInput-V8aC3Mqc.js",
-      "_DialogTitle-CuZK420h.js",
-      "_AppLayout-C1DURrEk.js",
-      "_useForwardExpose-CmHJce0b.js",
-      "_RovingFocusGroup-D2Mm68da.js",
-      "_Label-B27CViRp.js",
-      "_verification-bvAzF8FE.js"
+      "_routes-CxgUC4pL.js",
+      "_Layout-BPhEFS71.js",
+      "_InputError-DZ7Yad-G.js",
+      "_PasswordInput-DZixZsQk.js",
+      "_DialogTitle-Tb79MHsX.js",
+      "_AppLayout-BtGchiMh.js",
+      "_useForwardExpose-dPS-8eIz.js",
+      "_RovingFocusGroup-DcN4cyKf.js",
+      "_Label-KSV1roll.js",
+      "_verification-Be8xBosa.js"
     ]
   },
   "resources/js/pages/settings/Security.vue": {
-    "file": "assets/Security-DY4cRevF.js",
+    "file": "assets/Security-D-wmEMGV.js",
     "name": "Security",
     "src": "resources/js/pages/settings/Security.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_createLucideIcon-C0C0Og_7.js",
-      "_routes-BaA44hdu.js",
-      "_Layout-CWFUsY1a.js",
-      "_InputError-C_OpeYev.js",
-      "_PasswordInput-V8aC3Mqc.js",
-      "_login-CIbvpBrv.js",
-      "_core-swLRNm4N.js",
-      "_check-Cx0loPqf.js",
-      "_DialogTitle-CuZK420h.js",
-      "_Spinner-BW-ZJcOL.js",
-      "_Label-B27CViRp.js",
-      "_AppLayout-C1DURrEk.js"
+      "_createLucideIcon-CZRYp_13.js",
+      "_routes-CxgUC4pL.js",
+      "_Layout-BPhEFS71.js",
+      "_InputError-DZ7Yad-G.js",
+      "_PasswordInput-DZixZsQk.js",
+      "_login-DU12rIjA.js",
+      "_core-BYChlCAF.js",
+      "_check-CSqLlCGV.js",
+      "_DialogTitle-Tb79MHsX.js",
+      "_Spinner-B9zhkz9D.js",
+      "_Label-KSV1roll.js",
+      "_AppLayout-BtGchiMh.js"
     ]
   }
 }
