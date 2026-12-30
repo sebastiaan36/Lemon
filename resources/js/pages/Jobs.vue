@@ -250,11 +250,11 @@ function scrollToContent() {
                         <button
                             v-for="job in jobs"
                             :key="job.slug"
-                            class="flex items-start py-[7px] text-left font-avenir text-[22px] leading-[1.2] tracking-[-0.66px] transition-opacity"
+                            class="group flex cursor-pointer items-start py-[7px] text-left font-avenir text-[22px] leading-[1.2] tracking-[-0.66px] text-white transition-opacity duration-200"
                             :class="
                                 activeSlug === job.slug
-                                    ? 'text-white opacity-100'
-                                    : 'text-white opacity-30'
+                                    ? 'opacity-100'
+                                    : 'opacity-30 hover:opacity-100 focus-visible:opacity-100'
                             "
                             style="font-weight: 900; font-style: oblique"
                             @click="scrollToJob(job.slug)"
@@ -265,13 +265,18 @@ function scrollToContent() {
                                 class="flex h-[1.2em] w-[34px] shrink-0 items-center"
                             >
                                 <svg
-                                    v-if="activeSlug === job.slug"
                                     xmlns="http://www.w3.org/2000/svg"
                                     width="22"
                                     height="22"
                                     viewBox="0 0 23 23"
                                     fill="none"
-                                    class="-translate-y-[3px]"
+                                    aria-hidden="true"
+                                    class="-translate-y-[3px] transition-opacity duration-200"
+                                    :class="
+                                        activeSlug === job.slug
+                                            ? 'opacity-100'
+                                            : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'
+                                    "
                                 >
                                     <path
                                         d="M8.18557 21.7141L21.7143 21.7141L21.7143 7.5796"

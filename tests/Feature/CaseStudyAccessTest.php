@@ -144,3 +144,21 @@ it('never lists concept cases on other pages, also not for logged-in admins', fu
     // The concept itself stays previewable on its own URL.
     $this->get(route('cases.show', $concept))->assertOk();
 });
+
+it('offers all other published cases, starting with the next one in the overview', function (int $current, array $expected) {
+    $cases = collect([30, 10, 20, 20])->map(fn (int $order, int $index) => CaseStudy::factory()->published()->create([
+        'slug' => "case-{$index}",
+        'sort_order' => $order,
+        'is_featured' => $index === 0,
+    ]));
+    CaseStudy::factory()->concept()->create(['sort_order' => 25]);
+
+    $this->get(route('cases.show', $cases[$current]))
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page
+            ->where('moreCases', fn ($more) => collect($more)->pluck('slug')->all() === $expected));
+})->with([
+    'first' => [1, ['case-2', 'case-3', 'case-0']],
+    'same sort order' => [2, ['case-3', 'case-0', 'case-1']],
+    'last starts over' => [0, ['case-1', 'case-2', 'case-3']],
+]);

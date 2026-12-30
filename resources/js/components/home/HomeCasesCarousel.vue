@@ -140,6 +140,10 @@ let carouselVelocity = 0;
 let carouselLastDragX = 0;
 let carouselLastDragTime = 0;
 let carouselDragDistance = 0;
+/** Huidig automatisch tempo; loopt vloeiend naar 0 of CAROUSEL_SPEED. */
+let autoSpeed = 0;
+/** Hoe snel het tempo zich aanpast (per seconde); hoger is abrupter. */
+const AUTO_SPEED_EASING = 6;
 const carouselDragging = ref(false);
 
 function applyTrackTransform(): void {
@@ -174,13 +178,22 @@ function tick(elapsed: number): void {
 
     carouselVelocity = 0;
 
-    if (hoveredCaseIndex.value === null) {
-        carouselOffset = wrap(
-            carouselOffset + CAROUSEL_SPEED.value * dt,
-            total,
-        );
-        applyTrackTransform();
+    const targetSpeed =
+        hoveredCaseIndex.value === null && !carouselWheeling
+            ? CAROUSEL_SPEED.value
+            : 0;
+
+    autoSpeed +=
+        (targetSpeed - autoSpeed) * (1 - Math.exp(-AUTO_SPEED_EASING * dt));
+
+    if (targetSpeed === 0 && autoSpeed < 1) {
+        autoSpeed = 0;
+
+        return;
     }
+
+    carouselOffset = wrap(carouselOffset + autoSpeed * dt, total);
+    applyTrackTransform();
 }
 
 useAnimationLoop(rootRef, tick);
@@ -278,6 +291,13 @@ function onCarouselWheel(e: WheelEvent): void {
 
     // Een trackpad rolt zelf al uit; extra naloop zou schokken.
     carouselVelocity = 0;
+    autoSpeed = 0;
+    carouselWheeling = true;
+    suspendHover();
+    clearTimeout(wheelIdleTimer);
+    wheelIdleTimer = setTimeout(() => {
+        carouselWheeling = false;
+    }, SCROLL_IDLE_MS);
 }
 
 function caseIndex(displayIndex: number): number {
@@ -479,44 +499,96 @@ watch(
 );
 
 /**
- * Tijdens het scrollen van de pagina schuiven de kaarten onder de muis door.
- * Zonder deze rem wisselt de hover dan steeds en hapert de carrousel.
+ * Tijdens het scrollen schuiven de kaarten onder een stilstaande muis door. Zou
+ * dat als hover tellen, dan springt het blok bij elke scrollstap tussen stilstaan
+ * met vervaging en doorlopen. Hover telt daarom pas weer als de muis zelf beweegt.
  */
 const SCROLL_IDLE_MS = 150;
 let pageScrolling = false;
+let carouselWheeling = false;
+let pointerMoved = false;
+let lastPointerX = -1;
+let lastPointerY = -1;
 let scrollIdleTimer: ReturnType<typeof setTimeout> | undefined;
+let wheelIdleTimer: ReturnType<typeof setTimeout> | undefined;
 
-function onPageScroll(): void {
-    pageScrolling = true;
+function suspendHover(): void {
+    pointerMoved = false;
 
     if (hoveredCaseIndex.value !== null) {
         onCaseMouseLeave(hoveredCaseIndex.value);
     }
+}
 
+function onPageScroll(): void {
+    pageScrolling = true;
+    suspendHover();
     clearTimeout(scrollIdleTimer);
     scrollIdleTimer = setTimeout(() => {
         pageScrolling = false;
-
-        const hovered =
-            trackRef.value?.querySelector<HTMLElement>('a:hover')?.dataset
-                .displayIndex;
-
-        if (hovered !== undefined && !carouselDragging.value) {
-            onCaseMouseEnter(Number(hovered));
-        }
     }, SCROLL_IDLE_MS);
 }
 
-onMounted(() =>
-    window.addEventListener('scroll', onPageScroll, { passive: true }),
-);
+/** Browsers sturen na scrollen ook een pointermove zonder echte beweging. */
+function onWindowPointerMove(e: PointerEvent): void {
+    const moved = e.clientX !== lastPointerX || e.clientY !== lastPointerY;
+
+    lastPointerX = e.clientX;
+    lastPointerY = e.clientY;
+
+    if (
+        !moved ||
+        e.pointerType !== 'mouse' ||
+        pageScrolling ||
+        carouselWheeling
+    ) {
+        return;
+    }
+
+    pointerMoved = true;
+
+    if (hoveredCaseIndex.value !== null || carouselDragging.value) {
+        return;
+    }
+
+    const card =
+        e.target instanceof Element
+            ? e.target.closest<HTMLElement>('a[data-display-index]')
+            : null;
+
+    if (card && trackRef.value?.contains(card)) {
+        onCaseMouseEnter(Number(card.dataset.displayIndex));
+    }
+}
+
+/** Een tik op een touchscreen geeft geen beweging, maar is wel bewust. */
+function onWindowPointerDown(e: PointerEvent): void {
+    if (e.pointerType !== 'mouse') {
+        pointerMoved = true;
+    }
+}
+
+onMounted(() => {
+    window.addEventListener('scroll', onPageScroll, { passive: true });
+    window.addEventListener('pointermove', onWindowPointerMove, {
+        passive: true,
+        capture: true,
+    });
+    window.addEventListener('pointerdown', onWindowPointerDown, {
+        passive: true,
+        capture: true,
+    });
+});
 onUnmounted(() => {
     window.removeEventListener('scroll', onPageScroll);
+    window.removeEventListener('pointermove', onWindowPointerMove, true);
+    window.removeEventListener('pointerdown', onWindowPointerDown, true);
     clearTimeout(scrollIdleTimer);
+    clearTimeout(wheelIdleTimer);
 });
 
 function onCaseMouseEnter(displayIndex: number): void {
-    if (pageScrolling) {
+    if (pageScrolling || carouselWheeling || !pointerMoved) {
         return;
     }
 

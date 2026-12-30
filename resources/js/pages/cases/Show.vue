@@ -1535,6 +1535,15 @@ function pad2(n: number): string {
                         "
                     />
                 </div>
+
+                <div class="mt-12 flex justify-center px-5 lg:mt-16">
+                    <a
+                        href="/cases"
+                        class="rounded-[30px] border border-lst-yellow px-8 py-3 font-avenir text-[18px] tracking-[-0.54px] text-lst-yellow transition-colors hover:bg-lst-yellow hover:text-black lg:text-[20px] lg:tracking-[-0.6px]"
+                    >
+                        All cases
+                    </a>
+                </div>
             </section>
         </main>
 

@@ -132,8 +132,12 @@ class CaseStudy extends Model
     {
         return $query->where('is_featured', true)
             ->where('status', CaseStatus::Published)
-            ->orderBy('sort_order')
-            ->orderBy('id');
+            ->inOverviewOrder();
+    }
+
+    public function scopeInOverviewOrder(Builder $query): Builder
+    {
+        return $query->orderBy('sort_order')->orderBy('id');
     }
 
     public function scopePublished(Builder $query): Builder

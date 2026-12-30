@@ -1,5 +1,12 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
+import {
+    computed,
+    nextTick,
+    onBeforeUnmount,
+    onMounted,
+    ref,
+    watch,
+} from 'vue';
 import type { CSSProperties } from 'vue';
 import CmsImage from '@/components/CmsImage.vue';
 import HlsVideo from '@/components/HlsVideo.vue';
@@ -71,7 +78,10 @@ const spacerStyle = computed<CSSProperties>(() =>
         : { flexShrink: '0' },
 );
 
-function cardStyle(index: number): Record<string, string> {
+// Elke kopie van de lijst krijgt dezelfde maten, anders verspringt het beeld bij
+// de onzichtbare sprong tussen de kopieën.
+function cardStyle(displayIndex: number): Record<string, string> {
+    const index = displayIndex % Math.max(props.cases.length, 1);
     const width = props.cardWidths.length
         ? props.cardWidths[index % props.cardWidths.length]
         : props.cardWidth;
@@ -91,6 +101,47 @@ function cardStyle(index: number): Record<string, string> {
 const scrollEl = ref<HTMLElement | null>(null);
 useDragScroll(scrollEl);
 const currentIndex = ref(0);
+
+// Alleen kaarten in of vlak naast het beeld krijgen een video; met alle cases in
+// de carrousel zouden anders tientallen video's tegelijk laden.
+const nearbyCards = ref(new Set<number>());
+let cardObserver: IntersectionObserver | null = null;
+
+function observeCards(): void {
+    cardObserver?.disconnect();
+    nearbyCards.value = new Set();
+
+    if (!scrollEl.value) {
+        return;
+    }
+
+    cardObserver = new IntersectionObserver(
+        (entries) => {
+            const nearby = new Set(nearbyCards.value);
+
+            for (const entry of entries) {
+                const index = Number(
+                    (entry.target as HTMLElement).dataset.displayIndex,
+                );
+
+                if (entry.isIntersecting) {
+                    nearby.add(index);
+                } else {
+                    nearby.delete(index);
+                }
+            }
+
+            nearbyCards.value = nearby;
+        },
+        { root: scrollEl.value, rootMargin: '0px 25%' },
+    );
+
+    scrollEl.value
+        .querySelectorAll('[data-card]')
+        .forEach((card) => cardObserver?.observe(card));
+}
+
+watch(displayCases, observeCards, { flush: 'post' });
 
 // Width of one copy of the list (n cards + gaps), measured after layout.
 let copyWidth = 0;
@@ -324,6 +375,8 @@ const counterIndex = computed(() =>
 );
 
 onMounted(() => {
+    observeCards();
+
     if (props.infinite) {
         nextTick(setupInfinite);
         window.addEventListener('resize', onResize);
@@ -331,6 +384,7 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+    cardObserver?.disconnect();
     window.removeEventListener('resize', onResize);
 
     if (snapTimer) {
@@ -369,6 +423,7 @@ onBeforeUnmount(() => {
                 v-for="(item, i) in displayCases"
                 :key="i"
                 data-card
+                :data-display-index="i"
                 :href="`/cases/${item.slug}`"
                 class="relative isolate shrink-0 overflow-hidden rounded-[20px] bg-[#0c0c0c] [mask-image:radial-gradient(white,black)] [-webkit-mask-image:radial-gradient(white,black)]"
                 :style="cardStyle(i)"
@@ -386,7 +441,7 @@ onBeforeUnmount(() => {
 
                 <!-- Video overlay (autoplay) -->
                 <HlsVideo
-                    v-if="item.video"
+                    v-if="item.video && nearbyCards.has(i)"
                     :src="item.video"
                     autoplay
                     loop

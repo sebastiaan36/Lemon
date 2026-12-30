@@ -8,6 +8,7 @@ use App\Models\CaseStudy;
 use App\Support\CaseBlockSettings;
 use App\Support\PageViews;
 use App\Support\ServiceCategories;
+use Illuminate\Database\Eloquent\Collection;
 use Inertia\Response;
 
 class CaseStudyController extends Controller
@@ -17,8 +18,7 @@ class CaseStudyController extends Controller
         // Concepts are only previewable on their own URL, never listed (also not for admins).
         $cases = CaseStudy::query()
             ->published()
-            ->orderBy('sort_order')
-            ->orderBy('id')
+            ->inOverviewOrder()
             ->get(CaseStudy::CARD_COLUMNS);
 
         $pageContent = CasesPageContent::getSingleton();
@@ -53,6 +53,23 @@ class CaseStudyController extends Controller
         ], 'Cases — Lemon Scented Tea');
     }
 
+    /**
+     * All other published cases, starting with the one that follows the given case in the overview.
+     *
+     * @return Collection<int, CaseStudy>
+     */
+    private function casesAfter(CaseStudy $caseStudy): Collection
+    {
+        [$before, $after] = CaseStudy::query()
+            ->published()
+            ->whereKeyNot($caseStudy->getKey())
+            ->inOverviewOrder()
+            ->get([...CaseStudy::PREVIEW_COLUMNS, 'sort_order'])
+            ->partition(fn (CaseStudy $case): bool => [$case->sort_order, $case->id] < [$caseStudy->sort_order, $caseStudy->id]);
+
+        return $after->concat($before)->values();
+    }
+
     public function show(CaseStudy $caseStudy): Response
     {
         abort_if($caseStudy->isConcept() && ! $this->canViewConcepts(), 404);
@@ -61,10 +78,7 @@ class CaseStudyController extends Controller
             PageViews::record(request(), $caseStudy);
         }
 
-        $moreCases = CaseStudy::featured()
-            ->whereKeyNot($caseStudy->getKey())
-            ->limit(3)
-            ->get(CaseStudy::PREVIEW_COLUMNS);
+        $moreCases = $this->casesAfter($caseStudy);
 
         primeMedia(
             $caseStudy->seo_image,
