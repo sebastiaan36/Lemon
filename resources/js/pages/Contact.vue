@@ -406,6 +406,8 @@ onMounted(applyLogoTransform);
 
             <!-- Scroll indicator -->
             <button
+                type="button"
+                aria-label="Scroll down"
                 class="absolute bottom-10 left-1/2 z-10 flex h-[44px] w-[44px] -translate-x-1/2 items-center justify-center rounded-full border border-[#ffc700] transition-colors hover:bg-[#ffc700]/20"
                 @click="scrollBelowHero"
             >
@@ -515,7 +517,7 @@ onMounted(applyLogoTransform);
                                 v-if="openPhoneFor === member.name"
                                 :ref="setPhonePopoverEl"
                                 role="dialog"
-                                :aria-label="`Telefoonnummer ${member.name}`"
+                                :aria-label="`Phone number ${member.name}`"
                                 class="absolute right-4 bottom-[calc(100%-4px)] z-20 flex items-center gap-3 rounded-[30px] bg-black/85 py-2 pr-2 pl-5 font-avenir text-[16px] tracking-[-0.03em] whitespace-nowrap text-white backdrop-blur-[6px] md:right-6 lg:right-3 lg:gap-2 lg:pl-3 lg:text-[14px] xl:right-6 xl:gap-3 xl:pl-5 xl:text-[16px]"
                             >
                                 <a
@@ -538,7 +540,7 @@ onMounted(applyLogoTransform);
                             </div>
                             <a
                                 :href="telHref(memberPhone(member))"
-                                :aria-label="`Bel ${member.name}`"
+                                :aria-label="`Call ${member.name}`"
                                 :aria-expanded="openPhoneFor === member.name"
                                 data-phone-toggle
                                 class="size-10 md:size-[50px] lg:size-9 xl:size-[50px]"
@@ -571,7 +573,7 @@ onMounted(applyLogoTransform);
                             </a>
                             <a
                                 :href="`mailto:${memberEmail(member)}`"
-                                :aria-label="`Mail ${member.name}`"
+                                :aria-label="`Email ${member.name}`"
                                 class="size-10 md:size-[50px] lg:size-9 xl:size-[50px]"
                             >
                                 <svg
@@ -625,7 +627,7 @@ onMounted(applyLogoTransform);
                             class="flex size-[48px] items-center justify-center rounded-full border border-black text-black transition-colors hover:bg-black hover:text-[#ffc700] disabled:hover:bg-transparent disabled:hover:text-black"
                             :disabled="currentTeamIndex === 0"
                             :class="currentTeamIndex === 0 ? 'opacity-40' : ''"
-                            aria-label="Vorige teamleden"
+                            aria-label="Previous team members"
                             @click="teamPrev"
                         >
                             <svg
@@ -651,7 +653,7 @@ onMounted(applyLogoTransform);
                                     ? 'opacity-40'
                                     : ''
                             "
-                            aria-label="Volgende teamleden"
+                            aria-label="Next team members"
                             @click="teamNext"
                         >
                             <svg

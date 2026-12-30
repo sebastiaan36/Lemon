@@ -761,7 +761,7 @@ onUnmounted(() => {
                     sizes="(min-width: 1024px) 25vw, 45vw"
                     v-else
                     :src="photo"
-                    :alt="`Team Lemon — foto ${i + 1}`"
+                    :alt="`Team Lemon — photo ${i + 1}`"
                     class="h-full w-full object-cover"
                 />
             </div>

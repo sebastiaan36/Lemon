@@ -804,7 +804,7 @@ function pad2(n: number): string {
                                     sizes="(min-width: 1024px) 45vw, 66vw"
                                     v-else
                                     :src="item.url"
-                                    :alt="`${caseStudy.name} — beeld ${index + 1}`"
+                                    :alt="`${caseStudy.name} — image ${index + 1}`"
                                     :width="item.width ?? undefined"
                                     :height="item.height ?? undefined"
                                     class="block h-full w-full object-cover"
@@ -820,6 +820,7 @@ function pad2(n: number): string {
                 </div>
 
                 <div
+                    v-if="galleryCount > 1"
                     class="mt-8 flex items-center justify-end px-[33px] lg:mt-10 lg:justify-between lg:px-[5%]"
                 >
                     <p
@@ -845,7 +846,7 @@ function pad2(n: number): string {
                                 color: accentColor,
                             }"
                             :disabled="galleryIndex === 0"
-                            aria-label="Previous"
+                            aria-label="Previous image"
                             @click="scrollGallery(-1)"
                         >
                             <svg
@@ -871,7 +872,7 @@ function pad2(n: number): string {
                                 color: accentColor,
                             }"
                             :disabled="galleryIndex >= galleryCount - 1"
-                            aria-label="Next"
+                            aria-label="Next image"
                             @click="scrollGallery(1)"
                         >
                             <svg
@@ -952,7 +953,7 @@ function pad2(n: number): string {
                     <CmsImage
                         v-if="!isVideo(caseStudy.campaignMedia)"
                         :src="caseStudy.campaignMedia"
-                        :alt="`${caseStudy.name} — campagne`"
+                        :alt="`${caseStudy.name} — campaign`"
                         class="h-full w-full object-cover"
                     />
                     <HlsVideo
@@ -1153,7 +1154,7 @@ function pad2(n: number): string {
                                     sizes="(min-width: 1024px) 60vw, 88vw"
                                     v-else
                                     :src="item.url"
-                                    :alt="`${caseStudy.name} — beeld ${index + 1}`"
+                                    :alt="`${caseStudy.name} — image ${index + 1}`"
                                     class="block h-full w-full object-cover"
                                 />
                             </div>
@@ -1161,6 +1162,7 @@ function pad2(n: number): string {
                     </div>
 
                     <div
+                        v-if="preCalloutGalleryCount > 1"
                         class="mt-7 flex items-center justify-end px-[33px] lg:justify-between lg:px-3 lg:pr-[4.9vw]"
                     >
                         <p

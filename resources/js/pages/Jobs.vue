@@ -31,12 +31,26 @@ const props = defineProps<{
 const activeSlug = ref(props.jobs[0]?.slug ?? null);
 const jobRefs = ref<Record<string, HTMLElement>>({});
 
+/** Oude Nederlandse links (/jobs#strateeg) blijven werken. */
+const LEGACY_SLUGS: Record<string, string> = {
+    strateeg: 'strategist',
+    'creatief-team': 'creative-team',
+    'account-stagaire': 'account-intern',
+    'social-new-business-events-stagiaire': 'social-new-business-events-intern',
+};
+
+/** De naam in het CMS is de knoptekst ("Mail Gijs"); in de alt-tekst alleen de naam. */
+function contactPhotoAlt(name: string): string {
+    return `Photo of ${name.replace(/^e?-?mail\s+/i, '')}`;
+}
+
 function jobExists(slug: string): boolean {
     return props.jobs.some((job) => job.slug === slug);
 }
 
 function slugFromHash(): string | null {
-    const slug = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+    const hash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+    const slug = LEGACY_SLUGS[hash] ?? hash;
 
     return slug && jobExists(slug) ? slug : null;
 }
@@ -181,6 +195,8 @@ function scrollToContent() {
 
             <!-- Scroll indicator -->
             <button
+                type="button"
+                aria-label="Scroll down"
                 class="absolute bottom-10 left-1/2 -translate-x-1/2"
                 @click="scrollToContent"
             >
@@ -295,7 +311,7 @@ function scrollToContent() {
                                     v-if="job.applyContactPhoto"
                                     :src="job.applyContactPhoto"
                                     class="h-[28px] w-[28px] rounded-full object-cover"
-                                    :alt="`Foto van ${job.applyContactName}`"
+                                    :alt="contactPhotoAlt(job.applyContactName)"
                                 />
                                 {{ job.applyContactName }}
                             </span>

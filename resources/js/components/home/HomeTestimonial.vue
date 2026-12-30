@@ -122,7 +122,7 @@ function shiftLogos(direction: 'prev' | 'next'): void {
                         sizes="38px"
                         v-if="authorAvatar"
                         :src="authorAvatar"
-                        :alt="author ? `Foto van ${author}` : ''"
+                        :alt="author ? `Photo of ${author}` : ''"
                         class="size-[38px] rounded-full object-cover"
                     />
                     <span

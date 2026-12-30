@@ -339,7 +339,7 @@ function photoStyle(index: number, visible = true): CSSProperties {
         :tabindex="canSwipe ? 0 : undefined"
         :aria-label="
             canSwipe
-                ? 'Teamfoto\'s — veeg of gebruik de pijltjestoetsen om door te schuiven'
+                ? 'Team photos — swipe or use the arrow keys to browse'
                 : undefined
         "
         @pointerdown="onPointerDown"
@@ -384,7 +384,7 @@ function photoStyle(index: number, visible = true): CSSProperties {
                 sizes="(min-width: 768px) 30vw, 60vw"
                 v-else
                 :src="item.src"
-                :alt="`Team Lemon — foto ${item.index + 1}`"
+                :alt="`Team Lemon — photo ${item.index + 1}`"
                 class="pointer-events-none h-full w-full object-cover"
                 draggable="false"
             />

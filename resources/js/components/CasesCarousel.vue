@@ -441,6 +441,7 @@ onBeforeUnmount(() => {
 
         <!-- Controls row -->
         <div
+            v-if="cases.length > 1"
             class="mt-6 items-center"
             :class="[
                 showCounter ? 'justify-between' : 'justify-end',
@@ -470,6 +471,8 @@ onBeforeUnmount(() => {
             <!-- Arrow buttons -->
             <div class="flex gap-3">
                 <button
+                    type="button"
+                    aria-label="Previous case"
                     :disabled="atStart"
                     class="flex h-[44px] w-[44px] items-center justify-center rounded-full border bg-transparent transition-all duration-200"
                     :class="
@@ -490,6 +493,8 @@ onBeforeUnmount(() => {
                     </svg>
                 </button>
                 <button
+                    type="button"
+                    aria-label="Next case"
                     :disabled="atEnd"
                     class="flex h-[44px] w-[44px] items-center justify-center rounded-full border bg-transparent transition-all duration-200"
                     :class="

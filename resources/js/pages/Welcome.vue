@@ -223,11 +223,32 @@ const servicesLeadProgress = computed(() => {
     return rangeProgress(scrollY.value, start, end);
 });
 
-// Onderkant van de gele intro-tekst t.o.v. de viewport (positie van de services-kaart).
-const aboutTextBottom = computed(() => {
-    const box = boxes.value.aboutText;
+/** Desktop: afstand van de schermrand tot de gele titel als die verticaal gecentreerd is. */
+const aboutTitleTop = computed(
+    () => (viewportHeight.value - (boxes.value.aboutText?.height ?? 0)) / 2,
+);
 
-    return box ? box.top + box.height - scrollY.value : null;
+// Onderkant van de gele intro-tekst t.o.v. de viewport (positie van de services-kaart).
+// Desktop: de titel is sticky, dus reken vanuit de sectie in plaats van de gemeten positie.
+const aboutTextBottom = computed(() => {
+    const text = boxes.value.aboutText;
+    const about = boxes.value.about;
+
+    if (!text || !about) {
+        return null;
+    }
+
+    if (!isDesktop.value) {
+        return text.top + text.height - scrollY.value;
+    }
+
+    const sectionTop = about.top - scrollY.value;
+    const pinnedTop = aboutTitleTop.value;
+
+    return Math.min(
+        Math.max(sectionTop + pinnedTop, pinnedTop) + text.height,
+        sectionTop + about.height,
+    );
 });
 
 // ─── Cases ────────────────────────────────────────────────────────────────────
@@ -353,16 +374,26 @@ const resolvedClientLogos = computed(() =>
             zIndex: 5,
             // Desktop: extra hoogte zodat de titel langer staat. Mobiel: het gele
             // vlak eindigt vlak onder de titel, de foto volgt ~90px eronder (Figma).
-            minHeight: isDesktop ? `max(${sy(601)}, 150vh)` : undefined,
-            paddingTop: `max(${sy(194)}, 110px)`,
+            minHeight: isDesktop ? `max(${sy(601)}, 165vh)` : undefined,
+            paddingTop: isDesktop
+                ? `${aboutTitleTop}px`
+                : `max(${sy(194)}, 110px)`,
             paddingBottom: isDesktop ? undefined : '70px',
         }"
     >
         <!-- Slot van het manifest ("That's what we call ...") op een eigen regel.
-             Desktop: de titel blijft even staan (sticky) voordat de services-kaart komt. -->
+             Desktop: de titel staat precies midden in beeld en blijft daar staan (sticky).
+             De kleine verschuiving vangt op dat schuine letters rechts uitsteken. -->
         <h2
             ref="aboutTextRef"
-            :style="isDesktop ? { top: `max(${sy(194)}, 110px)` } : undefined"
+            :style="
+                isDesktop
+                    ? {
+                          top: `${aboutTitleTop}px`,
+                          transform: 'translateX(-0.09em)',
+                      }
+                    : undefined
+            "
             class="mx-auto px-6 text-center font-avenir text-[clamp(52px,9vw,150px)] leading-[0.92] tracking-[-0.04em] text-balance text-[#101010] md:sticky"
             style="font-weight: 900; font-style: oblique"
         >

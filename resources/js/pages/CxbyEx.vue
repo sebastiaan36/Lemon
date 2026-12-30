@@ -158,6 +158,8 @@ onUnmounted(() => {
 
             <!-- Scroll indicator: ring vult zich naarmate je door de hero scrollt (zelfde als home) -->
             <button
+                type="button"
+                aria-label="Scroll down"
                 class="absolute bottom-2 left-1/2 -translate-x-1/2 cursor-pointer border-none bg-transparent p-0"
                 :style="{ opacity: scrollIndicatorOpacity }"
                 @click="scrollDown"
