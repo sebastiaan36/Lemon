@@ -46,6 +46,12 @@ return [
         ],
     ],
 
+    'google_analytics' => [
+        // Meet-ID, bijv. G-ABC1234567. Leeg = geen Google Analytics. Zet dezelfde
+        // meet-ID niet ook in Google Tag Manager, dan telt alles dubbel.
+        'id' => env('GOOGLE_ANALYTICS_ID'),
+    ],
+
     'google_tag_manager' => [
         // Bijv. GTM-ABC1234. Leeg = geen Google Tag Manager.
         'id' => env('GOOGLE_TAG_MANAGER_ID'),
