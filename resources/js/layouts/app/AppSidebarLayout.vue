@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import AppContent from '@/components/AppContent.vue';
-import AppShell from '@/components/AppShell.vue';
+import { usePage } from '@inertiajs/vue3';
 import AppSidebar from '@/components/AppSidebar.vue';
 import AppSidebarHeader from '@/components/AppSidebarHeader.vue';
+import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import type { BreadcrumbItem } from '@/types';
 
 type Props = {
@@ -12,14 +12,16 @@ type Props = {
 withDefaults(defineProps<Props>(), {
     breadcrumbs: () => [],
 });
+
+const sidebarOpen = usePage().props.sidebarOpen;
 </script>
 
 <template>
-    <AppShell variant="sidebar">
+    <SidebarProvider :default-open="sidebarOpen">
         <AppSidebar />
-        <AppContent variant="sidebar" class="overflow-x-hidden">
+        <SidebarInset class="overflow-x-hidden">
             <AppSidebarHeader :breadcrumbs="breadcrumbs" />
             <slot />
-        </AppContent>
-    </AppShell>
+        </SidebarInset>
+    </SidebarProvider>
 </template>

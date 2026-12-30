@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source(none);
 
 @import 'tw-animate-css';
 
@@ -91,7 +91,11 @@
 }
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+@source '../js/**/*.vue';
+@source '../js/components/**/*.ts';
+@source '../js/lib/**/*.ts';
+@source '../js/composables/**/*.ts';
+@source '../views/app.blade.php';
 
 @custom-variant dark (&:is(.dark *));
 

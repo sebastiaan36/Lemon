@@ -18,7 +18,7 @@ class JobController extends Controller
         $pageContent = JobsPageContent::getSingleton();
         $jobs = Job::published()->orderBy('sort_order')->orderBy('id')->get();
 
-        primeMedia($pageContent->hero_bg_image, $jobs->pluck('apply_contact_photo')->all());
+        primeMedia($pageContent->seo_image, $pageContent->hero_bg_image, $jobs->pluck('apply_contact_photo')->all());
 
         $heroBgImage = mediaUrl($pageContent->hero_bg_image);
 

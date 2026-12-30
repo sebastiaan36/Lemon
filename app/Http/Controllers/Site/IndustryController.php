@@ -29,7 +29,7 @@ class IndustryController extends Controller
         $cases = CaseStudy::query()
             ->whereKey($industries->pluck('impact_case_id')->filter()->unique()->values()->all())
             ->published()
-            ->get()
+            ->get(CaseStudy::CARD_COLUMNS)
             ->keyBy(fn (CaseStudy $case): string => (string) $case->getKey());
 
         $blogIds = $industries
@@ -41,10 +41,11 @@ class IndustryController extends Controller
         $blogs = Blog::query()
             ->published()
             ->whereKey($blogIds->all())
-            ->get()
+            ->get(['id', 'title', 'slug', 'external_url', 'category'])
             ->keyBy(fn (Blog $blog): string => (string) $blog->getKey());
 
         primeMedia(
+            $content->seo_image,
             $content->hero_bg_image,
             $content->cta_avatar,
             $cases->pluck('homepage_photo_id')->all(),

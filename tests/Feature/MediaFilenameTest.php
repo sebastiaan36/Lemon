@@ -49,6 +49,12 @@ it('numbers duplicate names instead of overwriting', function () {
     }
 });
 
+it('removes Curator retry suffixes when several uploads collide in one second', function () {
+    uploadViaCreatePage('Banner.jpg');
+
+    expect(uploadViaCreatePage('Banner-1798632133-2.png')->path)->toBe('banner-2.png');
+});
+
 it('uses the title when the stored name is a uuid', function () {
     Storage::disk('public')->put('0b6e1c4e-2a3f-4c1d-9a8e-1f2e3d4c5b6a.jpg', 'x');
 

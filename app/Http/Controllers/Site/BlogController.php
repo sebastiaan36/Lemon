@@ -13,11 +13,14 @@ use Inertia\Response;
 
 class BlogController extends Controller
 {
+    private const CARD_COLUMNS = ['id', 'title', 'slug', 'external_url', 'type', 'source', 'category', 'header_photo', 'published_at', 'created_at'];
+
     private const MORE_ARTICLES_LIMIT = 6;
 
     public function index(): Response
     {
-        $blogs = Blog::published()->latest('published_at')->latest()->get();
+        $blogs = Blog::published()->latest('published_at')->latest()
+            ->get([...self::CARD_COLUMNS, 'intro', 'content']);
 
         primeMedia($blogs->pluck('header_photo')->all());
 
@@ -49,9 +52,9 @@ class BlogController extends Controller
             ->latest('published_at')
             ->latest()
             ->limit(self::MORE_ARTICLES_LIMIT)
-            ->get();
+            ->get(self::CARD_COLUMNS);
 
-        primeMedia([$blog->header_photo, $blog->author_photo, ...$moreBlogs->pluck('header_photo')->all()]);
+        primeMedia([$blog->seo_image, $blog->header_photo, $blog->author_photo, ...$moreBlogs->pluck('header_photo')->all()]);
 
         $headerPhoto = mediaUrl($blog->header_photo);
         $authorPhoto = mediaUrl($blog->author_photo);

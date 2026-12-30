@@ -14,6 +14,7 @@ class AboutController extends Controller
         $content = AboutPageContent::getSingleton();
 
         primeMedia(
+            $content->seo_image,
             $content->hero_bg_image,
             $content->growth_image,
             $content->ancient_image,

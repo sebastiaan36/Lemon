@@ -15,7 +15,7 @@ class LinkedCase
 
     public static function find(mixed $id): self
     {
-        return new self(filled($id) ? CaseStudy::query()->find($id) : null);
+        return new self(filled($id) ? CaseStudy::query()->find($id, ['id', 'slug', 'status', 'touchpoints']) : null);
     }
 
     /**

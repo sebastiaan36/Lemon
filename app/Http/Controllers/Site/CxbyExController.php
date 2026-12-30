@@ -15,6 +15,7 @@ class CxbyExController extends Controller
         $brandLogos = collect($content->brand_logos ?? []);
 
         primeMedia(
+            $content->seo_image,
             $content->hero_bg_image,
             $content->case_bg_image,
             $content->quote_bg_image,

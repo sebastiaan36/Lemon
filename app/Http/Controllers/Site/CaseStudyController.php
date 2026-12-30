@@ -19,7 +19,7 @@ class CaseStudyController extends Controller
             ->published()
             ->orderBy('sort_order')
             ->orderBy('id')
-            ->get();
+            ->get(CaseStudy::CARD_COLUMNS);
 
         $pageContent = CasesPageContent::getSingleton();
 
@@ -64,9 +64,10 @@ class CaseStudyController extends Controller
         $moreCases = CaseStudy::featured()
             ->whereKeyNot($caseStudy->getKey())
             ->limit(3)
-            ->get();
+            ->get(CaseStudy::PREVIEW_COLUMNS);
 
         primeMedia(
+            $caseStudy->seo_image,
             $caseStudy->hero_media,
             $caseStudy->intro_logo,
             $caseStudy->highlight_media,

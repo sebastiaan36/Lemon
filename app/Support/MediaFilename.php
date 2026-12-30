@@ -68,8 +68,8 @@ class MediaFilename
      */
     private static function base(string $name, ?string $title): ?string
     {
-        // Name clash suffix the Curator uploader adds (`-{unix time}`).
-        $name = (string) preg_replace('/-\d{10}$/', '', $name);
+        // Name clash suffix the Curator uploader adds (`-{unix time}` with an optional retry number).
+        $name = (string) preg_replace('/-\d{10}(?:-\d+)?$/', '', $name);
 
         $source = Str::isUuid($name) ? (string) $title : $name;
         $slug = Str::of($source)->slug()->limit(self::MAX_LENGTH, '')->trim('-')->toString();

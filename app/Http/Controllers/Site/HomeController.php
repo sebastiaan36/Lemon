@@ -28,9 +28,10 @@ class HomeController extends Controller
     private function render(string $component, bool $noindex = false): Response
     {
         $content = HomepageContent::getSingleton();
-        $featuredCases = CaseStudy::featured()->get();
+        $featuredCases = CaseStudy::featured()->get(CaseStudy::PREVIEW_COLUMNS);
 
         primeMedia(
+            $content->seo_image,
             $content->hero_bg_image,
             $content->hero_floating_images,
             $content->team_avatars,

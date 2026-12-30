@@ -69,6 +69,10 @@ use Illuminate\Support\Facades\Cache;
 ])]
 class CaseStudy extends Model
 {
+    public const PREVIEW_COLUMNS = ['id', 'name', 'slug', 'homepage_photo_id', 'homepage_video_id'];
+
+    public const CARD_COLUMNS = [...self::PREVIEW_COLUMNS, 'client_name', 'touchpoints', 'autoplay_video'];
+
     /** @use HasFactory<CaseStudyFactory> */
     use HasFactory;
 
