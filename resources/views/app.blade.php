@@ -3,6 +3,8 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        {{-- Eigendom in Google Search Console; laten staan, anders vervalt de verificatie. --}}
+        <meta name="google-site-verification" content="TAd1ybNmAKxEYJwBOyoEjfGtvmVoSXZBAhN-nlP0QN8">
 
         {{-- Inline script to detect system dark mode preference and apply it immediately --}}
         <script>

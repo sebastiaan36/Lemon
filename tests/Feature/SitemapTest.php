@@ -61,3 +61,9 @@ it('mentions the sitemap in robots.txt', function () {
     expect(file_get_contents(public_path('robots.txt')))
         ->toContain('Sitemap: https://lemonscentedtea.com/sitemap.xml');
 });
+
+it('keeps the Google Search Console verification tag on the homepage', function () {
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('<meta name="google-site-verification" content="TAd1ybNmAKxEYJwBOyoEjfGtvmVoSXZBAhN-nlP0QN8">', false);
+});
