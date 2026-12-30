@@ -187,8 +187,7 @@ const navOnYellow = computed(() => {
         return false;
     }
 
-    // Cases en testimonial zijn ≤ 1 scherm hoog: hun scroll-voortgang springt
-    // van 0 naar 1, dus kijk of de (donkere) sectie achter de header ligt.
+    // Cases en testimonial: kijk of de (donkere) sectie achter de header ligt.
     if (isBehindHeader('cases') || isBehindHeader('testimonial')) {
         return false;
     }
@@ -231,24 +230,20 @@ const aboutTextBottom = computed(() => {
     return box ? box.top + box.height - scrollY.value : null;
 });
 
-// Cases parallax entrance
-const casesProgressRaw = computed(() => {
+// ─── Cases ────────────────────────────────────────────────────────────────────
+/** Extra scrollafstand (vh) waarin het cases-blok schermvullend blijft staan. */
+const CASES_PIN_VH = 100;
+
+/** Blok staat stil: geen kopverloop, dat zou de titel "Cases" half vervagen. */
+const casesPinned = computed(() => {
     const box = boxes.value.cases;
 
-    if (!box) {
-        return 0;
-    }
-
-    const scrollHeight = box.height - viewportHeight.value;
-
-    if (scrollHeight <= 0) {
-        return 0;
-    }
-
-    return (scrollY.value - box.top) / scrollHeight;
+    return (
+        !!box &&
+        scrollY.value >= box.top - 1 &&
+        scrollY.value <= box.top + box.height - viewportHeight.value + 1
+    );
 });
-
-const casesStarted = computed(() => casesProgressRaw.value >= 0);
 
 // Geen achtergrond achter de header zolang het services-blok eronder ligt: vanaf
 // het moment dat de gele intro onder de header uit is tot de cases eronder schuiven.
@@ -266,9 +261,7 @@ const headerOverServices = computed(() => {
         casesRef.value.getBoundingClientRect().top > HEADER_AREA_HEIGHT
     );
 });
-const heroBackdropHidden = computed(
-    () => servicesProgress.value >= 1 && casesStarted.value,
-);
+const heroBackdropHidden = computed(() => servicesProgress.value >= 1);
 
 // Voortgang (0–1) van de team-sectie van binnenkomen tot verlaten van de viewport.
 const teamPassProgress = computed(() => {
@@ -306,7 +299,7 @@ const resolvedClientLogos = computed(() =>
 
     <SiteHeader
         :nav-on-yellow="navOnYellow"
-        :no-scrolled-backdrop="headerOverServices"
+        :no-scrolled-backdrop="headerOverServices || casesPinned"
         :glass-cta="headerOverServices"
     />
 
@@ -322,7 +315,6 @@ const resolvedClientLogos = computed(() =>
         :services="services"
         :visual-progress="servicesProgress"
         :lead-progress="servicesLeadProgress"
-        :cases-started="casesStarted"
         :about-text-bottom="aboutTextBottom"
         :viewport-width="viewportWidth"
         :viewport-height="viewportHeight"
@@ -396,15 +388,18 @@ const resolvedClientLogos = computed(() =>
         id="cases"
         data-pill-section="cases"
         ref="casesRef"
-        style="
-            height: 100vh;
-            margin-top: -80vh;
-            position: relative;
-            z-index: 8;
-            background: #0c0c0c;
-        "
+        :style="{
+            height: `${100 + CASES_PIN_VH}vh`,
+            marginTop: '-80vh',
+            position: 'relative',
+            zIndex: 8,
+            background: '#0c0c0c',
+        }"
     >
-        <HomeCasesCarousel :cases="cases" :viewport-width="viewportWidth" />
+        <!-- Sticky: het blok staat even stil, zodat je er niet te snel doorheen scrolt -->
+        <div class="sticky top-0 h-screen">
+            <HomeCasesCarousel :cases="cases" :viewport-width="viewportWidth" />
+        </div>
     </section>
 
     <!-- ═══════════════════════════════════════════════

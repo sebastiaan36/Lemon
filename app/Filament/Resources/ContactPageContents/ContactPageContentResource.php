@@ -73,7 +73,7 @@ class ContactPageContentResource extends Resource
                 ]),
 
             // ─── Team ─────────────────────────────────────────────────────────
-            Section::make('Meet the Lemon core team')
+            Section::make('Meet our Lemon Leadership team')
                 ->description('Teamleden die in de carrousel worden getoond.')
                 ->columnSpanFull()
                 ->schema([

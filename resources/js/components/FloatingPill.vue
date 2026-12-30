@@ -141,13 +141,13 @@ const wrapperStyle = computed<CSSProperties>(() => {
 
 <template>
     <div
-        class="fixed inset-x-0 bottom-6 z-40 flex justify-center px-6 md:inset-x-auto md:right-[41px] md:bottom-[var(--pill-bottom)] md:px-0"
+        class="fixed inset-x-0 bottom-6 z-40 flex justify-center px-6 max-[359px]:px-3 md:inset-x-auto md:right-[41px] md:bottom-[var(--pill-bottom)] md:px-0"
         :style="wrapperStyle"
     >
         <a
             ref="pillRef"
             :href="href"
-            class="flex h-[51px] w-[269px] max-w-full items-center gap-2.5 rounded-[73px] border pr-[6px] pl-2.5 font-avenir backdrop-blur-[6px] transition-colors duration-300 md:h-[73px] md:w-auto md:max-w-none md:min-w-[387px] md:gap-4 md:pr-[15px] md:pl-4"
+            class="flex h-[51px] w-auto max-w-full min-w-[269px] items-center gap-2.5 rounded-[73px] border pr-[6px] pl-2.5 font-avenir backdrop-blur-[6px] transition-colors duration-300 md:h-[73px] md:w-auto md:max-w-none md:min-w-[387px] md:gap-4 md:pr-[15px] md:pl-4"
             :class="
                 overDarkBackground
                     ? 'border-black/5 bg-white/50 text-black'
@@ -189,7 +189,7 @@ const wrapperStyle = computed<CSSProperties>(() => {
                 </span>
             </slot>
             <span
-                class="min-w-0 flex-1 truncate text-[14px] leading-[1.2] tracking-[-0.14px] md:overflow-visible md:text-[18px] md:tracking-[-0.18px] md:whitespace-nowrap"
+                class="min-w-0 flex-1 text-[14px] leading-[1.2] tracking-[-0.14px] whitespace-nowrap md:text-[18px] md:tracking-[-0.18px]"
             >
                 {{ label }}
             </span>

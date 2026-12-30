@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
+import { useIntersectionObserver } from '@vueuse/core';
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import CasesCarousel from '@/components/CasesCarousel.vue';
 import CmsImage from '@/components/CmsImage.vue';
@@ -264,6 +265,23 @@ function playHeroVideo(): void {
     void el.play();
     heroPlaying.value = true;
 }
+
+// De hoofdfilm speelt met geluid: pauzeer hem zodra hij uit beeld is.
+useIntersectionObserver(
+    () => heroVideoRef.value?.videoEl,
+    ([entry]) => {
+        const el = heroVideoRef.value?.videoEl;
+
+        if (
+            el &&
+            !entry.isIntersecting &&
+            document.fullscreenElement !== el &&
+            document.pictureInPictureElement !== el
+        ) {
+            el.pause();
+        }
+    },
+);
 
 const isLargeScreen = ref(false);
 const viewportWidth = ref(0);

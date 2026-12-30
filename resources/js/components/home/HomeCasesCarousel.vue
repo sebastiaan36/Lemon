@@ -117,12 +117,14 @@ const trackRef = ref<HTMLElement | null>(null);
 const hoveredCaseIndex = ref<number | null>(null);
 const caseVideoRefs = new Map<number, HTMLVideoElement>();
 
+/** Breedte per case (index in `cases`) waarbij de hover-titel past; alleen desktop. */
+const fittedWidths = ref<number[]>([]);
+
 const casesDisplayItems = computed(() => [...props.cases, ...props.cases]);
 
 const casesTrackOffset = computed(() => {
     const totalWidth = props.cases.reduce(
-        (sum, _, i) =>
-            sum + CARD_SIZES.value[i % CARD_SIZES.value.length].width,
+        (sum, _, i) => sum + caseCardSize(i).width,
         0,
     );
 
@@ -142,11 +144,15 @@ const carouselDragging = ref(false);
 
 function applyTrackTransform(): void {
     if (trackRef.value) {
-        trackRef.value.style.transform = `translateX(-${carouselOffset.toFixed(1)}px)`;
+        trackRef.value.style.transform = `translate3d(-${carouselOffset.toFixed(2)}px, 0, 0)`;
     }
 }
 
-function tick(dt: number): void {
+/** Na een trage frame niet inhalen: dat oogt als een schok. */
+const MAX_FRAME_SECONDS = 1 / 30;
+
+function tick(elapsed: number): void {
+    const dt = Math.min(elapsed, MAX_FRAME_SECONDS);
     const total = casesTrackOffset.value;
 
     if (total <= 0) {
@@ -256,7 +262,8 @@ function onCaseClick(e: MouseEvent): void {
 function onCarouselWheel(e: WheelEvent): void {
     const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : 0;
 
-    if (delta === 0) {
+    // Bij snel verticaal scrollen geeft een trackpad ook losse zijwaartse tikjes.
+    if (delta === 0 || pageScrolling) {
         return;
     }
 
@@ -269,15 +276,24 @@ function onCarouselWheel(e: WheelEvent): void {
         applyTrackTransform();
     }
 
-    carouselVelocity = delta * 30;
+    // Een trackpad rolt zelf al uit; extra naloop zou schokken.
+    carouselVelocity = 0;
 }
 
 function caseIndex(displayIndex: number): number {
     return displayIndex % Math.max(props.cases.length, 1);
 }
 
-function caseCardSize(displayIndex: number) {
-    return CARD_SIZES.value[caseIndex(displayIndex) % CARD_SIZES.value.length];
+function baseCardSize(index: number): CardSize {
+    return CARD_SIZES.value[index % CARD_SIZES.value.length];
+}
+
+/** Kaartmaat, zo nodig verbreed zodat de hover-titel past (zie fitHoverTitles). */
+function caseCardSize(displayIndex: number): CardSize {
+    const index = caseIndex(displayIndex);
+    const base = baseCardSize(index);
+
+    return { ...base, width: fittedWidths.value[index] ?? base.width };
 }
 
 function isCaseHovered(displayIndex: number): boolean {
@@ -311,10 +327,15 @@ function nameLines(name: string): string[] {
     return [name.slice(0, colon + 1), name.slice(colon + 1).trim()];
 }
 
-/** Ruimte rond de hover-titel: zijkanten, en boven/onder vrij van de pijl rechtsonder. */
+/** Ruimte rond de hover-titel: zijkanten en boven/onder. */
 const HOVER_TITLE_PADDING_X = 32;
-const HOVER_TITLE_PADDING_Y = 80;
+const HOVER_TITLE_PADDING_Y = computed(() => (isCompact.value ? 80 : 48));
 const HOVER_TITLE_MIN_SIZE = 18;
+const HOVER_TITLE_MAX_MOBILE = 32;
+/** Desktop: elke hover-titel zo groot als die van HCOB (66px op een kaart van 360px). */
+const HOVER_TITLE_SIZE = 66;
+/** Een kaart wordt hooguit zo breed (deel van het scherm) om zijn titel te laten passen. */
+const MAX_CARD_VIEWPORT_SHARE = 0.6;
 
 const hoverTitleRefs = new Map<number, HTMLElement>();
 
@@ -326,47 +347,71 @@ function setHoverTitleRef(element: unknown, displayIndex: number): void {
     }
 }
 
-/**
- * Zoekt de grootste lettergrootte waarbij de hover-titel binnen zijn kaart past:
- * het langste woord op één regel en het geheel vrij van de pijl.
- */
-function fitHoverTitle(element: HTMLElement, size: CardSize): void {
+function titleFits(
+    element: HTMLElement,
+    fontSize: number,
+    size: CardSize,
+): boolean {
     const maxWidth = size.width - HOVER_TITLE_PADDING_X * 2;
-    const maxHeight = size.height - HOVER_TITLE_PADDING_Y * 2;
-    let low = HOVER_TITLE_MIN_SIZE;
-    let high = isCompact.value ? 32 : 80;
 
     element.style.maxWidth = `${maxWidth}px`;
+    element.style.fontSize = `${fontSize}px`;
 
-    const fits = (fontSize: number): boolean => {
-        element.style.fontSize = `${fontSize}px`;
-
-        return (
-            element.scrollWidth <= maxWidth && element.offsetHeight <= maxHeight
-        );
-    };
-
-    if (fits(high)) {
-        return;
-    }
-
-    while (high - low > 1) {
-        const middle = Math.floor((low + high) / 2);
-
-        if (fits(middle)) {
-            low = middle;
-        } else {
-            high = middle;
-        }
-    }
-
-    element.style.fontSize = `${low}px`;
+    return (
+        element.scrollWidth <= maxWidth &&
+        element.offsetHeight <= size.height - HOVER_TITLE_PADDING_Y.value * 2
+    );
 }
 
+/** Grootste lettergrootte (tot `max`) waarbij de titel binnen de kaart past. */
+function fitTitleToCard(
+    element: HTMLElement,
+    size: CardSize,
+    max: number,
+): void {
+    let fontSize = max;
+
+    while (
+        fontSize > HOVER_TITLE_MIN_SIZE &&
+        !titleFits(element, fontSize, size)
+    ) {
+        fontSize--;
+    }
+}
+
+/**
+ * Desktop: alle titels even groot; past een titel niet, dan wordt de kaart
+ * breder in plaats van de letter kleiner. Mobiel: de letter past zich aan.
+ */
 function fitHoverTitles(): void {
-    hoverTitleRefs.forEach((element, displayIndex) =>
-        fitHoverTitle(element, caseCardSize(displayIndex)),
-    );
+    const fontSize = Math.round(HOVER_TITLE_SIZE * cardScale.value);
+    const maxWidth = Math.round(props.viewportWidth * MAX_CARD_VIEWPORT_SHARE);
+    const widths: number[] = [];
+
+    hoverTitleRefs.forEach((element, displayIndex) => {
+        const index = caseIndex(displayIndex);
+        const base = baseCardSize(index);
+
+        if (isCompact.value) {
+            fitTitleToCard(element, base, HOVER_TITLE_MAX_MOBILE);
+
+            return;
+        }
+
+        let width = widths[index] ?? base.width;
+
+        while (
+            width < maxWidth &&
+            !titleFits(element, fontSize, { ...base, width })
+        ) {
+            width += 4;
+        }
+
+        fitTitleToCard(element, { ...base, width }, fontSize);
+        widths[index] = width;
+    });
+
+    fittedWidths.value = widths;
 }
 
 onMounted(() => {
@@ -374,9 +419,54 @@ onMounted(() => {
     document.fonts?.ready.then(fitHoverTitles);
 });
 
-watch([CARD_SIZES, casesDisplayItems], fitHoverTitles, { flush: 'post' });
+watch(
+    [CARD_SIZES, casesDisplayItems, () => props.viewportWidth],
+    fitHoverTitles,
+    { flush: 'post' },
+);
+
+/**
+ * Tijdens het scrollen van de pagina schuiven de kaarten onder de muis door.
+ * Zonder deze rem wisselt de hover dan steeds en hapert de carrousel.
+ */
+const SCROLL_IDLE_MS = 150;
+let pageScrolling = false;
+let scrollIdleTimer: ReturnType<typeof setTimeout> | undefined;
+
+function onPageScroll(): void {
+    pageScrolling = true;
+
+    if (hoveredCaseIndex.value !== null) {
+        onCaseMouseLeave(hoveredCaseIndex.value);
+    }
+
+    clearTimeout(scrollIdleTimer);
+    scrollIdleTimer = setTimeout(() => {
+        pageScrolling = false;
+
+        const hovered =
+            trackRef.value?.querySelector<HTMLElement>('a:hover')?.dataset
+                .displayIndex;
+
+        if (hovered !== undefined && !carouselDragging.value) {
+            onCaseMouseEnter(Number(hovered));
+        }
+    }, SCROLL_IDLE_MS);
+}
+
+onMounted(() =>
+    window.addEventListener('scroll', onPageScroll, { passive: true }),
+);
+onUnmounted(() => {
+    window.removeEventListener('scroll', onPageScroll);
+    clearTimeout(scrollIdleTimer);
+});
 
 function onCaseMouseEnter(displayIndex: number): void {
+    if (pageScrolling) {
+        return;
+    }
+
     const i = caseIndex(displayIndex);
     hoveredCaseIndex.value = i;
     caseVideoRefs.forEach((video, idx) => {
@@ -457,12 +547,13 @@ function onCaseMouseLeave(displayIndex: number): void {
                         filter:
                             hoveredCaseIndex !== null && !isCaseHovered(i)
                                 ? `blur(${CARD_BLUR}px)`
-                                : 'blur(0px)',
+                                : 'none',
                         transition: 'filter 0.35s ease',
                     }"
                 >
                     <a
                         :href="`/cases/${caseItem.slug}`"
+                        :data-display-index="i"
                         draggable="false"
                         class="pointer-events-auto relative isolate block cursor-pointer overflow-hidden rounded-[20px] bg-[#0c0c0c] select-none"
                         :style="{

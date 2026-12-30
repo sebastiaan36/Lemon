@@ -709,13 +709,13 @@ onUnmounted(() => {
             </h2>
 
             <!-- Right: description + join button -->
-            <div class="pt-0 lg:pt-4" style="max-width: 400px">
+            <div class="max-w-[400px] pt-0 lg:max-w-[480px] lg:pt-4">
                 <p
                     v-for="(paragraph, i) in (internationalBody ?? '').split(
                         '\n\n',
                     )"
                     :key="i"
-                    class="mb-6 font-avenir text-[18px] leading-[1.55] tracking-[-0.01em] text-black"
+                    class="mb-6 font-avenir text-[18px] leading-[1.55] tracking-[-0.01em] text-black lg:text-[22px] lg:leading-[32px]"
                 >
                     {{ paragraph }}
                 </p>

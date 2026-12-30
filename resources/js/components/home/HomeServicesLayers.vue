@@ -16,7 +16,6 @@ const props = defineProps<{
     /** Services-voortgang (0–1), lineair met de scroll: geen locks. */
     visualProgress: number;
     leadProgress: number;
-    casesStarted: boolean;
     /** Onderkant van de intro-tekst t.o.v. de viewport, of null als nog niet gemeten. */
     aboutTextBottom: number | null;
     viewportWidth: number;
@@ -49,7 +48,7 @@ const videoStyle = computed<CSSProperties>(() => {
         return { display: 'none' };
     }
 
-    if (sp >= 1 && props.casesStarted) {
+    if (sp >= 1) {
         return { display: 'none' };
     }
 

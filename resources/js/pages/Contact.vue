@@ -389,29 +389,30 @@ function isVideo(url: string | null | undefined) {
             </p>
         </section>
 
-        <!-- ============ MEET THE LEMON CORE TEAM ============ -->
+        <!-- ============ MEET OUR LEMON LEADERSHIP TEAM ============ -->
         <section
             data-pill-section="team"
             v-if="teamMembers && teamMembers.length"
-            class="flex flex-col items-start gap-8 py-[64px] md:flex-row md:gap-0 lg:py-[120px]"
+            class="flex flex-col items-start gap-8 py-[64px] md:flex-row md:gap-0 lg:flex-col lg:gap-12 lg:py-[120px]"
         >
             <!-- Title column -->
             <div
-                class="w-full shrink-0 px-5 pt-2 md:w-[300px] md:px-0 md:pl-[59px] lg:w-[420px]"
+                class="w-full shrink-0 px-5 pt-2 md:w-[300px] md:px-0 md:pl-[59px] lg:w-full"
             >
                 <h2
                     class="font-avenir text-[36px] leading-tight tracking-[-0.03em] text-black md:text-[40px] lg:text-[50px]"
                     style="font-weight: 900; font-style: oblique"
                 >
-                    Meet the Lemon<br />core team
+                    Meet our Lemon<br class="lg:hidden" />
+                    Leadership team
                 </h2>
             </div>
 
             <!-- Carousel column -->
-            <div class="w-full min-w-0 flex-1">
+            <div class="w-full min-w-0 flex-1 lg:flex-none">
                 <div
                     ref="teamScrollEl"
-                    class="flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 md:snap-none md:gap-5 md:px-0 md:pr-[59px]"
+                    class="flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 md:snap-none md:gap-5 md:px-0 md:pr-[59px] lg:scroll-px-[59px] lg:pl-[59px]"
                     :class="
                         isDraggingTeam
                             ? 'cursor-grabbing scroll-auto select-none'
@@ -429,11 +430,10 @@ function isVideo(url: string | null | undefined) {
                         v-for="(member, i) in teamMembers"
                         :key="i"
                         data-team-card
-                        class="relative shrink-0 snap-start overflow-hidden rounded-[20px] bg-neutral-800"
-                        style="width: min(340px, 72vw); aspect-ratio: 2/3"
+                        class="relative aspect-[2/3] w-[min(340px,72vw)] shrink-0 snap-start overflow-hidden rounded-[20px] bg-neutral-800 lg:w-[calc((100%-60px)/4)]"
                     >
                         <CmsImage
-                            sizes="(min-width: 472px) 340px, 72vw"
+                            sizes="(min-width: 1024px) 24vw, (min-width: 472px) 340px, 72vw"
                             v-if="member.photo"
                             :src="member.photo"
                             :alt="member.name"
@@ -443,7 +443,9 @@ function isVideo(url: string | null | undefined) {
                             class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"
                         />
                         <!-- Name + role bottom-left -->
-                        <div class="absolute bottom-0 left-0 p-4 md:p-6">
+                        <div
+                            class="absolute bottom-0 left-0 p-4 md:p-6 lg:p-3 xl:p-6"
+                        >
                             <p
                                 class="font-avenir text-[24px] leading-none tracking-[-0.03em] text-[#ffc700] md:text-[28px]"
                                 style="font-weight: 900; font-style: oblique"
@@ -451,21 +453,21 @@ function isVideo(url: string | null | undefined) {
                                 {{ member.name }}
                             </p>
                             <p
-                                class="mt-1 font-avenir text-[14px] font-semibold tracking-[-0.4px] text-white"
+                                class="mt-1 font-avenir text-[14px] font-semibold tracking-[-0.4px] text-white lg:text-[12px] xl:text-[14px]"
                             >
                                 {{ member.role }}
                             </p>
                         </div>
                         <!-- Contact icons bottom-right -->
                         <div
-                            class="absolute right-0 bottom-0 flex gap-1 p-4 md:gap-2 md:p-6"
+                            class="absolute right-0 bottom-0 flex gap-1 p-4 md:gap-2 md:p-6 lg:gap-1 lg:p-3 xl:gap-2 xl:p-6"
                         >
                             <div
                                 v-if="openPhoneFor === member.name"
                                 :ref="setPhonePopoverEl"
                                 role="dialog"
                                 :aria-label="`Telefoonnummer ${member.name}`"
-                                class="absolute right-4 bottom-[calc(100%-4px)] z-20 flex items-center gap-3 rounded-[30px] bg-black/85 py-2 pr-2 pl-5 font-avenir text-[16px] tracking-[-0.03em] whitespace-nowrap text-white backdrop-blur-[6px] md:right-6"
+                                class="absolute right-4 bottom-[calc(100%-4px)] z-20 flex items-center gap-3 rounded-[30px] bg-black/85 py-2 pr-2 pl-5 font-avenir text-[16px] tracking-[-0.03em] whitespace-nowrap text-white backdrop-blur-[6px] md:right-6 lg:right-3 lg:gap-2 lg:pl-3 lg:text-[14px] xl:right-6 xl:gap-3 xl:pl-5 xl:text-[16px]"
                             >
                                 <a
                                     :href="telHref(memberPhone(member))"
@@ -490,7 +492,7 @@ function isVideo(url: string | null | undefined) {
                                 :aria-label="`Bel ${member.name}`"
                                 :aria-expanded="openPhoneFor === member.name"
                                 data-phone-toggle
-                                class="size-10 md:size-[50px]"
+                                class="size-10 md:size-[50px] lg:size-9 xl:size-[50px]"
                                 @click="onPhoneClick($event, member)"
                             >
                                 <svg
@@ -521,7 +523,7 @@ function isVideo(url: string | null | undefined) {
                             <a
                                 :href="`mailto:${memberEmail(member)}`"
                                 :aria-label="`Mail ${member.name}`"
-                                class="size-10 md:size-[50px]"
+                                class="size-10 md:size-[50px] lg:size-9 xl:size-[50px]"
                             >
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
@@ -554,7 +556,8 @@ function isVideo(url: string | null | undefined) {
 
                 <!-- Navigation -->
                 <div
-                    class="mt-6 flex items-center justify-between px-5 md:px-0 md:pr-[59px]"
+                    class="mt-6 flex items-center justify-between px-5 md:px-0 md:pr-[59px] lg:pl-[59px]"
+                    :class="teamMembers.length <= 4 ? 'lg:hidden' : ''"
                 >
                     <p
                         class="flex items-center gap-2 font-avenir text-[12px] tracking-[-0.2px] text-black"
