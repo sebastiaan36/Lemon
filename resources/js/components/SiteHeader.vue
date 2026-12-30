@@ -571,7 +571,7 @@ function closeMenu() {
                 >
                     <Link
                         href="/"
-                        class="block size-[72px] md:size-[100px]"
+                        class="block size-[72px] md:size-[clamp(72px,6.1vw,100px)]"
                         @click="closeMenu"
                     >
                         <img

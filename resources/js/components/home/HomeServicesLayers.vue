@@ -29,6 +29,11 @@ const SERVICES_STORY_START = 0.12;
 const MOBILE_CARD_MIN_TOP = 110;
 const SERVICES_EMPLOYEE_EXIT_START = 0.985;
 const SERVICES_EMPLOYEE_EXIT_END = 1;
+/**
+ * Mobiel: de laatste dienst is klaar op het moment dat het cases-blok in beeld
+ * schuift (470 van de 550vh), zodat alle diensten even lang vrij in beeld staan.
+ */
+const MOBILE_SERVICES_STORY_END = 470 / 550;
 
 const exitT = computed(() =>
     ease(
@@ -240,7 +245,10 @@ function serviceDetailStyle(index: number): CSSProperties {
 
 const serviceSpan = computed(
     () =>
-        (SERVICES_EMPLOYEE_EXIT_START - SERVICES_STORY_START) /
+        ((isCompact.value
+            ? MOBILE_SERVICES_STORY_END
+            : SERVICES_EMPLOYEE_EXIT_START) -
+            SERVICES_STORY_START) /
         Math.max(props.services.length, 1),
 );
 

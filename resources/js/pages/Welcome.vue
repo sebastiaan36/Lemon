@@ -128,31 +128,43 @@ const testimonialRef = ref<HTMLElement | null>(null);
 const teamRef = ref<HTMLElement | null>(null);
 
 // ─── Scroll & layout (offsets gecachet, scroll via rAF) ───────────────────────
-const { scrollY, viewportWidth, viewportHeight, boxes, sectionProgress } =
-    useScrollLayout(
-        {
-            hero: heroRef,
-            about: aboutRef,
-            aboutText: aboutTextRef,
-            services: servicesRef,
-            cases: casesRef,
-            testimonial: testimonialRef,
-            team: teamRef,
-        },
-        { width: FIGMA_DESKTOP_WIDTH, height: FIGMA_DESKTOP_HEIGHT },
-    );
+const {
+    scrollY,
+    viewportWidth,
+    viewportHeight,
+    stableViewportHeight,
+    boxes,
+    sectionProgress,
+} = useScrollLayout(
+    {
+        hero: heroRef,
+        about: aboutRef,
+        aboutText: aboutTextRef,
+        services: servicesRef,
+        cases: casesRef,
+        testimonial: testimonialRef,
+        team: teamRef,
+    },
+    { width: FIGMA_DESKTOP_WIDTH, height: FIGMA_DESKTOP_HEIGHT },
+);
 
 // ─── Progress values (0–1) ────────────────────────────────────────────────────
 // De hero is langer gemaakt voor het manifest (feedback 01-12). De
 // openingsanimatie (eerste 20% van de oude 550vh) houdt hetzelfde tempo; alleen
 // het manifest krijgt de extra scrollruimte.
-const HERO_HEIGHT_VH = 800;
+// Mobiel: de tekst is daar veel korter, dus minder hoogte geeft hetzelfde leestempo.
+const DESKTOP_HERO_HEIGHT_VH = 800;
+const MOBILE_HERO_HEIGHT_VH = 550;
 const ORIGINAL_HERO_HEIGHT_VH = 550;
 const HERO_INTRO_PROGRESS = 0.2;
 const HERO_INTRO_VH = (ORIGINAL_HERO_HEIGHT_VH - 100) * HERO_INTRO_PROGRESS;
+const isDesktop = computed(() => viewportWidth.value >= 768);
+const heroHeightVh = computed(() =>
+    isDesktop.value ? DESKTOP_HERO_HEIGHT_VH : MOBILE_HERO_HEIGHT_VH,
+);
 const heroRawProgress = sectionProgress('hero');
 const heroProgress = computed(() => {
-    const travelledVh = heroRawProgress.value * (HERO_HEIGHT_VH - 100);
+    const travelledVh = heroRawProgress.value * (heroHeightVh.value - 100);
 
     if (travelledVh <= HERO_INTRO_VH) {
         return travelledVh / (ORIGINAL_HERO_HEIGHT_VH - 100);
@@ -161,12 +173,10 @@ const heroProgress = computed(() => {
     return (
         HERO_INTRO_PROGRESS +
         ((1 - HERO_INTRO_PROGRESS) * (travelledVh - HERO_INTRO_VH)) /
-            (HERO_HEIGHT_VH - 100 - HERO_INTRO_VH)
+            (heroHeightVh.value - 100 - HERO_INTRO_VH)
     );
 });
 const servicesProgress = sectionProgress('services');
-
-const isDesktop = computed(() => viewportWidth.value >= 768);
 
 function sy(value: number): string {
     return scaleY(value, viewportHeight.value);
@@ -223,23 +233,20 @@ const servicesLeadProgress = computed(() => {
     return rangeProgress(scrollY.value, start, end);
 });
 
-/** Desktop: afstand van de schermrand tot de gele titel als die verticaal gecentreerd is. */
+/** Afstand van de schermrand tot de gele titel als die verticaal gecentreerd is. */
 const aboutTitleTop = computed(
-    () => (viewportHeight.value - (boxes.value.aboutText?.height ?? 0)) / 2,
+    () =>
+        (stableViewportHeight.value - (boxes.value.aboutText?.height ?? 0)) / 2,
 );
 
 // Onderkant van de gele intro-tekst t.o.v. de viewport (positie van de services-kaart).
-// Desktop: de titel is sticky, dus reken vanuit de sectie in plaats van de gemeten positie.
+// De titel is sticky, dus reken vanuit de sectie in plaats van de gemeten positie.
 const aboutTextBottom = computed(() => {
     const text = boxes.value.aboutText;
     const about = boxes.value.about;
 
     if (!text || !about) {
         return null;
-    }
-
-    if (!isDesktop.value) {
-        return text.top + text.height - scrollY.value;
     }
 
     const sectionTop = about.top - scrollY.value;
@@ -342,14 +349,14 @@ const resolvedClientLogos = computed(() =>
     />
 
     <!-- ═══════════════════════════════════════════════
-         HERO — 800vh sticky (manifest)
+         HERO — 800vh sticky, mobiel 550vh (manifest)
     ════════════════════════════════════════════════ -->
     <section
         id="home"
         ref="heroRef"
         data-pill-section="hero"
         class="bg-[#0c0c0c]"
-        :style="{ height: `${HERO_HEIGHT_VH}vh` }"
+        :style="{ height: `${heroHeightVh}vh` }"
     >
         <HomeHero
             :title="heroTitle"
@@ -372,29 +379,21 @@ const resolvedClientLogos = computed(() =>
         :style="{
             position: 'relative',
             zIndex: 5,
-            // Desktop: extra hoogte zodat de titel langer staat. Mobiel: het gele
-            // vlak eindigt vlak onder de titel, de foto volgt ~90px eronder (Figma).
-            minHeight: isDesktop ? `max(${sy(601)}, 165vh)` : undefined,
-            paddingTop: isDesktop
-                ? `${aboutTitleTop}px`
-                : `max(${sy(194)}, 110px)`,
-            paddingBottom: isDesktop ? undefined : '70px',
+            // Extra hoogte zodat de titel langer blijft staan, ook op mobiel.
+            minHeight: `max(${sy(601)}, 165vh)`,
+            paddingTop: `${aboutTitleTop}px`,
         }"
     >
         <!-- Slot van het manifest ("That's what we call ...") op een eigen regel.
-             Desktop: de titel staat precies midden in beeld en blijft daar staan (sticky).
+             De titel staat precies midden in beeld en blijft daar staan (sticky).
              De kleine verschuiving vangt op dat schuine letters rechts uitsteken. -->
         <h2
             ref="aboutTextRef"
-            :style="
-                isDesktop
-                    ? {
-                          top: `${aboutTitleTop}px`,
-                          transform: 'translateX(-0.09em)',
-                      }
-                    : undefined
-            "
-            class="mx-auto px-6 text-center font-avenir text-[clamp(52px,9vw,150px)] leading-[0.92] tracking-[-0.04em] text-balance text-[#101010] md:sticky"
+            :style="{
+                top: `${aboutTitleTop}px`,
+                transform: 'translateX(-0.09em)',
+            }"
+            class="sticky mx-auto px-6 text-center font-avenir text-[clamp(52px,9vw,150px)] leading-[0.92] tracking-[-0.04em] text-balance text-[#101010]"
             style="font-weight: 900; font-style: oblique"
         >
             {{ introStatement }}

@@ -10,6 +10,8 @@ export type UseScrollLayoutReturn<K extends string> = {
     scrollY: Ref<number>;
     viewportWidth: Ref<number>;
     viewportHeight: Ref<number>;
+    /** Hoogte die op mobiel niet meebeweegt met het in- en uitklappen van de adresbalk. */
+    stableViewportHeight: Ref<number>;
     boxes: Ref<Partial<Record<K, ElementBox>>>;
     sectionProgress: (key: K) => ComputedRef<number>;
 };
@@ -31,6 +33,11 @@ export function useScrollLayout<K extends string>(
     );
     const viewportHeight = ref(
         hasWindow ? window.innerHeight : fallbackViewport.height,
+    );
+    const stableViewportHeight = ref(
+        hasWindow
+            ? document.documentElement.clientHeight
+            : fallbackViewport.height,
     );
     const boxes = shallowRef<Partial<Record<K, ElementBox>>>({});
     const keys = Object.keys(elements) as K[];
@@ -77,6 +84,7 @@ export function useScrollLayout<K extends string>(
         layoutFrame = null;
         viewportWidth.value = window.innerWidth;
         viewportHeight.value = window.innerHeight;
+        stableViewportHeight.value = document.documentElement.clientHeight;
         measure();
         scrollY.value = window.scrollY;
     }
@@ -150,5 +158,12 @@ export function useScrollLayout<K extends string>(
         });
     }
 
-    return { scrollY, viewportWidth, viewportHeight, boxes, sectionProgress };
+    return {
+        scrollY,
+        viewportWidth,
+        viewportHeight,
+        stableViewportHeight,
+        boxes,
+        sectionProgress,
+    };
 }
