@@ -5,6 +5,7 @@ use App\Filament\Resources\LegalPages\Pages\EditLegalPage;
 use App\Models\LegalPage;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Arr;
 use Livewire\Livewire;
 
 uses(RefreshDatabase::class);
@@ -56,4 +57,25 @@ it('lets editors update a legal page but not create or delete one', function () 
         ->assertHasNoFormErrors();
 
     expect($page->fresh()->title)->toBe('Privacy statement (updated)');
+});
+
+it('saves an edit inside a table cell of the text editor', function () {
+    $this->actingAs(User::factory()->create());
+    $page = LegalPage::query()->where('slug', LegalPage::PRIVACY_STATEMENT)->firstOrFail();
+
+    $component = Livewire::test(EditLegalPage::class, ['record' => $page->getKey()]);
+
+    $path = collect(Arr::dot($component->get('data.content')))
+        ->keys()
+        ->filter(fn (string $key): bool => str_ends_with($key, '.text'))
+        ->first(fn (string $key): bool => data_get($component->get('data.content'), 'content.'.explode('.', $key)[1].'.type') === 'table');
+
+    expect(count(explode('.', "data.content.{$path}")))->toBeGreaterThan(10);
+
+    $component->set("data.content.{$path}", 'Aangepaste cel')
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect($page->refresh()->content)->toContain('Aangepaste cel')
+        ->and(substr_count($page->content, '<table'))->toBe(5);
 });
