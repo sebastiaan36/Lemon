@@ -327,15 +327,26 @@ function nameLines(name: string): string[] {
     return [name.slice(0, colon + 1), name.slice(colon + 1).trim()];
 }
 
-/** Ruimte rond de hover-titel: zijkanten en boven/onder. */
-const HOVER_TITLE_PADDING_X = 32;
-const HOVER_TITLE_PADDING_Y = computed(() => (isCompact.value ? 80 : 48));
+/** Ruimte rond de hover-titel; krimpt op desktop mee met de kaarten. */
+const hoverTitlePadding = computed(() =>
+    isCompact.value
+        ? { x: 32, y: 80 }
+        : {
+              x: Math.round(32 * cardScale.value),
+              y: Math.round(48 * cardScale.value),
+          },
+);
 const HOVER_TITLE_MIN_SIZE = 18;
 const HOVER_TITLE_MAX_MOBILE = 32;
 /** Desktop: elke hover-titel zo groot als die van HCOB (66px op een kaart van 360px). */
 const HOVER_TITLE_SIZE = 66;
-/** Een kaart wordt hooguit zo breed (deel van het scherm) om zijn titel te laten passen. */
-const MAX_CARD_VIEWPORT_SHARE = 0.6;
+/** Een kaart wordt hooguit zoveel keer breder om zijn titel te laten passen. */
+const MAX_CARD_STRETCH = 1.4;
+
+/** Pijl rechtsonder; krimpt op desktop mee met de kaarten. */
+const arrowSize = computed(() =>
+    isCompact.value ? 52 : Math.round(52 * cardScale.value),
+);
 
 const hoverTitleRefs = new Map<number, HTMLElement>();
 
@@ -352,14 +363,14 @@ function titleFits(
     fontSize: number,
     size: CardSize,
 ): boolean {
-    const maxWidth = size.width - HOVER_TITLE_PADDING_X * 2;
+    const maxWidth = size.width - hoverTitlePadding.value.x * 2;
 
     element.style.maxWidth = `${maxWidth}px`;
     element.style.fontSize = `${fontSize}px`;
 
     return (
         element.scrollWidth <= maxWidth &&
-        element.offsetHeight <= size.height - HOVER_TITLE_PADDING_Y.value * 2
+        element.offsetHeight <= size.height - hoverTitlePadding.value.y * 2
     );
 }
 
@@ -379,44 +390,86 @@ function fitTitleToCard(
     }
 }
 
+/** Smalste kaartbreedte waarop de titel past, of null als dat te breed wordt. */
+function widthForTitle(
+    element: HTMLElement,
+    fontSize: number,
+    base: CardSize,
+): number | null {
+    const maxWidth = base.width * MAX_CARD_STRETCH;
+
+    for (let width = base.width; width <= maxWidth; width += 4) {
+        if (titleFits(element, fontSize, { ...base, width })) {
+            return width;
+        }
+    }
+
+    return null;
+}
+
 /**
  * Desktop: alle titels even groot; past een titel niet, dan wordt de kaart
- * breder in plaats van de letter kleiner. Mobiel: de letter past zich aan.
+ * iets breder. Zou een kaart te breed worden, dan krimpen alle titels samen.
+ * Mobiel: de letter past zich per kaart aan.
  */
 function fitHoverTitles(): void {
-    const fontSize = Math.round(HOVER_TITLE_SIZE * cardScale.value);
-    const maxWidth = Math.round(props.viewportWidth * MAX_CARD_VIEWPORT_SHARE);
-    const widths: number[] = [];
+    if (isCompact.value) {
+        hoverTitleRefs.forEach((element, displayIndex) =>
+            fitTitleToCard(
+                element,
+                baseCardSize(caseIndex(displayIndex)),
+                HOVER_TITLE_MAX_MOBILE,
+            ),
+        );
+        fittedWidths.value = [];
+
+        return;
+    }
+
+    const titles = [...hoverTitleRefs].filter(
+        ([displayIndex]) => displayIndex < props.cases.length,
+    );
+    let fontSize = Math.round(HOVER_TITLE_SIZE * cardScale.value);
+    let widths: (number | null)[] = [];
+
+    for (; fontSize >= HOVER_TITLE_MIN_SIZE; fontSize--) {
+        widths = [];
+
+        for (const [index, element] of titles) {
+            widths[index] = widthForTitle(
+                element,
+                fontSize,
+                baseCardSize(index),
+            );
+        }
+
+        if (!widths.includes(null)) {
+            break;
+        }
+    }
+
+    const fitted = props.cases.map(
+        (_, index) => widths[index] ?? baseCardSize(index).width,
+    );
 
     hoverTitleRefs.forEach((element, displayIndex) => {
         const index = caseIndex(displayIndex);
-        const base = baseCardSize(index);
 
-        if (isCompact.value) {
-            fitTitleToCard(element, base, HOVER_TITLE_MAX_MOBILE);
-
-            return;
-        }
-
-        let width = widths[index] ?? base.width;
-
-        while (
-            width < maxWidth &&
-            !titleFits(element, fontSize, { ...base, width })
-        ) {
-            width += 4;
-        }
-
-        fitTitleToCard(element, { ...base, width }, fontSize);
-        widths[index] = width;
+        titleFits(element, Math.max(fontSize, HOVER_TITLE_MIN_SIZE), {
+            ...baseCardSize(index),
+            width: fitted[index],
+        });
     });
 
-    fittedWidths.value = widths;
+    fittedWidths.value = fitted;
 }
 
 onMounted(() => {
     fitHoverTitles();
-    document.fonts?.ready.then(fitHoverTitles);
+    // Pas meten met Avenir zelf: het reservelettertype is breder.
+    document.fonts
+        ?.load(`oblique 900 ${HOVER_TITLE_SIZE}px Avenir`)
+        .then(fitHoverTitles, () => undefined);
 });
 
 watch(
@@ -631,12 +684,12 @@ function onCaseMouseLeave(displayIndex: number): void {
 
                             <!-- Hover naam: verticaal gecentreerd, groot -->
                             <div
-                                class="absolute inset-0 flex items-center justify-center px-8 transition-opacity duration-300"
+                                class="absolute inset-0 flex items-center justify-center transition-opacity duration-300"
                                 :style="{ opacity: isCaseHovered(i) ? 1 : 0 }"
                             >
                                 <span
                                     :ref="(el) => setHoverTitleRef(el, i)"
-                                    class="block text-center font-avenir text-[32px] leading-[1] tracking-[-0.03em] break-normal text-[#ffc700] md:text-[80px]"
+                                    class="block w-max shrink-0 text-center font-avenir text-[32px] leading-[1] tracking-[-0.03em] break-normal text-[#ffc700] md:text-[80px]"
                                     style="
                                         font-weight: 900;
                                         font-style: oblique;
@@ -657,7 +710,10 @@ function onCaseMouseLeave(displayIndex: number): void {
                                     height="56"
                                     viewBox="0 0 58 56"
                                     fill="none"
-                                    style="width: 52px; height: 52px"
+                                    :style="{
+                                        width: arrowSize + 'px',
+                                        height: arrowSize + 'px',
+                                    }"
                                     aria-hidden="true"
                                 >
                                     <path
