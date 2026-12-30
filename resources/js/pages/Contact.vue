@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
 import { onClickOutside, onKeyStroke } from '@vueuse/core';
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import CmsImage from '@/components/CmsImage.vue';
 import HlsVideo from '@/components/HlsVideo.vue';
 import LogoMark from '@/components/LogoMark.vue';
@@ -9,6 +9,8 @@ import type { LogoColor } from '@/components/LogoMark.vue';
 import PagePills from '@/components/PagePills.vue';
 import SiteFooter from '@/components/SiteFooter.vue';
 import SiteHeader from '@/components/SiteHeader.vue';
+import { useAnimationLoop } from '@/composables/useAnimationLoop';
+import { wrap } from '@/lib/scrollAnimation';
 import { telHref } from '@/lib/siteNavigation';
 
 type TeamMember = {
@@ -275,6 +277,53 @@ function pad2(n: number) {
 function isVideo(url: string | null | undefined) {
     return !!url && /\.(mp4|webm|ogg|mov|m3u8)(\?.*)?$/i.test(url);
 }
+
+// Logo-marquee: net als op Home zet de code elk frame zelf de positie. Een
+// CSS-animatie op deze (brede) strook viel in de browser stil tijdens scrollen.
+const LOGO_WIDTH = 160;
+const LOGO_GAP = 80;
+/** Eén volledige ronde langs alle logo's duurt zoveel seconden. */
+const LOGO_ROUND_SECONDS = 20;
+/** De strook blijft gevuld tot deze schermbreedte. */
+const LOGO_MAX_VIEWPORT = 3840;
+
+const logoMarqueeRef = ref<HTMLElement | null>(null);
+const logoTrackRef = ref<HTMLElement | null>(null);
+const logoPeriod = computed(
+    () => (props.clientLogos?.length ?? 0) * (LOGO_WIDTH + LOGO_GAP),
+);
+const marqueeLogos = computed(() => {
+    const logos = props.clientLogos ?? [];
+
+    if (logos.length === 0) {
+        return [];
+    }
+
+    const copies = Math.ceil(LOGO_MAX_VIEWPORT / logoPeriod.value) + 1;
+
+    return Array.from({ length: copies }, () => logos).flat();
+});
+let logoOffset = 0;
+
+function applyLogoTransform(): void {
+    if (logoTrackRef.value) {
+        logoTrackRef.value.style.transform = `translate3d(-${logoOffset.toFixed(2)}px, 0, 0)`;
+    }
+}
+
+useAnimationLoop(logoMarqueeRef, (dt) => {
+    const period = logoPeriod.value;
+
+    if (period > 0) {
+        logoOffset = wrap(
+            logoOffset + (period / LOGO_ROUND_SECONDS) * dt,
+            period,
+        );
+        applyLogoTransform();
+    }
+});
+
+onMounted(applyLogoTransform);
 </script>
 
 <template>
@@ -652,20 +701,20 @@ function isVideo(url: string | null | undefined) {
                 {{ clientLogosLabel || 'These brands called us before' }}
             </p>
             <!-- Marquee -->
-            <div class="overflow-hidden py-2">
-                <div class="animate-marquee flex w-max items-center gap-20">
+            <div ref="logoMarqueeRef" class="overflow-hidden py-2">
+                <div
+                    ref="logoTrackRef"
+                    class="flex w-max items-center will-change-transform"
+                    :style="{ gap: `${LOGO_GAP}px` }"
+                >
                     <LogoMark
-                        v-for="(logo, i) in [
-                            ...clientLogos,
-                            ...clientLogos,
-                            ...clientLogos,
-                            ...clientLogos,
-                        ]"
+                        v-for="(logo, i) in marqueeLogos"
                         :key="i"
                         :src="logo"
                         :color="clientLogosColor ?? 'original'"
                         sizes="160px"
-                        class="h-[40px] w-[160px]"
+                        class="h-[40px]"
+                        :style="{ width: `${LOGO_WIDTH}px` }"
                         :class="
                             (clientLogosColor ?? 'original') === 'original'
                                 ? 'opacity-70'
@@ -742,23 +791,5 @@ function isVideo(url: string | null | undefined) {
 <style scoped>
 section div::-webkit-scrollbar {
     display: none;
-}
-
-/* Eigen compositing-laag (translate3d + will-change): anders pauzeert de
-   browser (vooral Safari, met de gemaskerde logo's) de animatie tijdens het
-   scrollen omdat hij dan op de main thread draait. */
-@keyframes marquee {
-    from {
-        transform: translate3d(0, 0, 0);
-    }
-    to {
-        transform: translate3d(-25%, 0, 0);
-    }
-}
-
-.animate-marquee {
-    animation: marquee 20s linear infinite;
-    will-change: transform;
-    backface-visibility: hidden;
 }
 </style>
