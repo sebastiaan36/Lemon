@@ -31,7 +31,7 @@ Route::get('/terms-and-conditions', [LegalPageController::class, 'terms'])->name
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{blog:slug}', [BlogController::class, 'show'])->name('blog.show');
 
-Route::permanentRedirect('/work', '/cases');
+require __DIR__.'/redirects.php';
 Route::get('/cases', [CaseStudyController::class, 'index'])->name('cases.index');
 Route::redirect('/work/{caseStudy}', '/cases/{caseStudy}', 301);
 Route::get('/cases/{caseStudy:slug}', [CaseStudyController::class, 'show'])->name('cases.show');
