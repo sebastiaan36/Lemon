@@ -9,12 +9,15 @@ use App\Http\Controllers\Site\HomeController;
 use App\Http\Controllers\Site\IndustryController;
 use App\Http\Controllers\Site\JobController;
 use App\Http\Controllers\Site\LegalPageController;
+use App\Http\Controllers\Site\SitemapController;
 use App\Http\Controllers\Webhooks\BunnyStreamWebhookController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 Route::permanentRedirect('/home2', '/');
 Route::get('/home-v2', [HomeController::class, 'v2'])->name('home.v2');
+
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
 Route::get('/about', AboutController::class)->name('about');
 Route::get('/contact', ContactController::class)->name('contact');
