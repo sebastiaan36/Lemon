@@ -37,6 +37,15 @@ it('keeps the original file name, slugged, for uploads', function () {
     Storage::disk('public')->assertExists('volkswagen-logo.jpg');
 });
 
+it('empties the upload field after saving, so Filament does not trip over file details', function () {
+    Livewire::test(CreateMedia::class)
+        ->fillForm(['file' => UploadedFile::fake()->image('Banner.jpg', 20, 20)])
+        ->call('create')
+        ->assertHasNoFormErrors()
+        ->assertSet('data.file', [])
+        ->assertRedirect();
+});
+
 it('numbers duplicate names instead of overwriting', function () {
     $paths = collect(['Team Foto.jpg', 'Team Foto.jpg', 'team-foto.png'])
         ->map(fn (string $name): string => uploadViaCreatePage($name)->path)
