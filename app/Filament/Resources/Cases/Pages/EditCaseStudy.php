@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Cases\Pages;
 
+use App\Filament\Concerns\SavesOnlyChangedFields;
 use App\Filament\Resources\Cases\CaseStudyResource;
 use App\Models\CaseStudy;
 use Filament\Actions\Action;
@@ -11,6 +12,8 @@ use Filament\Support\Icons\Heroicon;
 
 class EditCaseStudy extends EditRecord
 {
+    use SavesOnlyChangedFields;
+
     protected static string $resource = CaseStudyResource::class;
 
     protected function getHeaderActions(): array

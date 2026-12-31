@@ -2,12 +2,15 @@
 
 namespace App\Filament\Resources\HomepageContents\Pages;
 
+use App\Filament\Concerns\SavesOnlyChangedFields;
 use App\Filament\Resources\HomepageContents\HomepageContentResource;
 use App\Models\HomepageContent;
 use Filament\Resources\Pages\EditRecord;
 
 class ManageHomepageContents extends EditRecord
 {
+    use SavesOnlyChangedFields;
+
     protected static string $resource = HomepageContentResource::class;
 
     /**
