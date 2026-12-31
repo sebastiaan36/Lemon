@@ -33,7 +33,7 @@ const sides = computed(() =>
         als geheel meeschaalt; op smalle schermen (< 512px breed) komen Customer
         en Employee experience onder het schema naast elkaar.
     -->
-    <div class="@container w-full text-center font-avenir text-black uppercase">
+    <div class="@container w-full text-center font-avenir text-white uppercase">
         <div v-if="title || subtitle">
             <h3
                 v-if="title"
@@ -65,7 +65,7 @@ const sides = computed(() =>
             </div>
 
             <span
-                class="mx-auto mt-3 block h-[36px] w-px bg-black @lg:mt-[2cqw] @lg:h-[4.8cqw]"
+                class="mx-auto mt-3 block h-[36px] w-px bg-white @lg:mt-[2cqw] @lg:h-[4.8cqw]"
                 aria-hidden="true"
             />
 
@@ -88,7 +88,7 @@ const sides = computed(() =>
 
                 <span
                     v-if="left"
-                    class="hidden h-px bg-black @lg:mt-[2.45cqw] @lg:block"
+                    class="hidden h-px bg-white @lg:mt-[2.45cqw] @lg:block"
                     aria-hidden="true"
                 />
 
@@ -108,7 +108,7 @@ const sides = computed(() =>
 
                 <span
                     v-if="right"
-                    class="hidden h-px bg-black @lg:mt-[2.45cqw] @lg:block"
+                    class="hidden h-px bg-white @lg:mt-[2.45cqw] @lg:block"
                     aria-hidden="true"
                 />
 
@@ -128,7 +128,7 @@ const sides = computed(() =>
             </div>
 
             <span
-                class="mx-auto mt-3 block h-[56px] w-px bg-black @lg:mt-[1.4cqw] @lg:h-[9.5cqw]"
+                class="mx-auto mt-3 block h-[56px] w-px bg-white @lg:mt-[1.4cqw] @lg:h-[9.5cqw]"
                 aria-hidden="true"
             />
 

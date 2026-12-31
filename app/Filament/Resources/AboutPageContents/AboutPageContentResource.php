@@ -107,7 +107,7 @@ class AboutPageContentResource extends Resource
 
             // ─── The 4 dimensions ─────────────────────────────────────────────
             Section::make('The 4 dimensions of Total Brand Growth')
-                ->description('Gele sectie met tekst links en de grafiek rechts.')
+                ->description('Zwarte sectie met witte tekst links en de grafiek rechts.')
                 ->schema([
                     TextInput::make('dimensions_title')
                         ->label('Titel'),
@@ -119,7 +119,7 @@ class AboutPageContentResource extends Resource
                     CuratorPicker::make('dimensions_image')
                         ->label('Grafiek (afbeelding)')
                         ->acceptedFileTypes(['image/png', 'image/svg+xml', 'image/webp', 'image/jpeg'])
-                        ->helperText('Rechts naast de tekst. Bij voorkeur een PNG met transparante achtergrond of een SVG. Zolang hier niets staat, wordt het oude opgebouwde schema getoond.'),
+                        ->helperText('Rechts naast de tekst. Bij voorkeur een PNG met transparante achtergrond of een SVG, met witte of gele lijnen en letters: de achtergrond is zwart. Zolang hier niets staat, wordt het oude opgebouwde schema getoond.'),
 
                     TextInput::make('dimensions_image_alt')
                         ->label('Omschrijving van de grafiek (alt-tekst)')

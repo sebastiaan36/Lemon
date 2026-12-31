@@ -394,13 +394,13 @@ onUnmounted(() => {
         </section>
     </div>
 
-    <!-- ============ THE 4 DIMENSIONS (gele sectie met cirkeldiagram) ============ -->
+    <!-- ============ THE 4 DIMENSIONS (zwarte sectie met cirkeldiagram) ============ -->
     <section
         data-section="dimensions"
         data-pill-section="dimensions"
-        class="grid items-center gap-16 bg-[#ffc700] px-6 py-20 lg:grid-cols-[minmax(0,1fr)_44vw] lg:gap-[6vw] lg:py-[7.6vw] lg:pr-[10.4vw] lg:pl-[8.2vw]"
+        class="grid items-center gap-16 bg-black px-6 py-20 lg:grid-cols-[minmax(0,1fr)_44vw] lg:gap-[6vw] lg:py-[7.6vw] lg:pr-[10.4vw] lg:pl-[8.2vw]"
     >
-        <div class="max-w-[500px] text-black">
+        <div class="max-w-[500px] text-white">
             <h2
                 class="font-avenir text-[clamp(32px,2.93vw,48px)] leading-none font-black tracking-[-0.03em] italic"
             >
